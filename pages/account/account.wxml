@@ -1,0 +1,41 @@
+<view class="card">
+	<image src="{{props.user?props.user.avatar||imgs.infoIconHeadSculpture:imgs.infoIconHeadSculpture}}" class="avatar"/>
+	<view>
+		<view class="name color">{{props.user?props.user.nickname:''}}</view>
+		<view>{{mobile}}</view>
+		<view class="color">已缴纳押金：{{city}}</view>
+	</view>
+</view>
+<view class="list">
+	<view class="item bbr" bindtap="navigate" data-url="../wallet/wallet">
+		<image src="{{imgs.infoIconWallet}}" class="icon"/>
+		<span>我的钱包</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+	<view class="item bbr" bindtap="navigate" data-url="../order/order">
+		<image src="{{imgs.infoIconOrder}}" class="icon"/>
+		<span>我的订单</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+	<view class="item bbr" bindtap="navigate" data-url="../feedback/feedback">
+		<image src="{{imgs.infoIconFeedback}}" class="icon"/>
+		<span>问题反馈</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+	<view class="item bbr" bindtap="callTel">
+		<image src="{{imgs.infoIconTel}}" class="icon"/>
+		<span>联系客服</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+	<view class="item" bindtap="navigate" data-url="../about/about">
+		<image src="{{imgs.infoIconAbout}}" class="icon"/>
+		<span>关于我们</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+</view>
+<modal visible="{{showTel}}" bindcancel="callTel" bindsubmit="call" submit="好的">
+	<view style="padding: 1.5em;">
+		<image src="{{imgs.popIconTel}}" class="modalIcon" mode="widthFix"/>
+		<span>400-8321832</span>
+	</view>
+</modal>

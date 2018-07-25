@@ -1,0 +1,26 @@
+{
+  "pages": [
+		"pages/index/index",
+    "pages/buyCard/buyCard",		
+    "pages/about/about",
+    "pages/phoneNumber/phoneNumber",
+    "pages/feedback/feedback",
+    "pages/account/account",
+    "pages/order/order",
+    "pages/privacy/privacy",
+    "pages/pay/pay",
+    "pages/deposit/deposit",
+    "pages/order/detail",
+		"pages/recharge/recharge",
+    "pages/wallet/wallet",
+    "pages/wallet/record",
+    "pages/verifyMobile/verifyMobile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "骑士换电",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": false
+  }
+}
