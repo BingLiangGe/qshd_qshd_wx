@@ -42,8 +42,7 @@ getStoreToPage({
 		}
 		const data = { batteryMode };
 		const packageData = getPackage(list, deviceDetail.city, deviceDetail.province);
-		console.log(packageData);
-		data.showModal = !packageData;
+		data.showModal = !packageData || !packageData.deposit;
 		data.refundMoney = refundMoneyObj.deposit;
 		data.price = refundMoneyObj.price;
 		data.balance = getBalance(wallets).toFixed(2);

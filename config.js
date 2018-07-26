@@ -4,7 +4,7 @@
 
 const config = {
 	name: '骑士换电',
-	version: 'v0.3.0',
+	version: 'v0.3.2',
   appid: 'wx57546500d859dc2b',
   apiRoot: 'https://app.greenway.iotsdk.com',
   imgUrl: 'https://app.greenway.iotsdk.com/static/',

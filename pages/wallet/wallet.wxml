@@ -20,10 +20,20 @@
 			<view class="card">
 				<view class="money">
 					<small>￥</small>
-					<span>{{item.deposit}}</span>
+					<span>{{item.deposit||0}}</span>
 				</view>
-				<view class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}">
+				<view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}">
 					退还押金
+					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
+				</view>
+				<view 
+					wx:else 
+					class="iconArrowRight" 
+					bindtap="toDeposit" 
+					data-city="{{item.city}}" 
+					data-province="{{item.province}}" 
+				>
+					缴纳押金
 					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
 				</view>
 			</view>

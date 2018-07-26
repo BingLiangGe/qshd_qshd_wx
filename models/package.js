@@ -2,14 +2,14 @@
 const regeneratorRuntime = require('../libs/regenerator-runtime');
 const { effects: { call, select, take } } = require('../libs/redux-saga');
 const appApi = require('../services/app');
-const { wait, getPackage } = require('../utils/util');
+const { wait, getPackage, equalCity } = require('../utils/util');
 const extend = require('./base');
 
 module.exports = extend({
 	namespace: 'package',
 	state: {
 		list: [],
-		refundMoneyObj: {}
+		refundMoneyObj: null
 	},
 	effects: {
 		*query(action, { put }) { // 获取当前已经交过的押金s列表
@@ -76,7 +76,7 @@ module.exports = extend({
 		removePackage(state, { package: pkg }) {
 			return {
 				...state,
-				list: state.list.filter(i => i.city !== pkg.city || i.province !== pkg.province)
+				list: state.list.map(i => (equalCity(i.city, pkg.city) && equalCity(i.province, pkg.province)) ? { ...i, deposit: 0 } : i)
 			};
 		}
 	}

@@ -1,7 +1,7 @@
-<view class="content" wx:if="{{!packageOrder}}">
+<view class="content" wx:if="{{!packageOrder||!packageOrder.validTime}}">
 	<view class="header" style="background-image: url({{imgs.myWalletImgTopUpBalance}})">
 		<view class="title">骑士换电·月卡</view>
-		<view class="des">有效期{{selectItem.id}}天</view>
+		<view class="des">有效期{{selectItem.num}}天</view>
 	</view>
 	<view>
 		<view class="h1">
@@ -29,7 +29,7 @@
 	<view wx:for="{{data}}" wx:key="{{item.id}}" class="cardItem {{selectId===item.id?'active':''}}" data-id="{{item.id}}" bindtap="select">
 		<view class="des">
 			{{item.name}}
-			<view wx:if="{{item.remark}}">（{{item.remark}}）</view>
+			<view wx:if="{{item.remark}}">{{item.remark}}</view>
 		</view>
 		<view class="price">{{item.fee}}<small>元</small></view>
 	</view>

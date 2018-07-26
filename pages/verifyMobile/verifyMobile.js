@@ -1,7 +1,7 @@
 // 验证手机号退押金
 const { connectPage } = require('../../utils/pageUtil');
 const { getStore } = require('../../utils/getStore');
-const { getPackage } = require('../../utils/util');
+const { getPackage, equalCity } = require('../../utils/util');
 const api = require('../../services/app');
 const app = getApp();
 
@@ -70,7 +70,7 @@ connectPage({
 		if (!this.city) return {};
 		return {
 			depositWallet: getPackage(list, this.city, this.province),
-			order: order === this.city && order && order.city === this.city ? order : null // 当前套餐的订单
+			order: order === this.city && order && equalCity(order.city, this.city) ? order : null // 当前套餐的订单
 		};
 	},
 	didUpdate(props) {

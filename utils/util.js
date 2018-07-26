@@ -228,6 +228,17 @@ function getBalance(wallets, type = balanceType) {
 }
 
 /**
+ * 对比城市与省份是否相等
+ * @param {*} city
+ * @param {*} city1
+ */
+function equalCity(city, city1) {
+	if (typeof city !== 'string' || typeof city1 !== 'string') return city === city1;
+	const reg = /[市省]/;
+	return city.replace(reg, '') === city1.replace(reg, '');
+}
+
+/**
  * 从套餐列表里面返回指定城市的包月信息
  * @param {Array} list 套餐列表
  * @param {String} city 指定城市
@@ -237,7 +248,7 @@ function getPackage(list, city, province) {
 	if (!res) {
 		city = city.replace('市', '');
 		province = province.replace('省', '');
-		res = list.find(p => p.city === city && p.province === province);
+		res = list.find(p => equalCity(p.city, city) && equalCity(p.province, province));
 	}
 	return res || null;
 }
@@ -321,5 +332,5 @@ module.exports = {
 	timeToDes, timeToValue, timeToDateString, isEqual, get,
 	cloneDeep, wait, paramsControl, setData, getData, getOrderListParams,
 	balanceType, getDistance, getBalance, promiseTimeout,
-	getDeviceStateIconName, getPackage
+	getDeviceStateIconName, getPackage, equalCity
 };

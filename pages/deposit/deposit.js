@@ -19,6 +19,7 @@ getStoreToPage({
 	},
 	pay() {
 		const { refundMoneyObj } = this.props;
+		if (!refundMoneyObj) return;
 		api.depositOrder({ feeStandardId: refundMoneyObj.id })
 		.then(res => {
 			this.order = res;
@@ -30,7 +31,7 @@ getStoreToPage({
 		.then(res => sdk.wxPay(res))
 		.then(() => {
 			if (this.order.firstGiveNum) {
-				app.alert(`当前是首次使用，系统赠送您时长为${this.order.firstGiveNum}天的半月卡`, { success: () => this.success() });
+				app.alert(`当前是首次使用，系统赠送您时长为${this.order.firstGiveNum}天的使用期`, { success: () => this.success() });
 			} else {
 				this.success();
 			}
@@ -41,9 +42,9 @@ getStoreToPage({
 		dispatch({ type: 'package/depositSuccess', city, province });
 	},
 	didUpdate(props) {
-		const { deviceDetail } = props;
+		const { refundMoneyObj } = props;
 		const data = {};
-		data.city = deviceDetail.city;
+		data.city = refundMoneyObj ? refundMoneyObj.city : '';
 		this.setData(data);
 	}
 },

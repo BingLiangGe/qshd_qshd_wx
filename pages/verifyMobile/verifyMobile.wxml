@@ -1,4 +1,4 @@
-<view wx:if="{{depositWallet}}">
+<view wx:if="{{depositWallet&&depositWallet.deposit}}">
 	<view class="content title">验证手机号</view>
 	<view class="card">
 		<image src="{{props.user.avatar||imgs.infoIconHeadSculpture}}"/>
@@ -7,7 +7,7 @@
 		</view>
 	</view>
 	<view class="colorText info">为确保您的账户安全，请验证手机号</view>
-	<view class="colorText info" style="color: red;padding-right:1.5em">退回押金视为解除合约，您的月卡会即时作废不退还，请谨慎操作</view>
+	<view class="colorText info" style="color: red;padding-right:1.5em">退回押金将导致您无法租借电池，请谨慎操作</view>
 	<view class="content">
 		<icon-input icon="{{imgs.verifyIconTel}}" value="{{mobile}}" bindinput="mobileInput"/>
 		<view class="input-view">
