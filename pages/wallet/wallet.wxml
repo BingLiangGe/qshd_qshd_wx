@@ -1,5 +1,5 @@
 <view class="box">
-	<view class="card-view" style="background-image: url({{imgs.myWalletImgTopUpBalance}})" bindtap="navigate" data-url="../recharge/recharge">
+	<!-- <view class="card-view" style="background-image: url({{imgs.myWalletImgTopUpBalance}})" bindtap="navigate" data-url="../recharge/recharge">
 		<view class="des">余额</view>
 		<view class="card">
 			<view class="money">
@@ -11,7 +11,7 @@
 				<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
 			</view>
 		</view>
-	</view>
+	</view> -->
 
 	<view class="package" wx:for="{{props.list}}" wx:key="{{item}}">
 		<view class="city">{{item.city}}</view>
@@ -22,19 +22,16 @@
 					<small>￥</small>
 					<span>{{item.deposit||0}}</span>
 				</view>
+
 				<view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}">
-					退还押金
-					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
-				</view>
-				<view 
-					wx:else 
-					class="iconArrowRight" 
-					bindtap="toDeposit" 
-					data-city="{{item.city}}" 
-					data-province="{{item.province}}" 
-				>
-					缴纳押金
-					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
+     	退还押金
+			<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}"/>
+        
+      </view>
+				
+				<view 	wx:else 	class="iconArrowRight" 	bindtap="toDeposit" 	data-city="{{item.city}}" 	data-province="{{item.province}}" >
+						缴纳押金
+					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}"/>
 				</view>
 			</view>
 		</view>
@@ -62,7 +59,7 @@
 
 <view class="item" bindtap="navigate" data-url="../wallet/record">
 	<image src="{{imgs.myWalletIconRecord}}" class="icon"/>
-	<span>充值记录</span>
+	<span>交易记录</span>
 	<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 </view>
 <view class="item" bindtap="returnBattery" wx:if="{{props.order}}" style="margin-top: 1em">

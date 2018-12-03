@@ -21,10 +21,14 @@
 }
 .iconArrowRight{
 	flex-grow: 1;
-	text-align: right;
+
+display: flex;
+align-items: center;
+justify-content: flex-end;
 }
 .icon-arrow{
 	margin-left: 0.5em;
+  margin-bottom: 2rpx;
 }
 .money{
 	font-size: 2.4em;

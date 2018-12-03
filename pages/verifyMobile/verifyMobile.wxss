@@ -134,3 +134,8 @@ small{
 .warn{
 	color: #f5a623;
 }
+.modify{
+  margin-top: 40rpx;
+  color: #2770e1;
+  margin-left: 230rpx;
+}

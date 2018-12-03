@@ -17,11 +17,27 @@
 		<span>我的订单</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
+  	<view class="item bbr" bindtap="navigate" data-url="../verifyMobile/modifyMobile">
+		<image src="{{imgs.updatePhone}}" class="icon"/>
+		<span>更换手机号</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+   <view class="item bbr" bindtap="navigate" data-url="../getcoupon/getcoupon">
+		<image src="{{imgs.sale}}" class="icon"/>
+		<span>领取优惠劵</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+  <view class="item bbr" bindtap="navigate" data-url="../mycoupon/mycoupon">
+		<image src="{{imgs.myscal}}" class="icon"/>
+		<span>我的优惠劵</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
 	<view class="item bbr" bindtap="navigate" data-url="../feedback/feedback">
 		<image src="{{imgs.infoIconFeedback}}" class="icon"/>
 		<span>问题反馈</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
+  
 	<view class="item bbr" bindtap="callTel">
 		<image src="{{imgs.infoIconTel}}" class="icon"/>
 		<span>联系客服</span>
@@ -32,6 +48,8 @@
 		<span>关于我们</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
+ <!-- <button open-type='contact' session-from=''>客服-联系我们</button> -->
+
 </view>
 <modal visible="{{showTel}}" bindcancel="callTel" bindsubmit="call" submit="好的">
 	<view style="padding: 1.5em;">

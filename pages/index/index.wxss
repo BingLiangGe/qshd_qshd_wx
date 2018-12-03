@@ -5,8 +5,10 @@
 
 .content-view{
 	position: absolute;
+
+
 	width:100%;
-	bottom: -7em;
+	bottom: -7.85em;
 	text-align: center;
 	box-sizing: border-box;
 	animation: hideDetail 0.5s;
@@ -58,7 +60,7 @@
 .detail-view{
 	text-align: left;
 	padding: 0 2em;
-	height: 6.85em; /*1.5em + 1.65em + 1.2em + 0.5em + 1.2em 额外0.8em*/
+	height: 7.85em; /*1.5em + 1.65em + 1.2em + 0.5em + 1.2em 额外0.8em*/
 	background: #fff;
 }
 .detail{
@@ -76,7 +78,7 @@
 	flex-shrink:0;
 }
 .name{
-	font-size: 1.1em;
+	font-size: 1.3em;
 	color: #000;
 	line-height: 1.5em;
 }
@@ -151,6 +153,11 @@
 	width: 72vw;
 	top: 5vw;
 	left: 14vw;
+}
+.notice{
+  width: 100%;
+  height: 50rpx;
+  background-color: #2770e1;
 }
 .order{
 	height: 18vw;
@@ -229,4 +236,28 @@
 	margin:auto;
 	margin-top:1em;
 	line-height:1.5;
+}
+
+
+
+.buttonc{
+  position: absolute;
+  right: 10rpx;
+  top: 100rpx;
+background: white;
+  border-radius: 100px 100px 100px 100px;
+}
+.buttonc_view{
+ width: 100rpx;
+ height: 100rpx;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+  border-radius: 100px 100px 100px 100px;
+  border: 1px solid #2770e1;
+}
+.customers{
+  width: 70rpx;
+  height: 70rpx;
+
 }

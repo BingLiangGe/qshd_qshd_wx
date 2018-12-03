@@ -2,13 +2,17 @@
 const { getStoreToPage } = require('../../utils/pageUtil');
 const api = require('../../services/app');
 const { sdk } = require('../../libs/platform-sdk/index');
-const { getPackage } = require('../../utils/util');
-
+const { getPackage, buttonClicked } = require('../../utils/util');
+const app = getApp();
 getStoreToPage({
   data: {
 		data: [],
 		selectId: null,
-		selectItem: {}
+		selectItem: {},
+    deviceSno:'',
+    buttonClicked: false,
+    
+    time: 0
 	},
 	select(e) {
 		const { data } = this.data;
@@ -17,21 +21,52 @@ getStoreToPage({
 		this.setData({ selectId, selectItem });
 	},
 	pay() {
+    buttonClicked(this);
+
+    console.log(buttonClicked(this))
+    console.log()
+    // wx.showLoading({
+    //   title: '正在支付',
+    //   mask: true
+    // }),
+    //   setTimeout(() => {
+    //     wx.hideLoading();
+    //   }, 2000),
+    // this.setData({ time: 10, bannedClick: true });
+    // this.countTime();
 		const { dispatch, refundMoneyObj } = this.props;
 		if (!refundMoneyObj) return;
 		const { id, city, province, promotionList, discountType } = refundMoneyObj;
-		const { selectId } = this.data;
+    const { selectId, deviceSno} = this.data;
+    // app.alert('111');
 		const order = {
 			feeStandardId: id,
-			num: selectId
+			num: selectId,
 		};
+
 		if (discountType === 1 && promotionList && promotionList.length) {
 			order.promotionId = selectId;
 			delete order.num;
 		}
 		api.packageOrder(order)
-		.then(orderNo => api.prePay({ orderNo, payType: 1 }))
-		.then(res => sdk.wxPay(res))
+      .then(orderNo =>  api.prePay({ orderNo, payType: 1, sno: deviceSno }).catch (err => {
+        //  app.alert(err.message);
+        wx.showModal({
+          title: '新版本续费需知',
+          content: '首次续费时，需扫描充电柜二维码进行续费',
+          cancelText: '稍后再续',
+          confirmText: '立刻扫描',
+          success: function (res) {
+            if (res.confirm) {
+              dispatch({ type: 'lease/scan' });
+            } else if (res.cancel) {
+              return;
+            }
+          }
+        });   }) )
+		.then(res => 
+    
+      sdk.wxPay(res))
 		.then(() => {
 			dispatch({ type: 'package/refreshPackage', city, province });
 		});
@@ -73,9 +108,31 @@ getStoreToPage({
 	didUpdate(props) {
 		this.setOption(props);
 	},
+  countTime() {
+    const { time } = this.data;
+    if (time <= 0) return;
+    setTimeout(() => {
+      this.setData({ time: time - 1 });
+      this.countTime();
+    }, 1000);
+  },
 	onShow() {
 		this.setOption();
-	}
+	},
+  	onLoad(option) {
+      let that=this;
+      wx.getStorage({key:'sno', success: function (res) {
+        const deviceSno=res.data;
+        console.log(deviceSno)
+        that.setData({
+          deviceSno,
+        });
+       
+   }
+
+      })
+
+  }
 },
 'app.user',
 'package.refundMoneyObj',

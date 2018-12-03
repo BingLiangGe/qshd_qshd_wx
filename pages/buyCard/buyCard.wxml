@@ -34,4 +34,4 @@
 		<view class="price">{{item.fee}}<small>元</small></view>
 	</view>
 </view>
-<button bindtap="pay" class="bottomButton">购买</button>
+<button bindtap="{{!buttonClicked?'pay':''}}" class="bottomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'购买'}}</button>

@@ -3,6 +3,7 @@
 	function rad(d) {
 		return d * Math.PI / 180.0;
 	}
+ 
 	
 	function getDistance(selectDevice,markers) {
 		var self = null;
@@ -34,18 +35,42 @@
 	module.exports.getDistance = getDistance;
 </wxs>
 <view class="body">
-	<map 
-		id="map" 
-		longitude="{{location.longitude||113.324520}}" 
+	<map 	id="map" 
+ longitude="{{location.longitude||113.324520}}" 
 		latitude="{{location.latitude||23.099994}}" 
-		controls="{{controls}}" 
-		markers="{{markers}}" 
+	 markers="{{markers}}"
+   bindregionchange="regionchange"
+   bindmarkertap="markertap"
+   bindcontroltap="controltap" 
+  polyline="{{polyline}}"
+	>
+
+  	<!-- controls="{{controls}}" 
+	 markers="{{markers}}"  
 		polyline="{{polyline}}"
 		bindcontroltap="controltap" 
 		bindmarkertap="markertap"
 		bindregionchange="regionchange"
-		wx:if="{{showMap}}"
-	>
+		wx:if="{{showMap}}" -->
+  	<!-- longitude="{{location.longitude||113.324520}}" 
+		latitude="{{location.latitude||23.099994}}" 
+		controls="{{controls}}" 
+	 markers="{{markers}}"  
+		polyline="{{polyline}}"
+		bindcontroltap="controltap" 
+		bindmarkertap="markertap"
+		bindregionchange="regionchange"
+		wx:if="{{showMap}}" -->
+
+
+
+<button class='buttonc' open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}">
+<cover-view class='buttonc_view'>
+<cover-image src="{{imgs.customer}}"  class='customers' />
+</cover-view>
+</button>
+
+
 		<cover-view class="content-view {{selectDevice.launchAreaId?'active':''}}" wx:if="{{show}}">
 			<cover-view class="main-view">
 				<cover-image src="{{imgs.homeTabImg}}" class="background" />
@@ -70,7 +95,7 @@
 				<cover-view class="detail" style="padding-bottom: 0;">
 					<cover-view class="name-view">
 						<cover-view class="name">{{selectDevice.name}}</cover-view>
-						<cover-view class="des" style="overflow: scroll;height: 2em;white-space:pre-wrap;">{{m1.getDistance(selectDevice,markers)}}公里  {{selectDevice.city+selectDevice.address}}</cover-view>
+						<cover-view class="des" style="overflow: scroll;height: 2.7em;white-space:pre-wrap;">{{m1.getDistance(selectDevice,markers)}}公里  {{selectDevice.city+selectDevice.address}}</cover-view>
 					</cover-view>
 					<cover-view class="but-view">
 						<cover-view class="button" bindtap="navigation">
@@ -82,14 +107,14 @@
 				<cover-view class="text-view">
 					<cover-view class="leftText">
 						<cover-view class="color text">可借</cover-view>
-						<cover-view class="text">{{selectDevice.borrowAvail}}台</cover-view>
+						<cover-view class="text">{{selectDevice.borrowAvail==null?'未知':selectDevice.borrowAvail}}台</cover-view>
 					</cover-view>
 					<cover-view class="rightText">
 						<cover-view class="color text">{{selectDevice.exchangeAvail?'可换':'不可换'}}</cover-view>
 					</cover-view>
 					<cover-view class="rightText">
 						<cover-view class="color text">可还</cover-view>
-						<cover-view class="text">{{selectDevice.repayAvail}}台</cover-view>
+						<cover-view class="text">{{selectDevice.repayAvail==null?'未知':selectDevice.repayAvail}}台</cover-view>
 					</cover-view>
 				</cover-view>
 			</cover-view>
@@ -112,7 +137,6 @@
 				</cover-view>
 				<cover-image src="{{imgs.iconArrowRight}}" class="order-image"/>
 			</cover-view>
-
 		</cover-view>
 
 		<modal title="默认的电池型号" visible="{{showBattery}}" style="height:9em;" bindcancel="showBattery" bindsubmit="selectBattery">
@@ -139,17 +163,17 @@
 			<cover-view class="lowPowerContent">
 				<cover-image src="{{imgs.popIconLowBattery}}" class="lowPowerIcon"/>
 				<cover-view class="lowPowerText">电量不足，请及时更换！</cover-view>
-				<cover-view class="colorText" style="white-space:normal; padding: 0 1em;">附近归还点：{{nearReturnName}}</cover-view>
-			</cover-view>
+				<!-- <cover-view class="colorText" style="white-space:normal; padding: 0 1em;">附近归还点：{{nearReturnName}}</cover-view> -->
+			 </cover-view>
 		</modal>
-		<cover-view wx:if="{{showCancelNav}}" class="cancelNav button" bindtap="cancelNav">
+		<!-- <cover-view wx:if="{{showCancelNav}}" class="cancelNav button" bindtap="cancelNav">
 			取消导航
-		</cover-view>
+		</cover-view> -->
 		<modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
 			<cover-view style="padding:1.5em 1em;">
 				<cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>
 				<cover-view style="white-space:normal;">{{props.message}}</cover-view>
 			</cover-view>
-		</modal>
+		</modal>    
 	</map>
 </view>

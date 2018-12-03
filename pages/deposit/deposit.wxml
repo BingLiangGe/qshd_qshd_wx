@@ -17,7 +17,7 @@
 		<image src="{{imgs.batteryLeaseRbSel}}" class="icon right"/>
 	</view>
 </view>
-<button bindtap="pay" class="bottomButton">确认支付</button>
+ <button bindtap="{{!buttonClicked?'pay':''}}" class="bottomButton" >购买</button>
 
 <modal title="请选择城市" visible="{{showModal}}" bindcancel="hideModal" bindsubmit="hideModal" submit="确定">
 	<view style="padding: 1em">

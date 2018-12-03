@@ -1,5 +1,6 @@
 // index.js
 const config = require('../../config');
+const { getStore } = require('../../utils/getStore');
 const { getStoreToPage } = require('../../utils/pageUtil');
 const { isEqual, getDistance, getDeviceStateIconName } = require('../../utils/util');
 const api = require('../../services/app');
@@ -7,7 +8,7 @@ const { callWxApi } = require('../../services/wx');
 const navigation = require('./navigation');
 
 const app = getApp();
-
+const getProps = getStore('app.user', 'app.wallets');
 const selfIcon = '../../assets/icon_self.png';
 const markerIcon = '../../assets/home_map_icon_positioning_nor.png';
 const offlineMarkerIcon = '../../assets/home_map_icon_positioning_nor_offline.png';
@@ -62,7 +63,9 @@ getStoreToPage(
 			showBattery: false,
 			models,
 			devices: [],
-			selectDevice: {},
+			selectDevice: {
+        
+      },
 			showDetail: false,
 			showPrivacy: false,
 			show: false,
@@ -71,14 +74,36 @@ getStoreToPage(
 			showMap: true,
 			polyline: [], // 导航路径
 			showCancelNav: false,
-			icon: ''
+      nick_name:'',
+      avatar:'',
+      customer_info:'',
+      customer_info_str: {
+        "cellphones": [["", "18600164484"]], //数组 [[电话ID, 电话文本]]
+      },
+      note_info: JSON.stringify({
+        "title": "业务记录标题",
+        "custom_fields": {
+          "TextField_1": "普通文本内容",
+        }
+      }),
+    
 		},
 		refreshTime: 20 * 1000,
 		didUpdate(nextProps) {
-			const { power, lowPowerShowed, order, code } = nextProps;
+			const { power, lowPowerShowed, order, code,user} = nextProps;
 			const data = {};
-			if (order && power < 30 && !lowPowerShowed) {
+      const nick_name = user.nickname;
+      const {avatar,mobile} = user;
+      console.log(mobile)
+      console.log(user)
+      const customer_info_str = JSON.stringify(this.data.customer_info_str)
+      
+      this.data.customer_info_str.cellphones = [["", mobile]]
+      let customer_info = JSON.stringify(this.data.customer_info_str);
+      console.log(customer_info)
+			if (order && power < 30 && !lowPowerShowed) { //检测订单 电量 是否已提醒
 				const { devices } = this.data;
+         
 				const { latitude: selfLat, longitude: selfLng } = this.findSelf();
 				let nearDis = 100000;
 				let name = '未知';
@@ -95,13 +120,18 @@ getStoreToPage(
 				data.lowPowerShow = false;
 			}
 			data.icon = getDeviceStateIconName(code);
-			this.setData(data);
+
+      this.setData({
+        data, nick_name, avatar, customer_info
+      });
 			// if (!order && this.props && this.props.order) {
 			// 	app.alert('归还成功');
 			// }
 		},
 		markertap(e) { // 点击标点
 			const { devices } = this.data;
+      console.log(devices)
+      console.log(e)
 			const id = e.markerId;
 			if (id === SELF_ID) return;
 			const target = devices.find(d => d.launchAreaId === id);
@@ -118,6 +148,7 @@ getStoreToPage(
 		},
 		showDetail() {
 			this.setData({ showDetail: !this.data.showDetail });
+      // this.setData({ showDetail: true});
 		},
 		select(e) {
 			this.props.dispatch({ type: 'app/setBattery', batteryMode: e.target.dataset.value });
@@ -127,14 +158,14 @@ getStoreToPage(
 		},
 		scan() { // 扫码逻辑
 			const { user, dispatch } = this.props;
-			if (!user || !user.mobile) {
-				wx.showToast({
-					title: '获取用户信息',
-					icon: 'loading',
-					duration: 2000
-				});
-				return;
-			}
+			// if (!user || !user.mobile) {
+			// 	wx.showToast({
+			// 		title: '获取用户信息',
+			// 		icon: 'loading',
+			// 		duration: 2000
+			// 	});
+			// 	return;
+			// }
 			dispatch({ type: 'lease/scan' });
 		},
 		submitPrivacy() {
@@ -152,11 +183,17 @@ getStoreToPage(
 		getLocation() { // 10秒定位
 			clearTimeout(this.getLocationTimeId);
 			return callWxApi('getLocation', { type: 'gcj02' }).then(res => {
+        console.log('定位回调')
+        console.log(res)
 				const { location, markers } = this.data;
+
 					const data = {};
+      
+          console.log(location)
 					if (!location) {
+           
 						data.location = res;
-						this.getDeviceLocation(res, 10);
+						this.getDeviceLocation(res, 1);
 					}
 					let hasSelf = false;
 					let setMarker = false;
@@ -171,12 +208,14 @@ getStoreToPage(
 						}
 						return m;
 					});
-
 					if (!hasSelf) {
 						setMarker = true;
+            
 						data.markers.unshift(selfMarker);
 					}
-					if (!setMarker) delete data.markers;
+        console.log(selfMarker )
+					if (!setMarker) {
+            delete data.markers};
 					this.setData(data);
 					this.getLocationTimeId = setTimeout(this.getLocation.bind(this), this.refreshTime);
 					return res;
@@ -194,12 +233,15 @@ getStoreToPage(
 			});
 		},
 		regionchange() {
+      console.log('regionchange');
 			this.regionchangeCount++;
 			if (this.regionchangeCount % 2) return;
 			const map = wx.createMapContext('map', this);
 			map.getCenterLocation({
 				success: ({ latitude, longitude }) => {
 					const { location, devices } = this.data;
+          console.log('latitude, longitude')
+          console.log(latitude, longitude)
 					if (location.latitude === latitude && location.longitude === longitude) { // 点击了地图
 						this.setData({
 							markers: this.getMarkers(devices),
@@ -240,31 +282,35 @@ getStoreToPage(
 		},
 
 		navigation() {
-			const { selectDevice } = this.data;
-			const { latitude, longitude } = selectDevice;
-			this.hideOther();
-			callWxApi('showModal', {
-				content: '为了使导航更加精准，如果您未打开手机GPS功能，请先打开手机GPS功能。',
-				showCancel: true,
-			});
-			this.refreshTime = 3000;
-			this.getLocation()
-			.then(res => navigation.getRidingRoute(res.longitude, res.latitude, longitude, latitude))
-			.then(({ points, data }) => {
-				this.setData({
-          polyline: [{
-            points,
-            color: '#0091ff',
-            width: 4
-          }]
-        });
-			});
+      const { selectDevice } = this.data;
+      const { latitude, longitude, name, city } = selectDevice;
+      this.hideOther();
+      callWxApi('showModal', {
+        content: '为了使导航更加精准，如果您未打开手机GPS功能，请先打开手机GPS功能。',
+        showCancel: true,
+      });
+      this.refreshTime = 3000;
+      this.getLocation().then(res =>
+        wx.openLocation({ latitude: latitude, longitude: longitude, name: name, address: city, })
+      )
+        // .then(res => navigation.getRidingRoute(res.longitude, res.latitude, longitude, latitude))
+        // .then(({ points, data }) => {
+
+        //   this.setData({
+       
+        //     showCancelNav: true,
+        //     show: true,
+        //     selectDevice: {},
+        //     markers: this.getMarkers(devices),
+      
+        //   });
+        // });
 		},
-		hideOther() { // 隐藏按钮与其他柜子，展示取消导航按钮
-			const { selectDevice, markers } = this.data;
-			const newMarkers = markers.filter(m => m.id === selectDevice.launchAreaId || m.id === SELF_ID);
-			this.setData({ markers: newMarkers, show: false, showCancelNav: true });
-		},
+    hideOther() { // 隐藏按钮与其他柜子，展示取消导航按钮
+      const { selectDevice, markers } = this.data;
+      const newMarkers = markers.filter(m => m.id === selectDevice.launchAreaId || m.id === SELF_ID);
+      this.setData({ markers: newMarkers, show: true, showCancelNav: true, });
+    },
 		cancelNav() {
 			const { devices } = this.data;
 			this.refreshTime = 20000;
@@ -276,16 +322,23 @@ getStoreToPage(
 				showCancelNav: false
 			});
 		},
-
+   
+    onready(){
+ 
+      
+    },
 		onLoad() {
-			this.regionchangeCount = 0;
-			const data = { showMap: false };
-			const privacy = wx.getStorageSync(config.keys.privacy);
-			if (privacy) this.getLocation();
-			else data.showPrivacy = true;
-			this.props.dispatch({ type: 'app/setBattery', batteryMode: models[0].value });
-			this.setData(data);
-			setTimeout(() => this.setData({ showMap: true, show: true }), 1000);
+      const { user } = this.props;
+      console.log(user)
+      this.regionchangeCount = 0;
+      const data = { showMap: false };
+    
+      const privacy = wx.getStorageSync(config.keys.privacy);
+      if (privacy) this.getLocation();
+      else data.showPrivacy = true;
+      this.props.dispatch({ type: 'app/setBattery', batteryMode: models[0].value });
+      this.setData(data);
+      setTimeout(() => this.setData({ showMap: true, show: true }), 1000);
 		},
 		onShow() {
 			if (app.scanInit) {
@@ -299,6 +352,7 @@ getStoreToPage(
 		},
 		onShareAppMessage(res) {
 			const { user } = this.props;
+      
 			return {
 				title: '骑士换电',
 				path: `/pages/index/index?id=${user.id}`

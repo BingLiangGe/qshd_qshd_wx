@@ -22,6 +22,10 @@ getStoreToPage({
 			app.alert('请输入内容');
 			return;
 		}
+    if (!mobile){
+      app.alert('请输入正确手机号');
+      return;
+    }
 		api.feedback({
 			content,
 			phone: mobile,
@@ -32,7 +36,7 @@ getStoreToPage({
 			this.setData({ success: true });
 		}).catch(err => {
 			console.error(err);
-			app.alert('提交失败');
+			app.alert(err.message);
 		});
 	},
 	hide() {

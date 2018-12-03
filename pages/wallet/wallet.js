@@ -9,11 +9,18 @@ getStoreToPage({
 		balance: '0.00',
 		deposit: '0.00',
 		packageTime: '',
-		icon: ''
+		icon: '',
+    city:'',
+    province:''
+
 	},
 
 	toRefund(e) {
 		const { city, province, deposit } = e.target.dataset;
+    this.setData({
+      city,
+      province,
+    })
 		const { order } = this.props;
 		if (order) {
 			wx.showLoading({ title: '检查订单中', mask: true });
@@ -22,7 +29,7 @@ getStoreToPage({
 				if (equalCity(detail.city, city) && equalCity(detail.province, province)) {
 					this.setData({ showAlert: true });
 				} else {
-					this.goTo(`../verifyMobile/verifyMobile?city=${city}&refundMoney=${deposit}&province=${province}`);
+          this.goTo(`../depositFeedback/depositFeedback?city=${city}&refundMoney=${deposit}&province=${province}`);
 				}
 			}).catch(err => {
 				console.error(err);
@@ -30,7 +37,7 @@ getStoreToPage({
 			});
 			return;
 		}
-		this.goTo(`../verifyMobile/verifyMobile?city=${city}&refundMoney=${deposit}&province=${province}`);
+    this.goTo(`../depositFeedback/depositFeedback?city=${city}&refundMoney=${deposit}&province=${province}`);
 	},
 	hideAlert() {
 		this.setData({ showAlert: false });
@@ -60,8 +67,17 @@ getStoreToPage({
    * 生命周期函数--监听页面加载
    */
   onLoad() {
+    const { dispatch, list } = this.props;
+    console.log(list)
+    list.forEach((lang, index) => {
+     const{city,province}=lang;
+
+      dispatch({ type: 'package/refreshcate', city, province });
+    })
+    
 	},
 	didUpdate(props) {
+   
 		const { wallets, code } = props;
 		const balanceWallet = wallets.find(w => w.walletType === balanceType);
 		const data = {

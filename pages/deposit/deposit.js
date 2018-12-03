@@ -2,14 +2,17 @@
 const { getStoreToPage } = require('../../utils/pageUtil');
 const api = require('../../services/app');
 const { sdk } = require('../../libs/platform-sdk/index');
-
+const { getPackage, buttonClicked } = require('../../utils/util');
 const app = getApp();
 
 getStoreToPage({
   data: {
 		city: '',
-		showModal: true
+		showModal: true,
+    time:0,
+    buttonClicked: false,
 	},
+  bannedClick:false,
 	city: 0,
 	cityChange({ detail: { value } }) {
 		this.city = value[0];
@@ -18,6 +21,10 @@ getStoreToPage({
 		this.setData({ showModal: false });
 	},
 	pay() {
+    buttonClicked(this);
+ 
+    // this.setData({ time: 10, bannedClick: true });
+    // this.countTime();
 		const { refundMoneyObj } = this.props;
 		if (!refundMoneyObj) return;
 		api.depositOrder({ feeStandardId: refundMoneyObj.id })
@@ -46,7 +53,15 @@ getStoreToPage({
 		const data = {};
 		data.city = refundMoneyObj ? refundMoneyObj.city : '';
 		this.setData(data);
-	}
+	},
+   countTime() {
+    const { time } = this.data;
+    if (time <= 0) return;
+    setTimeout(() => {
+      this.setData({ time: time - 1 });
+      this.countTime();
+    }, 1000);
+  },
 },
 'app.user',
 'lease.deviceDetail',

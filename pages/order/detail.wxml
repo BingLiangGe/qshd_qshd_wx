@@ -32,7 +32,7 @@
 	<view class="btr">
 		<view class="item">订单号<span class="right">{{props.currentOrder.orderNo}}</span></view>
 		<view class="item">租借时间<span class="right">{{props.currentOrder.payTime}}</span></view>
-		<view class="item">租借地点<span class="right">{{props.currentOrder.deviceArea}}</span></view>
+		<view class="item">租借地点<span class="right">{{props.currentOrder.deviceName}}</span></view>
 		<view class="item">电池类型<span class="right color">{{models[0].name}}v</span></view>
 		<view class="item">支付费用<span class="right color">{{props.currentOrder.payMoney}}</span></view>
 		<view wx:if="{{props.currentOrder.statusCode===4||props.currentOrder.statusCode===5}}" class="item">支付方式<span class="right">{{props.currentOrder.payType}}</span></view>

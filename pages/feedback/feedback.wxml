@@ -1,5 +1,6 @@
 <view class="content">
 	<textarea placeholder="请填写需要反馈的问题和意见" bindinput="input"/>
+
 	<view class="bg">
 		<view class="mobile-title">
 			<image src="{{imgs.verifyIconTel}}"/>
