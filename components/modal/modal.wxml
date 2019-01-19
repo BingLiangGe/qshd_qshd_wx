@@ -1,5 +1,5 @@
 <view class="backgroundMask" hidden="{{!visible}}">
-	<view class="modal-box" style="{{!cancel&&!submit?'padding-bottom:0':''}}">
+	<view class="modal-box" style="{{!cancel&&!submit?'padding-bottom:0;':''}}">
 		<view class="modal-nav">{{title}}</view>
 		<view class="modal-content" style="{{style}}">
 			<slot></slot>

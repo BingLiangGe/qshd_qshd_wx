@@ -11,6 +11,7 @@ getStoreToPage({
 		packageTime: '',
 		icon: '',
     city:'',
+    isBlocked:'',
     province:''
 
 	},
@@ -43,7 +44,8 @@ getStoreToPage({
 		this.setData({ showAlert: false });
 	},
 	getRefundMoney(e) {
-		const { city, province } = e.currentTarget.dataset;
+    const { validtime,city, province, isBlocked} = e.currentTarget.dataset;
+    console.log(validtime+'押金页面')
 		const { dispatch } = this.props;
 		dispatch({ type: 'package/refundMoney', city, province });// 提前获取押金和月卡金额
 	},
@@ -53,7 +55,13 @@ getStoreToPage({
 	},
 	goToBuyCard(e) {
 		this.getRefundMoney(e);
-		this.goTo('../buyCard/buyCard');
+    
+    const isblocked = e.currentTarget.dataset.isblocked;
+    const flag = e.currentTarget.dataset.flag;
+    const validtime = e.currentTarget.dataset.validtime;
+    const city = e.currentTarget.dataset.city;
+
+    this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`);
 	},
 	toDeposit(e) {
 		this.getRefundMoney(e);
@@ -70,8 +78,8 @@ getStoreToPage({
     const { dispatch, list } = this.props;
     console.log(list)
     list.forEach((lang, index) => {
-     const{city,province}=lang;
-
+      const { city, province, isBlocked}=lang;
+     
       dispatch({ type: 'package/refreshcate', city, province });
     })
     

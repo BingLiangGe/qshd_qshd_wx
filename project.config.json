@@ -1,16 +1,16 @@
 {
 	"description": "项目配置文件。",
 	"setting": {
-		"urlCheck": true,
+		"urlCheck": false,
 		"es6": true,
 		"postcss": true,
 		"minified": true,
 		"newFeature": true
 	},
 	"compileType": "miniprogram",
-	"libVersion": "1.9.94",
-	"appid": "wx57546500d859dc2b",
-	"projectname": "%E9%AA%91%E5%A3%ABe%E6%8D%A2%E7%94%B5",
+	"libVersion": "2.4.4",
+	"appid": "wxf65ae947f1271535",
+	"projectname": "%E9%AA%91%E5%A3%ABE%E6%8D%A2%E7%94%B5%E6%9C%80%E6%96%B0%E6%B5%8B%E8%AF%95",
 	"isGameTourist": false,
 	"condition": {
 		"search": {

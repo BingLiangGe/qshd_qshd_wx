@@ -7,7 +7,7 @@ const { callWxApi } = require('../services/wx');
 const { setData, getData, balanceType } = require('../utils/util');
 const extend = require('./base');
 
-module.exports = extend({
+module.exports = extend({    
 	namespace: 'app',
 	state: {
 		user: null,
@@ -18,8 +18,8 @@ module.exports = extend({
 	effects: {
 		*init(action, { put }) {
 			yield put({ type: 'login' });
-			const batteryMode = wx.getStorageSync(config.keys.batteryMode);
-			if (batteryMode) yield put({ type: 'set', batteryMode });
+			// const batteryMode = wx.getStorageSync(config.keys.batteryMode);
+			// if (batteryMode) yield put({ type: 'set', batteryMode });
 			yield take('app/loginSuccess');
 		},
 		*login(action, { put }) {
@@ -40,9 +40,10 @@ module.exports = extend({
 				code: loginRes.code,
 				appId: config.appid
 			});
-			setData('token', res.token.jwtAuthenticationDto.token);
-			setData('openid', res.openid);
+			 setData('token', res.token.jwtAuthenticationDto.token);
+			 setData('openid', res.openid);
 			const userRes = yield call(appApi.userInfo);
+      console.log(userRes)
 			yield put({ type: 'set', user: { ...userRes } });
 			if (!userRes.nickname) { // 第一次登录
 				wx.navigateTo({ url: '../phoneNumber/phoneNumber' });
@@ -89,6 +90,11 @@ module.exports = extend({
 			yield call(appApi.userUpdate, userInfo);
 			yield put({ type: 'updateUserInfoSuccess', userInfo });
 		},
+    *getUserInfo(action,{ put }) {
+     
+      const userRes = yield call(appApi.userInfo);
+      yield put({ type: 'set', user: { ...userRes } });
+    },
 		*recharge({ id, amount }, { put }) {
 			wx.showLoading({ title: '正在支付', mask: true });
 			try {

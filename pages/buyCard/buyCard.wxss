@@ -1,9 +1,13 @@
 /* pages/buyCard/buyCard.wxss */
+page{
+  background-color: white;
+}
 .content{
 	padding: 1.2em 0.8em;
 	box-sizing: border-box;
 	background: #fff;
 	min-height: 60vh;
+  position: relative;
 }
 .header{
 	position: relative;
@@ -25,7 +29,31 @@
 .h1>span{
 	color: #2770e1;
 }
+.freeze{
+  background-color: #2770e1;
+   line-height: 70rpx;
+  position: fixed;
+  bottom: 170rpx;
+  margin-left: 10%;
+ width: 80%;
+  color: white;
+  font-size: 32rpx;
+  
+text-align:center;
+}
+.freeze-gary{
 
+  background-color:#2770e1;
+   line-height: 70rpx;
+  position: fixed;
+  bottom: 170rpx;
+  margin-left: 10%;
+ width: 80%;
+  color: white;
+  font-size: 32rpx;
+  
+text-align:center;
+}
 .item{
 	box-shadow: 0 0 3px rgba(0,0,0,0.2);
 	border-radius: 4px;
@@ -54,6 +82,7 @@
 }
 
 .cardItem{
+ 
 	box-shadow: 0 0 3px rgba(0,0,0,0.2);
 	margin: 0.8em 0;
 	padding: 0 2em;
@@ -82,4 +111,11 @@
 }
 .cardItem.active>.des>view{
 	color: rgba(255,255,255,0.8)
+}
+.bottomButton{
+
+  margin-left: 10%;
+ width: 80%;
+ line-height: 70rpx;
+  margin-bottom: 70rpx;
 }

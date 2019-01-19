@@ -1,0 +1,14 @@
+	<view class="card">
+		<image src="{{props.user.avatar||imgs.infoIconHeadSculpture}}"/>
+		<view>
+			<view class="name color">{{'修改手机号码'||'用户名'}}</view>
+		</view>
+	</view>
+  <view class="content">
+		<icon-input icon="{{imgs.verifyIconTel}}" value="{{mobile}}"  bindinput="mobileInput"/>
+		<view class="input-view">
+			<icon-input icon="{{imgs.verifyIconCaptcha}}" style="flex-grow:1;" value="{{smsCode}}" bindinput="verifyInput"/>
+			<button class="button {{time?'disabled':''}}" bindtap="getCode">{{time?time+'s':'获取验证码'}}</button>
+		</view>
+	</view>
+  <button style='width:500rpx;margin-top:100rpx;'bindtap="submit" disabled='{{submitDisabled}}' >提交</button>

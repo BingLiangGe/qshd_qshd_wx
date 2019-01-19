@@ -1,0 +1,22 @@
+
+<view class="Toptitle">当前可用PIN码</view>
+
+
+
+
+	<form bindsubmit="formSubmit">
+  <view class='content'>
+    <block wx:for="{{Length}}" wx:key="item">
+      <input class='iptbox' value="{{Value.length>=index+1?Value[index]:''}}" disabled  catchtap='Tap'></input>
+    </block>
+  </view>
+  <!-- <input  class='ipt' maxlength="{{Length}}" focus="{{isFocus}}" bindinput="Focus"></input> -->
+  <!-- <view>
+    <button class="btn-area" type='primary' disabled='{{disabled}}' formType="primary">下一步</button>
+  </view> -->
+</form>
+  
+	<view class="Toptitle">请在屏幕上输入换电码</view>
+
+  <button class='button_b' bindtap='bindrect'>确认</button>
+  <view class='toptto'>换电码使用后将失效</view>

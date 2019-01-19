@@ -1,0 +1,33 @@
+<view class='content'>
+  <view class='title'>优惠劵兑换</view>
+  <input class='cashbox' bindinput='watchPassWord' placeholder="请输入优惠劵码" confirm-type="search" focus="true" />
+  <button style='width:500rpx;' bindtap='getcoupons'>领取优惠劵</button>
+  <view class='attention'>
+    <image src="{{imgs.notice}}" class="notice" />
+    <text>当前可使用优惠劵</text>
+  </view>
+  <view>
+
+<!-- 
+    <view class="commission">
+      <view class="commission_title">
+        <view>兑换码：{{records.couponKey}}</view>
+        <view>有效期限：{{records.validTime}}</view>
+        <view>仅限城市:{{records.province}}{{records.city}}</view>
+      </view>
+
+      <view>
+        <button data-text='{{records.couponKey}}'  bindtap='immediate'>立即使用</button>
+      </view>
+
+    </view> -->
+
+  </view>
+
+
+
+
+
+
+
+</view>

@@ -1,140 +1,301 @@
 // 购买月卡
-const { getStoreToPage } = require('../../utils/pageUtil');
+const {
+  getStoreToPage
+} = require('../../utils/pageUtil');
 const api = require('../../services/app');
-const { sdk } = require('../../libs/platform-sdk/index');
-const { getPackage, buttonClicked } = require('../../utils/util');
+const {
+  sdk
+} = require('../../libs/platform-sdk/index');
+const {
+  getPackage,
+  buttonClicked
+} = require('../../utils/util');
 const app = getApp();
 getStoreToPage({
-  data: {
-		data: [],
-		selectId: null,
-		selectItem: {},
-    deviceSno:'',
-    buttonClicked: false,
-    
-    time: 0
-	},
-	select(e) {
-		const { data } = this.data;
-		const selectId = e.currentTarget.dataset.id;
-		const selectItem = data.find(i => i.id === selectId);
-		this.setData({ selectId, selectItem });
-	},
-	pay() {
-    buttonClicked(this);
+    data: {
+      data: [],
+      selectId: null,
+      selectItem: {},
+      isFreeze: '',
+      flag: true,
+      buttonClicked: false,
+      isblocked: '',
+      time: 0,
+      coupon: false,
+      count: '',
+      blockedPackageTime: ''
+    },
+    select(e) {
+      const {
+        data
+      } = this.data;
+      const selectId = e.currentTarget.dataset.id;
+      const selectItem = data.find(i => i.id === selectId);
+      this.setData({
+        selectId,
+        selectItem
+      });
+    },
+    hideLowPower() {
+      this.setData({
+        coupon: false
+      });
+      // this.props.dispatch({ type: 'lease/hideLowPower' });
+    },
+    showModals() {
+      console.log(1)
+      this.setData({
+        coupon: true
+      });
+    },
+    isFreeze() {
+      const {
+        dispatch,
+        refundMoneyObj
+      } = this.props;
+      const isBlocked = this.data.isblocked == 0 ? '1' : '0';
+      const {
+        id,
+        city,
+        province,
+        promotionList,
+        discountType
+      } = refundMoneyObj;
+      api.setFrozenOrThaw({
+          city: city,
+          province: province,
+          isBlocked: isBlocked
+        })
+        .then(res => {
+            dispatch({
+              type: 'package/refreshcate',
+              city,
+              province
+            });
 
-    console.log(buttonClicked(this))
-    console.log()
-    // wx.showLoading({
-    //   title: '正在支付',
-    //   mask: true
-    // }),
-    //   setTimeout(() => {
-    //     wx.hideLoading();
-    //   }, 2000),
-    // this.setData({ time: 10, bannedClick: true });
-    // this.countTime();
-		const { dispatch, refundMoneyObj } = this.props;
-		if (!refundMoneyObj) return;
-		const { id, city, province, promotionList, discountType } = refundMoneyObj;
-    const { selectId, deviceSno} = this.data;
-    // app.alert('111');
-		const order = {
-			feeStandardId: id,
-			num: selectId,
-		};
+            if (isBlocked == 0) {
+              app.alert('月卡已经解冻，可以继续使用骑士换电服务！')
+              setTimeout(() => wx.navigateBack({
+                delta: 3
+              }), 1000);
+            } else {
 
-		if (discountType === 1 && promotionList && promotionList.length) {
-			order.promotionId = selectId;
-			delete order.num;
-		}
-		api.packageOrder(order)
-      .then(orderNo =>  api.prePay({ orderNo, payType: 1, sno: deviceSno }).catch (err => {
-        //  app.alert(err.message);
-        wx.showModal({
-          title: '新版本续费需知',
-          content: '首次续费时，需扫描充电柜二维码进行续费',
-          cancelText: '稍后再续',
-          confirmText: '立刻扫描',
-          success: function (res) {
-            if (res.confirm) {
-              dispatch({ type: 'lease/scan' });
-            } else if (res.cancel) {
-              return;
+              app.alert('月卡冻结已生效，如需继续租电服务请解冻月卡！')
+              setTimeout(() => wx.navigateBack({
+                delta: 3
+              }), 1000);
+
+
+
             }
           }
-        });   }) )
-		.then(res => 
-    
-      sdk.wxPay(res))
-		.then(() => {
-			dispatch({ type: 'package/refreshPackage', city, province });
-		});
-	},
-	setOption(props = this.props) {
-		const { refundMoneyObj, list } = props;
-		if (!refundMoneyObj) return;
-		const { price, city, province, promotionList, discountType, giveList } = refundMoneyObj;
-		const data = discountType === 1 && promotionList && promotionList.length ?
-		promotionList.map(p => ({
-			id: p.id,
-			num: p.num,
-			fee: p.fee,
-			name: `${p.num}天免费无限次换电`,
-			remark: '优惠套餐'
-		}))
-		: discountType === 2 && giveList && giveList.length ? giveList.map(g => ({
-			id: g.fullNum,
-			num: g.fullNum + g.giveNum,
-			fee: (g.fullNum * price).toFixed(2),
-			name: `${g.fullNum + g.giveNum}天免费无限次换电`,
-			remark: `含赠送${g.giveNum}天`
-		})) : [1, 2, 3, 4, 5, 6].map(i => {
-			const id = i * 30;
-			return {
-				id,
-				num: id,
-				fee: (id * price).toFixed(2),
-				name: `${id}天免费无限次换电`,
-			};
-		});
-		this.setData({
-			data,
-			selectId: data[0].id,
-			selectItem: data[0],
-			packageOrder: getPackage(list, city, province)
-		});
-	},
-	didUpdate(props) {
-		this.setOption(props);
-	},
-  countTime() {
-    const { time } = this.data;
-    if (time <= 0) return;
-    setTimeout(() => {
-      this.setData({ time: time - 1 });
-      this.countTime();
-    }, 1000);
-  },
-	onShow() {
-		this.setOption();
-	},
-  	onLoad(option) {
-      let that=this;
-      wx.getStorage({key:'sno', success: function (res) {
-        const deviceSno=res.data;
-        console.log(deviceSno)
-        that.setData({
-          deviceSno,
+
+        ).catch(err => {
+          console.error(err);
         });
-       
-   }
 
-      })
+    },
+    pay() {
 
-  }
-},
-'app.user',
-'package.refundMoneyObj',
-'package.list'
+      buttonClicked(this);
+
+      console.log(buttonClicked(this))
+      console.log()
+      // wx.showLoading({
+      //   title: '正在支付',
+      //   mask: true
+      // }),
+      //   setTimeout(() => {
+      //     wx.hideLoading();
+      //   }, 2000),
+      // this.setData({ time: 10, bannedClick: true });
+      // this.countTime();
+
+      // wx.showLoading({
+      //   title: '正在支付',
+      //   mask:true
+      // })
+      // setTimeout(function () {
+      //   wx.hideLoading()
+      // }, 2000)
+
+      const {
+        dispatch,
+        refundMoneyObj
+      } = this.props;
+      if (!refundMoneyObj) return;
+      const {
+        id,
+        city,
+        province,
+        promotionList,
+        discountType
+      } = refundMoneyObj;
+      const {
+        selectId
+      } = this.data;
+      const deviceSno = wx.getStorageSync('sno');
+      const order = {
+        feeStandardId: id,
+        num: selectId,
+      };
+
+      if (discountType === 1 && promotionList && promotionList.length) {
+        order.promotionId = selectId;
+        delete order.num;
+      }
+      api.packageOrder(order)
+        .then(orderNo => api.prePay({
+          orderNo,
+          payType: 1,
+          sno: deviceSno
+        }).catch(err => {
+          //  app.alert(err.message);
+          wx.showModal({
+            title: '新版本续费需知',
+            content: '首次续费时，需扫描充电柜二维码进行续费',
+            cancelText: '稍后再续',
+            confirmText: '立刻扫描',
+            success: function(res) {
+              if (res.confirm) {
+                dispatch({
+                  type: 'lease/scan'
+                });
+              } else if (res.cancel) {
+                return;
+              }
+            }
+          });
+        }))
+        .then(res =>
+
+          sdk.wxPay(res))
+        .then(() => {
+          dispatch({
+            type: 'package/refreshPackage',
+            city,
+            province
+          });
+        });
+    },
+
+
+    setOption(props = this.props) {
+      const {
+        refundMoneyObj,
+        list
+      } = props;
+      if (!refundMoneyObj) return;
+      const {
+        price,
+        city,
+        province,
+        promotionList,
+        discountType,
+        giveList
+      } = refundMoneyObj;
+
+      const data = discountType === 1 && promotionList && promotionList.length ?
+        promotionList.map(p => ({
+          id: p.id,
+          num: p.num,
+          fee: p.fee,
+          // name: `${p.num}天免费无限次换电`,
+          name: `一个月内免费无限次换电`,
+          remark: '优惠套餐'
+        })) :
+        discountType === 2 && giveList && giveList.length ? giveList.map(g => ({
+          id: g.fullNum,
+          num: g.fullNum + g.giveNum,
+          fee: (g.fullNum * price).toFixed(2),
+          // name: `${g.fullNum + g.giveNum}天免费无限次换电`,
+          name: `免费内无限次换电`,
+          remark: `含赠送${g.giveNum}天`
+        })) : [1, 2, 3, 4, 5, 6].map(i => {
+          const id = i * 30;
+          return {
+            id,
+            num: id,
+            fee: (id * price).toFixed(2),
+            name: `${id}天免费无限次换电`,
+          };
+        });
+      this.setData({
+        data,
+        selectId: data[0].id,
+        selectItem: data[0],
+        packageOrder: getPackage(list, city, province)
+      });
+    },
+    didUpdate(props) {
+      this.setOption(props);
+
+    },
+    countTime() {
+      const {
+        time
+      } = this.data;
+      if (time <= 0) return;
+      setTimeout(() => {
+        this.setData({
+          time: time - 1
+        });
+        this.countTime();
+      }, 1000);
+    },
+    onShow() {
+      this.setOption();
+
+    },
+    onLoad(option) {
+      console.log('是否隐藏')
+      console.log(option)
+      const {
+        city,
+        flag,
+        validtime
+      } = option;
+      if (validtime !== "null" && flag == "true") {
+        api.remind(city).then(res => {
+          const {
+            count,
+            blockedPackageTime
+          } = res;
+          this.setData({
+            count: count,
+            blockedPackageTime: blockedPackageTime
+          })
+        }).catch(err => {
+          console.error(err);
+        });
+      }
+
+      const isblocked = option.isBlocked == "undefined" || option.isBlocked == "null" ? '0' : option.isblocked;
+      console.log(isblocked);
+      if (isblocked == "1") {
+
+        this.setData({
+          flag: false
+        })
+
+      } else if (flag == "true" && validtime != "null" && validtime !== "undefined") {
+        this.setData({
+          flag: false
+        })
+
+      } else {
+        this.setData({
+          flag: true
+        })
+      }
+
+      this.setData({
+        isblocked: isblocked
+      });
+
+    }
+  },
+  'app.user',
+  'package.refundMoneyObj',
+  'package.list'
 );

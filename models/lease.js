@@ -5,10 +5,11 @@ const { sdk } = require('../libs/platform-sdk/index');
 const { wait, getBalance, urlToSno } = require('../utils/util');
 const appApi = require('../services/app');
 const extend = require('./base');
-
+const app = getApp();
 const refreshOrderTime = 10000;
 let refreshOrderKey = 0;
 let showOrderLoadingKey = 0;
+let count=0;
 
 function showModal(title, content) {
 	return new Promise((res, ret) => {
@@ -38,14 +39,68 @@ module.exports = extend({
 		fetchOrder: false, // 是否已经请求了订单
 		changeBatteryOrderNo: null, // 换电池时新加的订单
 		message: '',
-		code: 0
+		code: 0,
+    staus:true
 	},
 	effects: {
+    *offlineScan({ url }, { put }){
+      const { app, lease: { fetchOrder } } = yield select(s => s);
+      let user = app.user;
+      if (!user) {
+        wx.showLoading({ title: '正在登录...', mask: true });
+        yield put({ type: 'app/login' });
+        const ac = yield take('app/loginSuccess');
+        user = ac.user;
+      }
+      const mobile = user.mobile;
+      if (!mobile) {
+        wx.navigateTo({ url: '../phoneNumber/phoneNumber?binding=true' });
+        return;
+      }
+      wx.showLoading({ title: '获取设备信息', mask: true });
+      if (!url) {
+        try {
+          url = yield call(sdk.scanQRCode);
+        } catch (error) {
+          wx.hideLoading();
+          return;
+        }
+      }
+      const sno = urlToSno(url);
+      if (!sno) {
+        wx.showModal({ title: '扫码错误', content: '二维码不正确' });
+        wx.hideLoading();
+        return;
+      }
+      // wx.navigateTo({ url: '../offline/offline?sno='+sno });
+      try {
+        const detail = yield call(appApi.getPinKey, sno);
+        wx.navigateTo({ url: '../offline/offline?Value=' + detail });
+      } catch (error) {
+
+        wx.hideLoading();
+        return;
+      }  
+
+
+      wx.hideLoading();
+       
+    },
+    *get({put}){
+      const { user } = yield select(s => s.app);
+           
+      console.log(user)
+    },
 		*scan({ url }, { put }) {
 			const { app, lease: { fetchOrder } } = yield select(s => s);
 			if (!fetchOrder) {
 				wx.showLoading({ title: '同步订单...', mask: true });
+        setTimeout(function () {
+
+          wx.hideLoading()
+        }, 15000);
 				yield take('lease/setFetchOrder');
+       
 			}
 			let user = app.user;
 			if (!user) {
@@ -54,6 +109,13 @@ module.exports = extend({
 				const ac = yield take('app/loginSuccess');
 				user = ac.user;
 			}
+
+       const mobile = user.mobile;
+  
+      if (!mobile) {
+        wx.navigateTo({ url: '../phoneNumber/phoneNumber?binding=true' });
+        return;
+      }
 			wx.showLoading({ title: '获取设备信息', mask: true });
 			if (!url) {
 				try {
@@ -61,7 +123,7 @@ module.exports = extend({
 				} catch (error) {
 					wx.hideLoading();
 					return;
-				}
+				}  
 			}
 			const sno = urlToSno(url);
 			if (!sno) {
@@ -70,8 +132,14 @@ module.exports = extend({
 				return;
 			}
 			try {
+        wx.setStorage({
+          key: 'sno',
+          data: sno,
+        })
 				const detail = yield call(appApi.getDeviceDetail, sno);
-				const { order } = yield select(s => s.lease);
+      
+        console.log(detail)
+        const { order } = yield select(s => s.lease); 
 				if (detail.onlineStatus !== 1) {
 					wx.hideLoading();
 					wx.showModal({ title: '设备离线', content: '当前电池柜已离线，暂不能租用。' });
@@ -91,7 +159,12 @@ module.exports = extend({
 				yield put({ type: 'set', sno, paySuccess: false, deviceDetail: detail });
 				wx.hideLoading();
 				if (order) {
-					yield call(showModal, '更换电池', '确定更换电池吗？');
+          	
+          if (order.statusCode == -2 || order.statusCode == 2){
+            wx.showModal({ title: '异常订单', content: '暂时不能租借，请联系管理员' });
+            return;
+          }
+        	yield call(showModal, '更换电池', '确定更换电池吗？');
 					yield put({ type: 'replace', sno });
 				} else {
 					wx.navigateTo({ url: '../pay/pay' });
@@ -100,6 +173,9 @@ module.exports = extend({
 				wx.hideLoading();
 			}
 		},
+      
+
+
 		*order({ payType, mode }, { put }) { // 下单支付
 			const { sno } = yield select(s => s.lease);
 			wx.showLoading({ title: '正在下单...', mask: true });
@@ -107,7 +183,7 @@ module.exports = extend({
 				const order = yield call(appApi.order, { sno });// 下单
 				yield put({ type: 'pay', order, payType, sno, checkOrder: true });
 			} catch (error) {
-				wx.hideLoading();
+				wx.hideLoading(); 
 			}
 		},
 		*pay({ order, payType, sno, checkOrder }, { put }) {
@@ -172,6 +248,7 @@ module.exports = extend({
 			refreshOrderKey = Math.random();
 			const thisKey = refreshOrderKey;
 			const { user } = yield select(s => s.app);
+      console.log(user)
 			if (user) {
 				let newData = null;
 				try {
@@ -196,6 +273,7 @@ module.exports = extend({
 						// wx.showModal({ title: '更换电池', content: '新电池柜门已打开，请取走电池。' });
 						// refreshOrderTime = 10000;
 					}
+       
 					yield put({ type: 'set', order: newData });
 					if (!newData.batterySno) return;// 没有电池不刷订单
 					const data = yield call(appApi.getDeviceData, newData.batterySno);// 刷新设备电量信息
@@ -207,11 +285,14 @@ module.exports = extend({
 			if (thisKey !== refreshOrderKey) return;
 			yield put({ type: 'refreshOrder' });
 		},
+
+    
 		*showOrderLoading({ orderNo, checkOrder }, { put }) { // 刷新状态框
 			wx.hideLoading();
 			refreshOrderKey = -1;// 停止刷新订单
-			showOrderLoadingKey = Math.random();
-			const thisKey = showOrderLoadingKey;
+      count = ++count;
+			// showOrderLoadingKey = Math.random();
+			// const thisKey = showOrderLoadingKey;
 			let res = null;
 			try {
 				res = yield call(appApi.ctrlState, orderNo, true);
@@ -221,20 +302,36 @@ module.exports = extend({
 			if (res) {
 				yield put({ type: 'set', message: res.msg, code: res.state });
 				if (!res.next) {
+          count = 0;
 					if (checkOrder) yield put({ type: 'set', paySuccess: true, lowPowerShowed: false });
 					yield put({ type: 'refreshOrder' });
 					yield call(wait, 3000);
 					yield put({ type: 'set', message: null, code: null });
+          
+        
 					return;
 				}
 			}
-			yield call(wait, 1000);
-			if (thisKey !== showOrderLoadingKey) return;// 防止重复触发
+			yield call(wait, 3000);
+			// if (thisKey !== showOrderLoadingKey) return;// 防止重复触发
+    
+      
+       console.log(count)
+      if (count >40) {
+        yield put({ type: 'set', message: null, code: null });
+        wx.showModal({
+          title: '超时结束',
+          content: '',
+        })
+       count =0;
+        return;
+      }
 			yield put({ type: 'showOrderLoading', orderNo, checkOrder });
 		},
 		*return(action, { put }) {
 			yield put({ type: 'set', changeBatteryOrder: null });
 			const { order, fetchOrder } = yield select(s => s.lease);
+      
 			let url = null;
 			try {
 				url = yield call(sdk.scanQRCode);

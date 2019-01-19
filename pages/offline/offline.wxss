@@ -1,0 +1,49 @@
+.Toptitle{
+  text-align: center;
+  margin: 100rpx auto 46rpx;
+  font-size: 40rpx;
+  font-weight: bold;
+}
+.toptto{
+
+  text-align: center;
+  margin: 30rpx auto 46rpx;
+  font-size: 30rpx;
+  color: red;
+
+}
+.content{
+  width: 660rpx;
+  padding:0 45rpx;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 100rpx;
+  font-size: 70rpx;
+  font-weight: bold;
+  
+}
+.iptbox{
+  width: 110rpx;
+  height: 96rpx;
+  margin-left: 20rpx;
+  border:1px solid black;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 15rpx;
+}
+.ipt{
+  width: 0;
+  height: 0;
+}
+.btn-area{
+  width: 80%;
+  margin-top: 60rpx;
+}
+.button_b{
+  margin-top: 300rpx;
+  width: 80%;
+}

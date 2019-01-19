@@ -17,18 +17,20 @@ App({
 	onLaunch(option) {
 	},
 	onShow(option) {
+ 
 		this.show++;
-		const { query } = option;
+		const { query } = option; 
 		const dispatch = getData('dispatch');
 		if (dispatch)dispatch({ type: 'lease/refreshOrder', init: true });
 		if (query.q) {
 			if (this.scancodeTime === query.scancode_time) return;
 			this.scancodeTime = query.scancode_time;
 			const url = decodeURIComponent(query.q);
-			console.log('扫码进入', url, query);
+	
 			this.scanInit = true;
 			dispatch({ type: 'lease/scan', url });
 		}
+   
 	},
 	data: {
 

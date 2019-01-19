@@ -1,14 +1,13 @@
 // index.js
 const config = require('../../config');
-const { getStore } = require('../../utils/getStore');
 const { getStoreToPage } = require('../../utils/pageUtil');
 const { isEqual, getDistance, getDeviceStateIconName } = require('../../utils/util');
 const api = require('../../services/app');
 const { callWxApi } = require('../../services/wx');
 const navigation = require('./navigation');
-
 const app = getApp();
-const getProps = getStore('app.user', 'app.wallets');
+
+
 const selfIcon = '../../assets/icon_self.png';
 const markerIcon = '../../assets/home_map_icon_positioning_nor.png';
 const offlineMarkerIcon = '../../assets/home_map_icon_positioning_nor_offline.png';
@@ -24,6 +23,7 @@ const marker = {
 };
 
 const SELF_ID = -1;
+
 
 const models = [
 	{ value: '1', name: '48' }
@@ -55,6 +55,7 @@ function getMarker(obj, selectId) {
 	};
 }
 
+
 getStoreToPage(
 	{
 		data: {
@@ -62,10 +63,11 @@ getStoreToPage(
 			location: null,
 			showBattery: false,
 			models,
+      longtimes:'',//清除定时任务
 			devices: [],
-			selectDevice: {
-        
-      },
+      user:'',
+      coupon:false,//兑换劵
+			selectDevice: {},
 			showDetail: false,
 			showPrivacy: false,
 			show: false,
@@ -74,9 +76,10 @@ getStoreToPage(
 			showMap: true,
 			polyline: [], // 导航路径
 			showCancelNav: false,
-      nick_name:'',
-      avatar:'',
-      customer_info:'',
+			icon: '',
+      nick_name: '',
+      avatar: '',
+      customer_info: '',
       customer_info_str: {
         "cellphones": [["", "18600164484"]], //数组 [[电话ID, 电话文本]]
       },
@@ -84,34 +87,58 @@ getStoreToPage(
         "title": "业务记录标题",
         "custom_fields": {
           "TextField_1": "普通文本内容",
-        }
-      }),
-    
+        } 
+      })
 		},
 		refreshTime: 20 * 1000,
 		didUpdate(nextProps) {
-			const { power, lowPowerShowed, order, code,user} = nextProps;
-			const data = {};
-      const nick_name = user.nickname;
-      const {avatar,mobile} = user;
-      console.log(mobile)
-      console.log(user)
-      const customer_info_str = JSON.stringify(this.data.customer_info_str)
-      
-      this.data.customer_info_str.cellphones = [["", mobile]]
+      const { power, lowPowerShowed, order, code, user,list} = nextProps;
+      console.log(list);     const { avatar, mobile, id, city, } = user;
+      const customer_info_str = JSON.stringify(this.data.customer_info_str);
       let customer_info = JSON.stringify(this.data.customer_info_str);
-      console.log(customer_info)
-			if (order && power < 30 && !lowPowerShowed) { //检测订单 电量 是否已提醒
+			const data = {};
+    
+      const nick_name = user.nickname;
+      const curupon =this.returnPoint();
+     
+     
+  
+      if (this.props) {
+        const curupons = setInterval(() => {
+          this.returnPoint();
+        }, 300000)
+      }
+      this.data.customer_info_str.cellphones = [["", mobile]]
+   
+        list.forEach((x, index) => {
+         const city=x.city;
+          const province= x.province;
+          if (x.isBlocked == 1 && x.blockedValid == true  ) {
+            const isBlocked = x.isBlocked == 1 ? 0 : 1;
+            api.setFrozenOrThaw({ city: city, province:province, isBlocked: isBlocked })
+              .then(res => {
+                this.props.dispatch({ type: 'package/refreshcate', city, province });
+                app.alert(city+'月卡解冻成功，可以继续扫码换电')
+              }
+              ).catch(err => {
+                console.error(err);
+              });
+        }
+        })
+      const { devices } = this.data;
+     
+			if (order && power < 20&& !lowPowerShowed) { //检测订单 电量 是否已提醒
 				const { devices } = this.data;
-         
-				const { latitude: selfLat, longitude: selfLng } = this.findSelf();
-				let nearDis = 100000;
+				const { latitude: selfLat, longitude:selfLng } = this.findSelf();
+				let nearDis = 1000000;
 				let name = '未知';
+    
 				devices.forEach(({ latitude, longitude, address }) => {
 					const dis = getDistance(latitude, longitude, selfLat, selfLng);
+          console.log(dis)
 					if (dis < nearDis) {
 						nearDis = dis;
-						name = address;
+						name =address;
 					}
 				});
 				data.lowPowerShow = true;
@@ -119,30 +146,57 @@ getStoreToPage(
 			} else {
 				data.lowPowerShow = false;
 			}
-			data.icon = getDeviceStateIconName(code);
 
-      this.setData({
-        data, nick_name, avatar, customer_info
-      });
+     
+
+			data.icon = getDeviceStateIconName(code);
+			this.setData(data); 
+      this.setData(nick_name, avatar, customer_info);
 			// if (!order && this.props && this.props.order) {
 			// 	app.alert('归还成功');
 			// }
+
+
 		},
 		markertap(e) { // 点击标点
 			const { devices } = this.data;
-      console.log(devices)
-      console.log(e)
+      // console.log(devices)
+      // console.log(e)
 			const id = e.markerId;
 			if (id === SELF_ID) return;
 			const target = devices.find(d => d.launchAreaId === id);
+      
 			this.setData({
 				markers: this.getMarkers(devices, id),
 				selectDevice: target
 			});
-			api.getDeviceDetail(target.sno).then(data => {
-				this.setData({ selectDevice: { ...target, ...data } });
-			});
+	
 		},
+    returnPoint() {
+      const {  id } = this.props.user;
+   
+      api.couponReturn({ userId:id}).then(res => {
+        const coupon =res
+        console.log(coupon)
+  this.setData({
+    coupon
+    })
+      
+
+      });
+    },
+    calcelCoupon(){
+      const { id } = this.props.user;
+      api.updateCouponReturn({ userId: id }).then(res => {
+        console.log('返回')
+        console.log(res)
+
+
+
+      });
+      this.setData({ coupon: false });
+    },
+
 		showBattery() {
 			this.setData({ showBattery: !this.data.showBattery });
 		},
@@ -158,6 +212,7 @@ getStoreToPage(
 		},
 		scan() { // 扫码逻辑
 			const { user, dispatch } = this.props;
+      console.log(user)
 			// if (!user || !user.mobile) {
 			// 	wx.showToast({
 			// 		title: '获取用户信息',
@@ -168,28 +223,52 @@ getStoreToPage(
 			// }
 			dispatch({ type: 'lease/scan' });
 		},
+    offlineScan() { // 扫码逻辑
+      const { user, dispatch } = this.props;
+    //    if (!user ) {
+    //   	wx.showToast({
+    //   		title: '用户未登录',
+    //   		icon: 'loading',
+    //   		duration: 2000
+    //   	});
+    //   	return;
+    //  }
+      dispatch({type:'lease/offlineScan'});
+    },
 		submitPrivacy() {
 			wx.setStorageSync(config.keys.privacy, true);
 			this.setData({ showPrivacy: false });
 			this.getLocation();
 		},
+    submitCoupon() {
+      clearInterval(point);
+      this.setData({ coupon: false });
+    },
 		goToPrivacy() {
 			this.goTo('../privacy/privacy');
 		},
+    mycoupon() {
+      const { id } = this.props.user;
+      api.updateCouponReturn({ userId: id }).then(res => {
+        console.log('返回')
+        console.log(res)
+      });
+      this.setData({ coupon: false });
+      this.goTo('../mycoupon/mycoupon');
+    },
 		toOrder() {
 			const { dispatch, order } = this.props;
 			dispatch({ type: 'order/toCurrentOrder', order });
 		},
+
+
 		getLocation() { // 10秒定位
 			clearTimeout(this.getLocationTimeId);
 			return callWxApi('getLocation', { type: 'gcj02' }).then(res => {
-        console.log('定位回调')
-        console.log(res)
+        // console.log('定位回调')
+        // console.log(res)
 				const { location, markers } = this.data;
-
 					const data = {};
-      
-          console.log(location)
 					if (!location) {
            
 						data.location = res;
@@ -213,7 +292,7 @@ getStoreToPage(
             
 						data.markers.unshift(selfMarker);
 					}
-        console.log(selfMarker )
+        // console.log(selfMarker )
 					if (!setMarker) {
             delete data.markers};
 					this.setData(data);
@@ -221,39 +300,96 @@ getStoreToPage(
 					return res;
 			}).catch(err => {
 				console.error('获取位置出错', err);
-				if (err.errMsg === 'getLocation:fail auth deny') {
-					app.alert('小程序需要获取您的位置信息以查看附近的电池柜，请授权位置信息', { success: () => {
+			if (err.errMsg == 'getLocation:fail auth deny') {
+      
+					app.alert('小程序需要获取您的位置信息以查看附近的换电柜，请允许授权位置信息！', { success: () => {
 						callWxApi('openSetting').then(newSetting => {
 							if (newSetting.authSetting['scope.userLocation']) {
-								this.getLocation();
+                setTimeout(this.getLocation.bind(this), 2000);
+                // this.getLocation();
+               
 							}
 						});// 打开设置让用户打开授权
 					} });
-				}
+      }
+
 			});
 		},
-		regionchange() {
-      console.log('regionchange');
-			this.regionchangeCount++;
-			if (this.regionchangeCount % 2) return;
-			const map = wx.createMapContext('map', this);
-			map.getCenterLocation({
-				success: ({ latitude, longitude }) => {
-					const { location, devices } = this.data;
-          console.log('latitude, longitude')
-          console.log(latitude, longitude)
-					if (location.latitude === latitude && location.longitude === longitude) { // 点击了地图
-						this.setData({
-							markers: this.getMarkers(devices),
-							selectDevice: {}
-						});
-						return;
-					}
-					const newLoc = { latitude, longitude };
-					this.setData({ location: newLoc });
-					this.getDeviceLocation(newLoc, 10);
-				}
-			});
+    clickcontrol(e) {
+      const map = wx.createMapContext('map', this);
+      map.moveToLocation();
+      
+    },
+		regionchange(e) {
+  
+      if (e.type == 'end') {
+        this.regionchangeCount++;
+        console.log(this.regionchangeCount)
+         if (this.regionchangeCount % 2) return;
+        const eType = e.type;
+        const map = wx.createMapContext('map', this);
+     
+     
+        map.getCenterLocation({
+          success: ({ latitude, longitude }) => {
+            const { location, devices } = this.data;
+            console.log(location)
+            //  if (location==null){
+            // app.alert('小程序需要获取您的位置信息以查看附近的电池柜，请授权位置信息', {
+            //   success: () => {
+            //     callWxApi('openSetting').then(newSetting => {
+            //       console.log(newSetting)
+            //       if (newSetting.authSetting['scope.userLocation']) {
+                    
+            //          setTimeout(this.getLocation.bind(this), 2000);
+            //         // this.getLocation();
+            //       }
+            //     });// 打开设置让用户打开授权
+            //   }
+            // });
+
+            // return;
+            //  }
+
+            if (location.latitude === latitude && location.longitude === longitude) { // 点击了地图
+              this.setData({
+                markers: this.getMarkers(devices),
+                // selectDevice: {}
+              });
+              return;
+            }
+            const newLoc = { latitude, longitude };
+            this.setData({ location: newLoc });
+            this.getDeviceLocation(newLoc, 10);
+          },
+      
+          fail: (res) => {
+  
+          },
+          complete: (complete) => {
+            // complete.authSetting = {
+            //   "scope.userInfo": true,
+            //   "scope.userLocation": true
+            // }
+     
+          }
+        
+    
+        });
+
+        
+   
+
+        
+      
+
+      } else { //begin
+      }
+		
+     
+     
+      
+		
 		},
 		hideLowPower() {
 			this.setData({ lowPowerShow: false });
@@ -265,7 +401,7 @@ getStoreToPage(
 				this.setData({
 					markers: this.getMarkers(devices),
 					devices,
-					selectDevice: {}
+				 selectDevice: {}  
 				});
 			});
 		},
@@ -284,7 +420,7 @@ getStoreToPage(
 		navigation() {
       const { selectDevice } = this.data;
       const { latitude, longitude, name, city } = selectDevice;
-      this.hideOther();
+     
       callWxApi('showModal', {
         content: '为了使导航更加精准，如果您未打开手机GPS功能，请先打开手机GPS功能。',
         showCancel: true,
@@ -297,19 +433,25 @@ getStoreToPage(
         // .then(({ points, data }) => {
 
         //   this.setData({
-       
+
         //     showCancelNav: true,
         //     show: true,
         //     selectDevice: {},
         //     markers: this.getMarkers(devices),
-      
+
         //   });
         // });
 		},
-    hideOther() { // 隐藏按钮与其他柜子，展示取消导航按钮
-      const { selectDevice, markers } = this.data;
-      const newMarkers = markers.filter(m => m.id === selectDevice.launchAreaId || m.id === SELF_ID);
-      this.setData({ markers: newMarkers, show: true, showCancelNav: true, });
+		hideOther() { // 隐藏按钮与其他柜子，展示取消导航按钮
+			const { selectDevice, markers } = this.data;
+			const newMarkers = markers.filter(m => m.id === selectDevice.launchAreaId || m.id === SELF_ID);
+			this.setData({ markers: newMarkers, show: false, showCancelNav: true });
+		},
+    immediate() {
+  
+      const {  user} = this.props;
+      console.log(user)
+
     },
 		cancelNav() {
 			const { devices } = this.data;
@@ -322,25 +464,29 @@ getStoreToPage(
 				showCancelNav: false
 			});
 		},
-   
-    onready(){
- 
-      
+    
+    onReady(){
+      console.log("onReady")
     },
 		onLoad() {
-      const { user } = this.props;
-      console.log(user)
       this.regionchangeCount = 0;
+      this.couponReturnCount=0;
+     this.immediate() ;
       const data = { showMap: false };
-    
       const privacy = wx.getStorageSync(config.keys.privacy);
       if (privacy) this.getLocation();
       else data.showPrivacy = true;
+      
       this.props.dispatch({ type: 'app/setBattery', batteryMode: models[0].value });
       this.setData(data);
       setTimeout(() => this.setData({ showMap: true, show: true }), 1000);
+
+  
+     
+     
 		},
 		onShow() {
+    
 			if (app.scanInit) {
 				app.scanInit = false;
 			}
@@ -352,14 +498,16 @@ getStoreToPage(
 		},
 		onShareAppMessage(res) {
 			const { user } = this.props;
-      
+      console.log(this.props)
 			return {
 				title: '骑士换电',
 				path: `/pages/index/index?id=${user.id}`
 			};
 		}
 	},
+ 
 	'app.user',
+  'package.list',
 	'app.batteryMode',
 	'lease.order',
 	'lease.power',

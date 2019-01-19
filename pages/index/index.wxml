@@ -28,13 +28,14 @@
 		var b = rad(lng1) - rad(lng2);
 		var s = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin(a / 2), 2) +
 		Math.cos(radLat1) * Math.cos(radLat2) * Math.pow(Math.sin(b / 2), 2)));
-		s = s * 6378.137;
+		s = s * 6378.137;  
 		return s.toFixed(1);
 	}
 
 	module.exports.getDistance = getDistance;
 </wxs>
 <view class="body">
+
 	<map 	id="map" 
  longitude="{{location.longitude||113.324520}}" 
 		latitude="{{location.latitude||23.099994}}" 
@@ -43,8 +44,9 @@
    bindmarkertap="markertap"
    bindcontroltap="controltap" 
   polyline="{{polyline}}"
+  show-location 
 	>
-
+<cover-image src="{{imgs.homeMyimg}}"  class='clickcontrol'   bindtap="clickcontrol" />
   	<!-- controls="{{controls}}" 
 	 markers="{{markers}}"  
 		polyline="{{polyline}}"
@@ -64,20 +66,31 @@
 
 
 
-<button class='buttonc' open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}">
+
+
+
+
+
+<!-- <cover-view class="marquee_container" style="--marqueeWidth--:-80em">
+    <cover-view class="marquee_text">各位骑士用户好，由于昨天系统服务器出现波动导致出现大家无法正常换电我们深感抱歉，我们已修复BUG并且会尽全力保障系统的运转 让大家有更好的体验 ，为此我们会在今天14:00 发放优惠劵给大家延长租期补偿，给您工作带来不便敬请谅解</cover-view>
+</cover-view> -->
+
+<button class='buttonc' open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}" >
 <cover-view class='buttonc_view'>
 <cover-image src="{{imgs.customer}}"  class='customers' />
-</cover-view>
+</cover-view> 
+
 </button>
 
 
 		<cover-view class="content-view {{selectDevice.launchAreaId?'active':''}}" wx:if="{{show}}">
 			<cover-view class="main-view">
 				<cover-image src="{{imgs.homeTabImg}}" class="background" />
-				<cover-view class="iconBut" bindtap="showBattery">
-						<cover-image src="{{imgs.homeIconModel}}" class="iconImage" />
+				<!-- <cover-view class="iconBut" bindtap="showBattery"> -->
+        <cover-view class="iconBut" bindtap="offlineScan">
+						<cover-image src="{{imgs.homeIconkeyboard}}" class="iconImage" />
 						<cover-view>
-							型号
+							PIN码换电
 						</cover-view>
 				</cover-view>
 				<cover-view class="scan-view">
@@ -92,7 +105,7 @@
 			</cover-view>
 			<cover-view class="hr" />
 			<cover-view class="detail-view">
-				<cover-view class="detail" style="padding-bottom: 0;">
+				<cover-view class="detail" >
 					<cover-view class="name-view">
 						<cover-view class="name">{{selectDevice.name}}</cover-view>
 						<cover-view class="des" style="overflow: scroll;height: 2.7em;white-space:pre-wrap;">{{m1.getDistance(selectDevice,markers)}}公里  {{selectDevice.city+selectDevice.address}}</cover-view>
@@ -159,21 +172,34 @@
 			</cover-view>
 		</modal>
 
-		<modal visible="{{lowPowerShow}}" bindcancel="hideLowPower" bindsubmit="hideLowPower">
+		<modal visible="{{lowPowerShow}}" bindcancel="hideLowPower" bindsubmit="hideLowPower" style="margin-top:-150rpx" >
 			<cover-view class="lowPowerContent">
 				<cover-image src="{{imgs.popIconLowBattery}}" class="lowPowerIcon"/>
 				<cover-view class="lowPowerText">电量不足，请及时更换！</cover-view>
 				<!-- <cover-view class="colorText" style="white-space:normal; padding: 0 1em;">附近归还点：{{nearReturnName}}</cover-view> -->
 			 </cover-view>
-		</modal>
+		</modal> 
+
+
 		<!-- <cover-view wx:if="{{showCancelNav}}" class="cancelNav button" bindtap="cancelNav">
 			取消导航
 		</cover-view> -->
 		<modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
 			<cover-view style="padding:1.5em 1em;">
-				<cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>
+					<cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/> 
 				<cover-view style="white-space:normal;">{{props.message}}</cover-view>
 			</cover-view>
-		</modal>    
+		</modal>   
+
+    		<modal title="优惠劵" visible="{{coupon}}" bindcancel="calcelCoupon" bindsubmit="mycoupon" cancel="忽略" submit="立即查看">
+			<cover-view class='coupon_view'>
+您的美团返惠使用劵已到账</cover-view>
+		
+		</modal>   
+
+
+
+
+
 	</map>
 </view>

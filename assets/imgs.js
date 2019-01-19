@@ -4,6 +4,7 @@
 const config = require('../config');
 
 const imgs = {
+  homeIconkeyboard: 'home_icon_keyboard.png',
 	batteryLeaseBtnTypeNor: 'battery_lease_btn_type_nor.png',
 	batteryLeaseBtnTypeSel: 'battery_lease_btn_type_sel.png',
 	batteryLeaseIconBalance: 'battery_lease_icon_balance.png',
@@ -39,6 +40,7 @@ const imgs = {
 	myOrderIconLeaseOfTheOrder: 'my_order_icon_lease_of_the_order.png',
 	myWalletIconRecord: 'my_wallet_icon_record.png',
 	myWalletImgDepositRefund: 'my_wallet_img_deposit_refund.png',
+  myWalletImgOnTheCard: 'my_wallet_img_on_the_card.png',
 	myWalletImgTopUpBalance: 'my_wallet_img_top_up_balance.png',
 	payIconTime: 'pay_icon_time.png',
 	paySuccessImg: 'pay_success_img.png',
@@ -90,10 +92,17 @@ const locImgs = {
 	homeTabImg: 'home_tab_img.png',
 	homeBtnScan: 'home_btn_scan.png',
 	homeIconModel: 'home_icon_model.png',
+  homeMyimg:'home_my_img.png',
 	homeIconMy: 'home_icon_my.png',
 	homeIconNavigation: 'home_icon_navigation.png',
 	homeIconInTheLease: 'home_icon_in_the_lease.png',
 	iconArrowRight: 'icon_arrow_right.png',
+  notice: 'zhuyi.png',
+  sale: 'sale.png',
+  myscal: 'myscal.png',
+  updatePhone:'updatePhone.png',
+  customer:'customer.png',
+  knight_Clock:'knight_Clock,png'
 };
 
 Object.keys(imgs).forEach(k => imgs[k] = `${config.imgUrl}${imgs[k]}`);

@@ -15,6 +15,11 @@
 	padding-left: 4em;
 	font-size: 0.8em;
 }
+.dess{
+  margin: 40rpx;
+	padding-left: 4em;
+	font-size: 1.6em;
+}
 .card{
 	background: transparent;
 	padding: 0 2em;

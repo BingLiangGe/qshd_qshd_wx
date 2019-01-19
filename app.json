@@ -1,6 +1,10 @@
 {
   "pages": [
 		"pages/index/index",
+    "pages/offline/offline",
+    "pages/depositFeedback/depositFeedback",
+    "pages/getcoupon/getcoupon",
+    "pages/mycoupon/mycoupon",
     "pages/buyCard/buyCard",		
     "pages/about/about",
     "pages/phoneNumber/phoneNumber",
@@ -14,8 +18,14 @@
 		"pages/recharge/recharge",
     "pages/wallet/wallet",
     "pages/wallet/record",
-    "pages/verifyMobile/verifyMobile"
+    "pages/verifyMobile/verifyMobile",
+    "pages/verifyMobile/modifyMobile"
   ],
+    "permission": {
+      "scope.userLocation": {
+        "desc": "你的位置信息将用于定位导航使用"
+      }
+    },
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#ffffff",

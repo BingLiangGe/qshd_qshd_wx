@@ -15,15 +15,15 @@
 
 	<view class="package" wx:for="{{props.list}}" wx:key="{{item}}">
 		<view class="city">{{item.city}}</view>
-		<view class="card-view" style="background-image: url({{imgs.myWalletImgDepositRefund}})">
-			<view class="des">押金</view>
-			<view class="card">
+		<view class="card-view" style="background-image: url({{item.companyId>0?imgs.myWalletImgOnTheCard:imgs.myWalletImgDepositRefund}})">
+			<view class="{{item.companyId>0?'dess':'des'}}">{{item.companyId>0?item.companyName+'企业用户':'押金'}} </view>
+			<view class="card"  hidden='{{item.companyId>0?true:false}}' >
 				<view class="money">
 					<small>￥</small>
 					<span>{{item.deposit||0}}</span>
 				</view>
 
-				<view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}">
+				<view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}"  hidden='{{item.companyId>0?true:false}}'>
      	退还押金
 			<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}"/>
         
@@ -36,13 +36,20 @@
 			</view>
 		</view>
 	
+
+
+
 		<view 
 			class="card-view" 
 			style="background-image: url({{imgs.myWalletImgTopUpBalance}})" 
 			bindtap="goToBuyCard" 
+      data-validtime="{{item.packageValidTime}}"
 			data-city="{{item.city}}" 
 			data-province="{{item.province}}"
+      data-isblocked="{{item.isBlocked}}"
+      data-flag="{{item.flag}}"
 		>
+    
 			<view class="des">{{item.validTime?item.validTime+' 前可无限次换电':'用电更优惠'}}</view>
 			<view class="card">
 				<view class="money" style="padding-left:0.3em;">
@@ -59,9 +66,11 @@
 
 <view class="item" bindtap="navigate" data-url="../wallet/record">
 	<image src="{{imgs.myWalletIconRecord}}" class="icon"/>
-	<span>交易记录</span>
+	<span>充值记录</span>
 	<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 </view>
+
+
 <view class="item" bindtap="returnBattery" wx:if="{{props.order}}" style="margin-top: 1em">
 	<span>归还电池</span>
 	<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
@@ -76,6 +85,7 @@
 		</view>
 	</view>
 </modal>
+
 <modal title="当前进度" visible="{{props.message}}" cancel="" submit="">
 	<view style="padding:1.5em 1em;">
 		<image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>

@@ -1,11 +1,22 @@
 <view class="card">
 	<image src="{{props.user?props.user.avatar||imgs.infoIconHeadSculpture:imgs.infoIconHeadSculpture}}" class="avatar"/>
-	<view>
+	<view style='  flex:3;'>
 		<view class="name color">{{props.user?props.user.nickname:''}}</view>
 		<view>{{mobile}}</view>
-		<view class="color">已缴纳押金：{{city}}</view>
+   	<view class="color">已缴纳押金:{{city}}</view>
+	
 	</view>
+  
+  <view class='' style=' flex:2;'>
+  	<view class="names color">ID：{{props.user?props.user.id:''}}</view>
+  	<button   class='contact'  open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}">
+	<view>在线客服</view>
+
+	</button>
+
+  </view>
 </view>
+
 <view class="list">
 	<view class="item bbr" bindtap="navigate" data-url="../wallet/wallet">
 		<image src="{{imgs.infoIconWallet}}" class="icon"/>
@@ -43,6 +54,9 @@
 		<span>联系客服</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
+
+  
+  
 	<view class="item" bindtap="navigate" data-url="../about/about">
 		<image src="{{imgs.infoIconAbout}}" class="icon"/>
 		<span>关于我们</span>

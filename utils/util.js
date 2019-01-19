@@ -30,10 +30,20 @@ const formatNumber = n => {
 	n = n.toString();
 	return n[1] ? n : `0${n}`;
 };
+function buttonClicked(self) {
+  self.setData({
+    buttonClicked: true
+  })
+  setTimeout(function () {
+    self.setData({
+      buttonClicked: false
+    })
+  }, 3000)
+}
 
 function request(url, opt) {
 	console.log('请求：', url, opt.data);
-	const timeout = opt.timeout || 30 * 1000;// 默认30秒超时
+	 const timeout =  30* 1000;// 默认30秒超时
 	const p = new Promise((resolve, ret) => {
 		wx.request({
 			...opt,
@@ -52,7 +62,9 @@ function request(url, opt) {
 					ret(res);
 				}
 			},
-			fail: ret
+			fail: ret =>{
+        console.log('请求');
+      }
 		});
 	});
 	return promiseTimeout(p, timeout);
@@ -65,6 +77,7 @@ function checkStatus(res) {
 function parseJSON() {
 
 }
+
 
 /**
  * 从扫描出来的url里解析出sno
@@ -284,6 +297,7 @@ function getDeviceStateIconName(code) {
 		case 202: // 换电池过程中的借电池过程：等待取出电池
 			return 'STATICO17';
 		case 300:// 换电池过程中的退电池过程：开门锁中
+
 		case 301:
 			return 'STATICO4';
 		case 302:
@@ -297,8 +311,12 @@ function getDeviceStateIconName(code) {
 			return 'STATICO12';
 		case 6100:
 		case 6101: // 打开门失败
+    case 6104:
+      return 'STATICO13';
 		case 7100:
 		case 7101:
+    case 7103:
+      return 'STATICO13';
 		case 8100:
 		case 8101:
 		case 8200:
@@ -317,6 +335,7 @@ function getDeviceStateIconName(code) {
 		case 8302:
 			return 'STATICO14';
 		case 6104:
+      return 'STATICO13';
 		case 7103:
 		case 8104:
 		case 8203:
@@ -332,5 +351,5 @@ module.exports = {
 	timeToDes, timeToValue, timeToDateString, isEqual, get,
 	cloneDeep, wait, paramsControl, setData, getData, getOrderListParams,
 	balanceType, getDistance, getBalance, promiseTimeout,
-	getDeviceStateIconName, getPackage, equalCity
+  getDeviceStateIconName, getPackage, equalCity, buttonClicked
 };

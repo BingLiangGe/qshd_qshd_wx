@@ -4,10 +4,11 @@ const { request } = require('../utils/util');
 
 const api = {
 	getOpenid: '/app/wx/getOpenid', // 使用code获取openid
+  userInfo: '/app/user/get',
 	recharge: '/app/order/charge/order', // 充值下单
 	order: '/app/order/consume/order', // 下单
 	prePay: '/app/wxPay/prePay', // 预支付
-	getUsingOrder: '/app/order/using/order', // 获取当前用户正在使用的订单
+	getUsingOrder:'/app/order/using/order', // 获取当前用户正在使用的订单
 	getOrder: '/app/order/list', // 获取订单列表
 	depositOrder: '/app/order/deposit/order', // 押金下单
 	feedback: {
@@ -19,7 +20,7 @@ const api = {
 	getCode: '/app/user/messageCodeBind', // 押金验证码
 	walletRecord: '/app/wallet/list', // 交易记录
 	getWxMobile: '/app/wx/getPhoneNumber', // 提供加密信息给后端解密
-	userInfo: '/app/user/get',
+
 	walletPay: '/app/wallet/pay',
 	walletList: '/app/wallet/balance',
 	getDeviceData: '/app/device/status', // 设备当前数据点状态
@@ -38,7 +39,18 @@ const api = {
 		url: '/app/wallet/groupByArea',
 		method: 'get'
 	}, // 获取当前用户拥有的套餐
-	feeStandardByArea: '/app/feeStandard/byArea' // 获取需要支付的押金金额
+	feeStandardByArea: '/app/feeStandard/byArea' ,// 获取需要支付的押金金额
+  couponExchange: '/app/coupon/exchange',
+  couponlist: '/app/coupon/list',
+  couponused: '/app/coupon/used',
+  userFeedbackList: '/app/wallet/refund/userfeedbacklist',
+  messageCodeChange: '/app/user/messageCodeChange',
+  changePhone: '/app/user/changePhone',
+  getPinKey:'/app/order/getPinKey',
+  setFrozenOrThaw:'/app/packages/order/setFrozenOrThaw',
+  remind:'/app/packages/order/remind',
+  couponReturn:'/app/coupon/couponReturn',
+  updateCouponReturn:'/app/coupon/updateCouponReturn'
 };
 
 const services = makeApi(api);

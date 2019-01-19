@@ -65,8 +65,8 @@ connectPage({
     wx.navigateBack();
   },
   navgate() {
-    wx.redirectTo({
-      url: '../index/index',
+    wx.navigateBack({
+      delta:4
     })
   },
   goToOrder() {

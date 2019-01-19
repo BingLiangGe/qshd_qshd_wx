@@ -1,0 +1,67 @@
+.content{
+width: 100%;
+height: 100%;
+  display:  flex;
+  flex-direction: column;
+
+
+
+
+
+}
+.title{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200rpx;
+  font-size: 50rpx;
+
+}
+
+.cashbox{
+  margin-top: 40rpx;
+   margin-left:130rpx;
+   margin-bottom: 60rpx;
+   border-radius: 20rpx;
+   height: 70rpx;
+   width:500rpx;
+   border:1px solid 	#E3E3E3;
+ 
+}
+.notice{
+  width: 50rpx;
+  height: 50rpx;
+}
+.attention{
+  margin-left: 100rpx;
+  margin-top: 80rpx;
+  display: flex;
+  align-items: center;
+}
+.notes{
+  margin-top: 30rpx;
+ margin-left: 120rpx;
+}
+.attention text{
+  padding-left: 10rpx;
+}
+.commission{
+  display: flex;
+ 
+  justify-content:center;
+  align-items: center;
+  margin-left: 25rpx;
+  border: 1px solid wheat;
+  font-size: 28rpx;
+}
+.commission_title{
+  display: flex;
+  flex-direction: column;
+  
+}
+.commission button{
+
+  width: 150rpx;
+  font-size: 20rpx;
+}
+

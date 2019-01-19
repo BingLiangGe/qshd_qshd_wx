@@ -52,8 +52,8 @@ function makeApi(paths) {
 				else if (res.code === '505') {
 					getData('dispatch')({ type: 'app/login' });
 				}
-				if (!needError) wx.showModal({ title: '接口错误', content: res.message });
-				throw new Error(`接口错误：${res.message}`);
+				if (!needError) wx.showModal({ title: '', content: res.message });
+				throw new Error(`${res.message}`);
 			});
 		});
 	}

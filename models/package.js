@@ -48,13 +48,37 @@ module.exports = extend({
 					// 刷一次
 				}
 			} catch (error) {
-				wx.showToast({ title: '刷新月卡出错', duration: 2000 });
+				wx.showToast({ title: '刷新月卡', duration: 2000 });
 			}
 			wx.hideLoading();
 			wx.navigateBack();
 		},
+    *refreshcate({ city, province }, { put }) { // 刷新月卡
+      // wx.showLoading({ title: '正在刷新月卡', mask: true });
+      const { list } = yield select(s => s.package);
+      const pkg = getPackage(list, city, province);
+      try {
+        yield put({ type: 'query' });
+        // 刷一次
+        for (let i = 0; i < 30; i++) {
+          yield call(wait, 1000);
+          const newList = yield select(s => s.package.newList);
+          const newPkg = getPackage(newList, city, province);
+          if ((!pkg && newPkg) || (pkg && pkg.packageValidTime !== newPkg.packageValidTime)) { // 从没有刷到有，或者是包月时间变更了，则视为成功
+            wx.hideLoading();
+            return;
+          }
+          yield put({ type: 'query' });
+          // 刷一次
+        }
+      } catch (error) {
+      
+      }
+      wx.hideLoading();
+      
+    },
 		*depositSuccess({ city, province }, { put }) { // 支付押金成功后，刷新套餐押金列表
-			wx.showLoading({ title: '正在刷新押金', mask: true });
+			wx.showLoading({ title: '正在刷新', mask: true });
 			try {
 				yield put({ type: 'query' });
 				// 刷一次
@@ -66,7 +90,7 @@ module.exports = extend({
 					// 刷一次
 				}
 			} catch (error) {
-				wx.showToast({ title: '刷新押金出错', duration: 2000 });
+				wx.showToast({ title: '刷新押金', duration: 2000 });
 			}
 			wx.hideLoading();
 			wx.navigateBack();

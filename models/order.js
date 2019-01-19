@@ -12,7 +12,8 @@ module.exports = extend({
 	state: {
 		nextPage: 1,
 		currentOrder: null,
-		list: []
+		list: [],
+    mycoupon:[],
 	},
 	effects: {
 		*query(action, { put }) {

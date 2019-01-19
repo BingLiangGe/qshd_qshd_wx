@@ -3,7 +3,8 @@ const { getStoreToPage } = require('../../utils/pageUtil');
 const { getPackage, getBalance, getDeviceStateIconName } = require('../../utils/util');
 const config = require('../../config');
 const { models } = require('../index/index');
-
+const api = require('../../services/app');
+const app = getApp();
 getStoreToPage({
 
   /**
@@ -16,8 +17,10 @@ getStoreToPage({
 		showModal: false,
 		price: 0,
 		balance: 0,
+    uppon:'',
 		singlePay: config.singlePay,
-		icon: ''
+		icon: '',
+    packageData:''
 	},
 
 	valueChange({ detail }) {
@@ -34,31 +37,59 @@ getStoreToPage({
 		this.goTo('../deposit/deposit');
 	},
 	goToBuyCard() {
-		this.goTo('../buyCard/buyCard');
+    const {packageData} =this.data;
+    const { isBlocked, flag, validtime, city, packageValidTime} =packageData;
+    console.log(packageData)
+    this.goTo(`../buyCard/buyCard?isblocked=${isBlocked}&flag=${flag}&validtime=${packageValidTime}&city=${city}`);
+
 	},
+  submitCoupon(){
+wx.navigateBack({
+  delta:1,
+})
+  },
+
+  goMyWallet(){
+    const { packageData} =this.data;
+    const { isBlocked, flag, validtime, city, packageValidTime } = packageData;
+    console.log(packageData)
+    this.goTo(`../buyCard/buyCard?isblocked=${isBlocked}&flag=${flag}&validtime=${packageValidTime}&city=${city}`);
+  },
 	didUpdate({ batteryMode, wallets, deviceDetail, list, paySuccess, user, code, refundMoneyObj }) { // 更新props时会调用
+     
 		if (this.props && !this.props.paySuccess && paySuccess) {
 			setTimeout(() => this.back(), 3000);
 		}
 		const data = { batteryMode };
 		const packageData = getPackage(list, deviceDetail.city, deviceDetail.province);
+    console.log(packageData)
 		data.showModal = !packageData || !packageData.deposit;
 		data.refundMoney = refundMoneyObj.deposit;
 		data.price = refundMoneyObj.price;
 		data.balance = getBalance(wallets).toFixed(2);
 		if (packageData) {
 			data.packageTime = packageData.validTime;
+      if (packageData.isBlocked == 1 && packageData.packageValidTime !== null) { //月卡冻结时的操作
+        this.setData({ uppon: true });
+      }
 		} else {
 			data.packageTime = false;
 		}
+
+  
+   
+
 		data.icon = getDeviceStateIconName(code);
 		this.setData(data);
+    this.setData({packageData:packageData});
 	},
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad() {
+    
+    
 	}
 },
 'app.user',
