@@ -172,13 +172,13 @@
 			</cover-view>
 		</modal>
 
-		<modal visible="{{lowPowerShow}}" bindcancel="hideLowPower" bindsubmit="hideLowPower" style="margin-top:-150rpx" >
+		<modals visible="{{lowPowerShow}}" bindcancel="hideLowPower" bindsubmit="hideLowPower" style="margin-top:-150rpx" >
 			<cover-view class="lowPowerContent">
 				<cover-image src="{{imgs.popIconLowBattery}}" class="lowPowerIcon"/>
 				<cover-view class="lowPowerText">电量不足，请及时更换！</cover-view>
 				<!-- <cover-view class="colorText" style="white-space:normal; padding: 0 1em;">附近归还点：{{nearReturnName}}</cover-view> -->
 			 </cover-view>
-		</modal> 
+		</modals> 
 
 
 		<!-- <cover-view wx:if="{{showCancelNav}}" class="cancelNav button" bindtap="cancelNav">

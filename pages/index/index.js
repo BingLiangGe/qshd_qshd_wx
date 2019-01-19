@@ -99,15 +99,15 @@ getStoreToPage(
 			const data = {};
     
       const nick_name = user.nickname;
-      const curupon =this.returnPoint();
+       const curupon =this.returnPoint();
      
      
   
-      if (this.props) {
-        const curupons = setInterval(() => {
-          this.returnPoint();
-        }, 300000)
-      }
+      // if (this.props) {
+      //   const curupons = setInterval(() => {
+      //     this.returnPoint();
+      //   }, 300000)
+      // }
       this.data.customer_info_str.cellphones = [["", mobile]]
    
         list.forEach((x, index) => {
@@ -165,35 +165,19 @@ getStoreToPage(
 			const id = e.markerId;
 			if (id === SELF_ID) return;
 			const target = devices.find(d => d.launchAreaId === id);
-      
-			this.setData({
-				markers: this.getMarkers(devices, id),
-				selectDevice: target
-			});
-	
-		},
+			this.setData({	markers: this.getMarkers(devices, id),	selectDevice: target});},
     returnPoint() {
       const {  id } = this.props.user;
-   
       api.couponReturn({ userId:id}).then(res => {
         const coupon =res
-        console.log(coupon)
-  this.setData({
-    coupon
-    })
-      
-
-      });
-    },
+        const curupons = setTimeout(() => { this.returnPoint(); }, 30000)
+        this.setData({ coupon})  }); 
+        },
     calcelCoupon(){
       const { id } = this.props.user;
       api.updateCouponReturn({ userId: id }).then(res => {
         console.log('返回')
-        console.log(res)
-
-
-
-      });
+        console.log(res)});
       this.setData({ coupon: false });
     },
 
