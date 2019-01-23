@@ -49,7 +49,8 @@ getStoreToPage({
     const couponKey = e.target.dataset.text;
     api.couponused({ couponKey }).then((res) => {
       console.log(res);
-      app.alert(res.used);
+      
+      app.alert(res.used)
       this.onLoad();
     }).catch(err => { console.error(err);; });
   },

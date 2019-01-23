@@ -52,9 +52,20 @@
     
 			<view class="des">{{item.validTime?item.validTime+' 前可无限次换电':'用电更优惠'}}</view>
 			<view class="card">
-				<view class="money" style="padding-left:0.3em;">
+				<!-- <view class="money" style="padding-left:0.3em;" wx:if="{{}}">
+
+					<span>{{item.validTime?'月卡使用中':'骑士换电月卡'}}</span>
+				</view> -->
+	<view class="money" style="padding-left:0.3em;" wx:if="{{item.validTime}}">
+        
+					<span>{{item.isBlocked==0?'月卡使用中':'用卡冻结中'}}</span>
+				</view>
+
+	<view class="money" style="padding-left:0.3em;" wx:else>
+        
 					<span>{{item.validTime?'月卡使用中':'骑士换电月卡'}}</span>
 				</view>
+
 				<view class="iconArrowRight">
 					{{item.validTime?'续费':'购买'}}
 					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>

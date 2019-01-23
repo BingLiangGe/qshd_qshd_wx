@@ -45,7 +45,10 @@ getStoreToPage({
       api.couponused({
           couponKey
         }).then((res) => {
-           app.alert("res.used");
+          if(res==true){
+           app.alert("使用成功");}else{
+            app.alert("优惠券使用失败");
+           }
           setTimeout(function() {
             wx.navigateBack({
               delta:1

@@ -5,7 +5,7 @@
 			<slot></slot>
 		</view>
 		<view class="modal-footer">
-			<view wx:if="{{cancel}}" class="modal-button" bindtap="onCancel">{{cancel}}</view>
+			<view wx:if="{{cancel}}" class="modal-button" bindtap="onCancel" >{{cancel}}</view>
 			<view wx:if="{{cancel&&submit}}" class="modal-br"/>
 			<view wx:if="{{submit}}" class="modal-button active" bindtap="onSubmit">{{submit}}</view>
 		</view>
