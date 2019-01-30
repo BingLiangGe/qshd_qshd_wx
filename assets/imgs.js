@@ -102,7 +102,9 @@ const locImgs = {
   myscal: 'myscal.png',
   updatePhone:'updatePhone.png',
   customer:'customer.png',
-  knight_Clock:'knight_Clock,png'
+  knight_Clock:'knight_Clock.png',
+  battery_cha:'battery_cha.png',
+  horn:'horn.png'
 };
 
 Object.keys(imgs).forEach(k => imgs[k] = `${config.imgUrl}${imgs[k]}`);

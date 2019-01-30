@@ -1,0 +1,55 @@
+page{
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+ align-items: center;
+}
+
+.content{
+  width: 90%;
+  
+  line-height: 60rpx;
+  border: 1px solid 	#F2F2F2;
+ 
+  background-color:	#FAFAFA ;
+margin-top: 30rpx;
+border-radius:15rpx;
+}
+.notice_title{
+   margin-top: 20rpx;
+ 
+  font-size: 34rpx;
+  margin-bottom: 20rpx;
+  margin-left: 30rpx;
+ color: black;
+ display: flex;
+}
+.title{
+  flex-grow: 1;
+ 
+  overflow: hidden;/*超出部分隐藏*/
+            white-space: nowrap;/*不换行*/
+            text-overflow:ellipsis;/*超出部分文字以...显示*/
+  margin-right: 20rpx;
+}
+.releaseTime{
+   flex-grow: 1;
+   font-size: 26rpx;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   color:#949494; 
+     overflow: hidden;/*超出部分隐藏*/
+            white-space: nowrap;/*不换行*/
+            text-overflow:ellipsis;/*超出部分文字以...显示*/
+  margin-right: 20rpx;
+}
+.noticeDetail{
+  /* display: flex;
+  flex-wrap:  wrap; */
+  text-indent:4em;
+  font-size: 32rpx;
+  color: #6B6B6B;
+  margin-bottom: 30rpx;
+
+}

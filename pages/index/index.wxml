@@ -35,17 +35,22 @@
 	module.exports.getDistance = getDistance;
 </wxs>
 <view class="body">
-
+  <!-- <cover-view class="marquee_container" style="--marqueeWidth--:-12em">
+    <cover-view class="marquee_text">各位骑士用户好，由于昨天系统服务器出现波动导致出现大家无法正常换电我们深感抱歉，我们已修复BUG并且会尽全力保障系统的运转 让大家有更好的体验 </cover-view>
+</cover-view> -->
 	<map 	id="map" 
  longitude="{{location.longitude||113.324520}}" 
 		latitude="{{location.latitude||23.099994}}" 
 	 markers="{{markers}}"
    bindregionchange="regionchange"
    bindmarkertap="markertap"
+   scale='14'
    bindcontroltap="controltap" 
   polyline="{{polyline}}"
   show-location 
+
 	>
+
 <cover-image src="{{imgs.homeMyimg}}"  class='clickcontrol'   bindtap="clickcontrol" />
   	<!-- controls="{{controls}}" 
 	 markers="{{markers}}"  
@@ -68,12 +73,17 @@
 
 
 
+  <cover-view class='notice'  hidden='{{showNotice}}' >
+   <cover-image  src="{{imgs.horn}}"    class='notice_horn' />
+ <cover-view class='notice_title' bindtap="navigate" data-url="../index/notic">{{noticeList[0].noticeDetail}}</cover-view> 
+  <cover-view class='notice_look'>
+  <!-- <cover-view class='notice_text' >查看全部</cover-view> -->
+  <cover-image  src="{{imgs.battery_cha}}"    class='notice_image' bindtap='hiddenNotice' />
+  </cover-view>
+  </cover-view>
 
 
 
-<!-- <cover-view class="marquee_container" style="--marqueeWidth--:-80em">
-    <cover-view class="marquee_text">各位骑士用户好，由于昨天系统服务器出现波动导致出现大家无法正常换电我们深感抱歉，我们已修复BUG并且会尽全力保障系统的运转 让大家有更好的体验 ，为此我们会在今天14:00 发放优惠劵给大家延长租期补偿，给您工作带来不便敬请谅解</cover-view>
-</cover-view> -->
 
 <button class='buttonc' open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}" >
 <cover-view class='buttonc_view'>
@@ -193,7 +203,7 @@
 
     		<modals title="优惠劵" visible="{{coupon}}" bindcancel="calcelCoupon" bindsubmit="mycoupon" cancel="忽略" submit="立即查看">
 			<cover-view class='coupon_view'>
-您的美团返惠使用劵已到账</cover-view>
+您的美团用车返惠劵已到账</cover-view>
 		
 		</modals>   
 

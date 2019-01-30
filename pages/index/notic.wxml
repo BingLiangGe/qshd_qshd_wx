@@ -1,0 +1,12 @@
+<view  class='content'  wx:for="{{noticList}}" wx:for-index="index" wx:for-item="item">
+
+<view class='notice_title'>
+<view class='title'>{{item.title}}</view>
+<view class='releaseTime'>{{item.releaseTime}}</view>
+</view>
+<view class='noticeDetail'>
+{{item.noticeDetail}}
+
+</view>
+
+</view>

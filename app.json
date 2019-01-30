@@ -1,6 +1,7 @@
 {
   "pages": [
 		"pages/index/index",
+    "pages/index/notic",
     "pages/offline/offline",
     "pages/depositFeedback/depositFeedback",
     "pages/getcoupon/getcoupon",

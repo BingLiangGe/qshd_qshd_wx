@@ -42,7 +42,7 @@
 		<view 
 			class="card-view" 
 			style="background-image: url({{imgs.myWalletImgTopUpBalance}})" 
-			bindtap="goToBuyCard" 
+			bindtap="{{item.validTime?'goToBuyCard':'用电更优惠'}}" 
       data-validtime="{{item.packageValidTime}}"
 			data-city="{{item.city}}" 
 			data-province="{{item.province}}"
@@ -58,7 +58,7 @@
 				</view> -->
 	<view class="money" style="padding-left:0.3em;" wx:if="{{item.validTime}}">
         
-					<span>{{item.isBlocked==0?'月卡使用中':'用卡冻结中'}}</span>
+					<span>{{item.isBlocked==0?'月卡使用中':'月卡冻结中'}}</span>
 				</view>
 
 	<view class="money" style="padding-left:0.3em;" wx:else>
@@ -66,8 +66,13 @@
 					<span>{{item.validTime?'月卡使用中':'骑士换电月卡'}}</span>
 				</view>
 
-				<view class="iconArrowRight">
-					{{item.validTime?'续费':'购买'}}
+<view class="iconArrowRight"  wx:if="{{item.validTime.length}}">
+					<!-- {{item.validTime?'详情':'购买'}} -->
+			详情
+					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
+				</view>
+				<view class="iconArrowRight" wx:else>
+					{{item.validTime?'详情':'购买'}}
 					<image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow"/>
 				</view>
 			</view>

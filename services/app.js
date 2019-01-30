@@ -50,7 +50,8 @@ const api = {
   setFrozenOrThaw:'/app/packages/order/setFrozenOrThaw',
   remind:'/app/packages/order/remind',
   couponReturn:'/app/coupon/couponReturn',
-  updateCouponReturn:'/app/coupon/updateCouponReturn'
+  updateCouponReturn:'/app/coupon/updateCouponReturn',
+  getNotice: '/app/notice/getNotice'
 };
 
 const services = makeApi(api);

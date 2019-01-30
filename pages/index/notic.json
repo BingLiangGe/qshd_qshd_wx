@@ -1,0 +1,8 @@
+{
+  "backgroundColor": "#efefef",
+  "navigationBarTitleText": "骑士公告",
+  "usingComponents": {
+    "modal": "../../components/coverModal/coverModal",
+    "modals": "../../components/coverModals/coverModals"
+  }
+}

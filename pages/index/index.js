@@ -83,12 +83,14 @@ getStoreToPage({
 		data: {
 			markers: [],
 			location: null,
+      showNotice:true,
 			showBattery: false,
       curupons:'',//轮询定时器
 			models,
 			longtimes: '', //清除定时任务
 			devices: [],
 			user: '',
+      noticeList:'',//公告详情
 			coupon: false, //兑换劵
 			selectDevice: {},
 			showDetail: false,
@@ -250,19 +252,21 @@ getStoreToPage({
       })
     }); 
   },
-		returnPoint() {
-      // // const { id } = this.props.user;
-      // this.setData({
-      //   longtimes:setInterval(() => {
-      //   console.log('轮询')
-			//   }, 4000)
-      // })
-      //   // api.couponReturn({
-      //   //   userId: id
-      //   // }).then(res => {
-      //   //   const coupon = res
-      //   //   this.setData({ coupon })
-      //   // });
+
+getNotice() {
+    
+      api.getNotice().then(res => {
+        console.log(res);
+        if(res){
+          const noticeList = res;
+          const notic = wx.setStorageSync('noticeList', noticeList)
+          this.setData({ noticeList, showNotice:false });
+        }else{
+          this.setData({ showNotice: true})
+        }
+     
+      
+     });
       
   
      
@@ -605,6 +609,10 @@ getStoreToPage({
 			//   });
 			// });
 		},
+  hiddenNotice() {//隐藏公告
+    this.setData({ showNotice: true });
+
+  },
 		hideOther() { // 隐藏按钮与其他柜子，展示取消导航按钮
 			const {
 				selectDevice,
@@ -634,13 +642,11 @@ getStoreToPage({
 
 		onReady() {
 			console.log("onReady")
+     
 		},
 		onLoad() {
 			this.regionchangeCount = 0;
 			this.couponReturnCount = 0;
-	
-     
-
 			const data = {
 				showMap: false
 			};
@@ -658,10 +664,20 @@ getStoreToPage({
 				show: true
 			}), 1000);
 
-  const curupons = setTimeout(() => {
-         this.heartReport();
-         return;
-       }, 10000)
+     
+   const curupons=setInterval(()=>{ const { user } = this.props;
+    if(user){
+       this.heartReport();
+        this.getNotice();
+       clearInterval(curupons);
+     }
+   },1000)
+    
+
+    
+  
+  
+ 
 
 
 		},

@@ -14,7 +14,7 @@
  }
 
 .marquee_container{
-  background-color: #fe4655;
+  
   height: 50rpx;
   line-height: 44rpx;
   position: relative;
@@ -26,7 +26,7 @@
   animation-play-state: paused;
 }
 .marquee_text{
-  color:#fff;
+ 
   font-size: 28rpx;
   display: inline-block;
   white-space: nowrap;
@@ -313,3 +313,44 @@ background: white;
   margin-top:300rpx;
   
 }
+.notice{
+  background-color: #FF0000;
+  height: 70rpx;
+  color: white;
+  display: flex;
+  
+  opacity:0.75; 
+  align-items: center;
+  width: 100%;
+  /* flex-direction: column;  */
+}
+.notice_title{
+  display: flex;
+flex-grow: 3;
+margin-left: 10rpx;
+overflow: hidden;
+text-overflow:ellipsis;
+white-space: nowrap;
+}
+.notice_look{
+  display: flex;
+  justify-content: center;
+ flex-grow:1;
+ align-items: center;
+}
+.notice_horn{
+  margin-left: 4rpx;
+     width: 40rpx;
+  height: 40rpx;
+}
+.notice_image{
+
+
+  width: 40rpx;
+  height: 40rpx;
+}
+.notice_text{
+ text-decoration: underline overline;  
+  margin-right: 10rpx;
+}
+
