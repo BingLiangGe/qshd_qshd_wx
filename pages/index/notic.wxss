@@ -6,7 +6,7 @@ page{
 }
 
 .content{
-  width: 90%;
+  width: 95%;
   
   line-height: 60rpx;
   border: 1px solid 	#F2F2F2;
@@ -17,26 +17,28 @@ border-radius:15rpx;
 }
 .notice_title{
    margin-top: 20rpx;
- 
+
   font-size: 34rpx;
   margin-bottom: 20rpx;
   margin-left: 30rpx;
  color: black;
  display: flex;
+ 
 }
 .title{
   flex-grow: 1;
- 
+ display: flex;
   overflow: hidden;/*超出部分隐藏*/
             white-space: nowrap;/*不换行*/
             text-overflow:ellipsis;/*超出部分文字以...显示*/
-  margin-right: 20rpx;
+  margin-right: 10rpx;
 }
 .releaseTime{
+ 
    flex-grow: 1;
    font-size: 26rpx;
    display: flex;
-   justify-content: center;
+   justify-content: flex-end;
    align-items: center;
    color:#949494; 
      overflow: hidden;/*超出部分隐藏*/

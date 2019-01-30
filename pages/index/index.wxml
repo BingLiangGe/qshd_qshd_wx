@@ -75,10 +75,10 @@
 
   <cover-view class='notice'  hidden='{{showNotice}}' >
    <cover-image  src="{{imgs.horn}}"    class='notice_horn' />
- <cover-view class='notice_title' bindtap="navigate" data-url="../index/notic">{{noticeList[0].noticeDetail}}</cover-view> 
-  <cover-view class='notice_look'>
+ <cover-view class='notice_title' bindtap="navigate" data-url="../index/notic">{{noticeList[0].title}}</cover-view> 
+  <cover-view class='notice_look ' bindtap='hiddenNotice'>
   <!-- <cover-view class='notice_text' >查看全部</cover-view> -->
-  <cover-image  src="{{imgs.battery_cha}}"    class='notice_image' bindtap='hiddenNotice' />
+  <cover-image  src="{{imgs.battery_cha}}"    class='notice_image'  />
   </cover-view>
   </cover-view>
 
@@ -162,7 +162,7 @@
 			</cover-view>
 		</cover-view>
 
-		<modal title="默认的电池型号" visible="{{showBattery}}" style="height:9em;" bindcancel="showBattery" bindsubmit="selectBattery">
+		<!-- <modal title="默认的电池型号" visible="{{showBattery}}" style="height:9em;" bindcancel="showBattery" bindsubmit="selectBattery">
 			<cover-view 
 				wx:for="{{models}}" 
 				wx:key="{{item.value}}"
@@ -173,7 +173,7 @@
 				{{item.name}}
 				<cover-view wx:if="{{item.value===props.batteryMode}}" class="unit">v</cover-view>
 			</cover-view>
-		</modal>
+		</modal> -->
 
 		<modal title="用户许可与隐私政策" visible="{{showPrivacy}}" bindcancel="goToPrivacy" bindsubmit="submitPrivacy" cancel="查看" submit="同意并继续">
 			<cover-view class="text color tilte">欢迎进入“骑士换电”小程序！</cover-view>

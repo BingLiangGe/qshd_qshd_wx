@@ -326,7 +326,7 @@ background: white;
 }
 .notice_title{
   display: flex;
-flex-grow: 3;
+flex-grow: 5;
 margin-left: 10rpx;
 overflow: hidden;
 text-overflow:ellipsis;
@@ -334,20 +334,21 @@ white-space: nowrap;
 }
 .notice_look{
   display: flex;
-  justify-content: center;
- flex-grow:1;
+  justify-content: flex-end;
+ flex-grow:3;
  align-items: center;
 }
 .notice_horn{
-  margin-left: 4rpx;
+ margin-right: 20rpx;
      width: 40rpx;
   height: 40rpx;
 }
 .notice_image{
 
 
-  width: 40rpx;
-  height: 40rpx;
+  width: 35rpx;
+  height: 35rpx;
+  margin-right: 20rpx;
 }
 .notice_text{
  text-decoration: underline overline;  

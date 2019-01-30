@@ -257,7 +257,7 @@ getNotice() {
     
       api.getNotice().then(res => {
         console.log(res);
-        if(res){
+        if(res.length!==0){
           const noticeList = res;
           const notic = wx.setStorageSync('noticeList', noticeList)
           this.setData({ noticeList, showNotice:false });
