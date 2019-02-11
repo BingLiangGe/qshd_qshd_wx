@@ -186,8 +186,8 @@
 
 .order-view{
 	position: fixed;
-	width: 72vw;
-	top: 5vw;
+	width: 70vw;
+	top: 10vw;
 	left: 14vw;
 }
 .order{
