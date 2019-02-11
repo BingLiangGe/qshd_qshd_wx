@@ -73,14 +73,14 @@
 
 
 
-  <cover-view class='notice'  hidden='{{showNotice}}' >
+  <!-- <cover-view class='notice'  hidden='{{showNotice}}' >
    <cover-image  src="{{imgs.horn}}"    class='notice_horn' />
  <cover-view class='notice_title' bindtap="navigate" data-url="../index/notic">{{noticeList[0].title}}</cover-view> 
   <cover-view class='notice_look ' bindtap='hiddenNotice'>
-  <!-- <cover-view class='notice_text' >查看全部</cover-view> -->
+ 
   <cover-image  src="{{imgs.battery_cha}}"    class='notice_image'  />
   </cover-view>
-  </cover-view>
+  </cover-view> -->
 
 
 
