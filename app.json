@@ -1,6 +1,7 @@
 {
   "pages": [
 		"pages/index/index",
+    "pages/cardRecord/cardRecord",
     "pages/index/notic",
     "pages/offline/offline",
     "pages/depositFeedback/depositFeedback",
@@ -19,7 +20,6 @@
 		"pages/recharge/recharge",
     "pages/wallet/wallet",
     "pages/wallet/record",
-    "pages/cardRecord/cardRecord",
     "pages/verifyMobile/verifyMobile",
     "pages/verifyMobile/modifyMobile"
   ],

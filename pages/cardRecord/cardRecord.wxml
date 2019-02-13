@@ -1,1 +1,21 @@
-<view>132</view>
+<view class='content'>
+  <view class='list'>
+    <view class='list_date'>
+      <view style='flex:4;margin-left:30rpx;'>到期时间：
+        <text>2019.2.20</text>
+      </view>
+      <view style='flex:1'>使用卡</view>
+    </view>
+    <view class='list_title'>
+      <view style='margin-left:30rpx;color:black;'>31天使用卡</view>
+      <view class='usage'>待使用</view>
+    </view>
+
+    <view class='list_button'>
+      <view class='buttonRefund'>冻结</view>
+      <view class='buttonFreeze'>退款</view>
+    </view>
+  </view>
+
+<button class='byCard'>购买月卡</button>
+</view>

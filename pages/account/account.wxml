@@ -17,7 +17,23 @@
   </view>
 </view>
 
+  <!-- <view class='notice'  hidden='{{showNotice}}' >
+   <image  src="{{imgs.horn}}"    class='notice_horn' />
+ <view class='notice_title' bindtap="navigate" data-url="../index/notic">{{noticeList[0].title}}</view> 
+  <!-- <view class='notice_look ' bindtap='hiddenNotice'>
+ 
+  <image  src="{{imgs.battery_cha}}"    class='notice_image'  />
+  </view>
+  </view> -->
+
+
 <view class="list">
+	<view class="item bbr" bindtap="navigate" data-url="../index/notic">
+		<image src="{{imgs.horn_one}}" class="icon"/>
+		<span>系统公告</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+
 	<view class="item bbr" bindtap="navigate" data-url="../wallet/wallet">
 		<image src="{{imgs.infoIconWallet}}" class="icon"/>
 		<span>我的钱包</span>

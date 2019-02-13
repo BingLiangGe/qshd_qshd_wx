@@ -668,7 +668,7 @@ getNotice() {
    const curupons=setInterval(()=>{ const { user } = this.props;
     if(user){
        this.heartReport();
-        // this.getNotice();
+        this.getNotice();
        clearInterval(curupons);
      }
    },1000)

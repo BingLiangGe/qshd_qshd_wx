@@ -314,12 +314,12 @@ background: white;
   
 }
 .notice{
-  background-color: #FF0000;
+  background-color: #2770e1;
   height: 70rpx;
   color: white;
   display: flex;
   
-  opacity:0.75; 
+  opacity:0.85; 
   align-items: center;
   width: 100%;
   /* flex-direction: column;  */

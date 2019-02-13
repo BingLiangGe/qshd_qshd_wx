@@ -48,7 +48,7 @@ border-radius:15rpx;
   /* display: flex;  
   flex-wrap:  wrap; */
   width: 100%;
-  text-indent:2em;
+  text-indent:1.9em;
   font-size: 32rpx;
   color: #6B6B6B;
   margin-bottom:30rpx;
