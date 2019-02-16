@@ -5,7 +5,7 @@
 <view class='releaseTime'>{{item.releaseTime}}</view>
 </view>
 <view class='noticeDetail'>
-<text>{{item.noticeDetail}}</text>
+<text style='padding-left: 6rpx;padding-right: 4rpx;'>{{item.noticeDetail}}</text>
 
 </view>
 

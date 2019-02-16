@@ -1,7 +1,8 @@
 <view class="content" wx:if="{{!packageOrder||!packageOrder.validTime}}">
 	<view class="header" style="background-image: url({{imgs.myWalletImgTopUpBalance}})">
 		<view class="title">骑士换电·月卡</view>
-		<view class="des">有效期{{selectItem.num}}天</view>
+		<!-- <view class="des">有效期{{selectItem.num}}天</view> -->
+    <view class="des">有效期一个月</view>
 	</view>
 	<view>
 		<view class="h1">
@@ -40,7 +41,7 @@
 
 <button bindtap="{{!buttonClicked?'pay':''}}" class="bottomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'购买'}}</button>
 
-  <view  class="{{isblocked==0?'freeze':'freeze-gary'}}"    bindtap='showModals'   hidden="{{flag}}">{{isblocked==0?'冻结月卡':'月卡解冻'}}</view>
+  <!-- <view  class="{{isblocked==0?'freeze':'freeze-gary'}}"    bindtap='showModals'   hidden="{{flag}}">{{isblocked==0?'冻结月卡':'月卡解冻'}}</view> -->
 
   		<modal title="冻结月卡功能介绍" visible="{{coupon}}" bindcancel="hideLowPower" bindsubmit="isFreeze" cancel="取消" submit="确认">
 			<view style="padding:1.5em 1em;">

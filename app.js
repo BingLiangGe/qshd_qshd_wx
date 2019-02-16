@@ -21,7 +21,7 @@ App({
 		this.show++;
 		const { query } = option; 
 		const dispatch = getData('dispatch');
-		if (dispatch)dispatch({ type: 'lease/refreshOrder', init: true });
+		if (dispatch)dispatch({ type:'lease/refreshOrder', init: true });
 		if (query.q) {
 			if (this.scancodeTime === query.scancode_time) return;
 			this.scancodeTime = query.scancode_time;

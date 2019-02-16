@@ -13,11 +13,11 @@ button{
 	color: #fff;
 	font-size: 28rpx;
 	border-radius: 35rpx;
-	box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+	/* box-shadow: 0 1px 5px rgba(0,0,0,0.2); */
 	margin-top: 1em;
 }
 button.disabled{
-	background: #737373;
+	/* background: #737373; */
 }
 
 .small,small{

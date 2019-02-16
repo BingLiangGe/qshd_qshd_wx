@@ -7,46 +7,22 @@ const app = getApp();
 
 getStoreToPage({
   data: {
-    city: '',
-    showModal: true,
-    time: 0,
-    buttonClicked: false,
+    userList:'',
+    isblocked:'',
+    flag:'',
+    validtime:'',
+    city:''
   },
-  bannedClick: false,
-  city: 0,
-  cityChange({ detail: { value } }) {
-    this.city = value[0];
-  },
-  hideModal() {
-    this.setData({ showModal: false });
-  },
-  pay() {
-    buttonClicked(this);
 
-    // this.setData({ time: 10, bannedClick: true });
-    // this.countTime();
-    const { refundMoneyObj } = this.props;
-    if (!refundMoneyObj) return;
-    api.depositOrder({ feeStandardId: refundMoneyObj.id })
-      .then(res => {
-        this.order = res;
-        return api.prePay({
-          orderNo: res.chargeOrderNo,
-          payType: 1
-        });
-      })
-      .then(res => sdk.wxPay(res))
-      .then(() => {
-        if (this.order.firstGiveNum) {
-          app.alert(`当前是首次使用，系统赠送您时长为${this.order.firstGiveNum}天的使用期`, { success: () => this.success() });
-        } else {
-          this.success();
-        }
-      });
-  },
-  success() {
-    const { dispatch, refundMoneyObj: { city, province } } = this.props;
-    dispatch({ type: 'package/depositSuccess', city, province });
+
+  goToBuyCard(e) {
+  
+
+ 
+    const { isblocked, flag, validtime, city}=this.data
+    console.log(isblocked)
+    this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
+    // this.goTo(`../cardRecord/cardRecord?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
   },
   didUpdate(props) {
     const { refundMoneyObj } = props;
@@ -62,6 +38,15 @@ getStoreToPage({
       this.countTime();
     }, 1000);
   },
+  onLoad(option) {
+    console.log(option)
+    const { isblocked,flag,validtime,city}=option;
+    let userList = wx.getStorageSync('userList');
+    console.log(userList)
+    this.setData({
+      userList, isblocked, flag, validtime, city
+    })
+  }
 },
   'app.user',
   'lease.deviceDetail',

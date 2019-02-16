@@ -42,14 +42,15 @@
 		<view 
 			class="card-view" 
 			style="background-image: url({{imgs.myWalletImgTopUpBalance}})" 
-			bindtap="goToBuyCard" 
+			bindtap="{{item.validTime?'goTocardRecord':'goToBuyCard'}}" 
       data-validtime="{{item.packageValidTime}}"
 			data-city="{{item.city}}" 
 			data-province="{{item.province}}"
       data-isblocked="{{item.isBlocked}}"
       data-flag="{{item.flag}}"
+      data-userlist="{{item.userTimePackageOrderList}}"
 		>
-    
+    		
 			<view class="des">{{item.validTime?item.validTime+' 前可无限次换电':'用电更优惠'}}</view>
 			<view class="card">
 				<!-- <view class="money" style="padding-left:0.3em;" wx:if="{{}}">

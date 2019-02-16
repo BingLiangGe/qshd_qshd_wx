@@ -6,7 +6,9 @@ getStoreToPage({
     showTel: false,
     showNotice:false,
     noticeList:'',
+    display: '',
     city: '',
+    onPageScroll:'100%',
     nick_name: '',
     avatar: '',
     customer_info: '',
@@ -21,6 +23,34 @@ getStoreToPage({
     wx.makePhoneCall({
       phoneNumber: '4008321832'
     });
+  },
+  showview() {
+    this.setData({
+      display: "block"
+    })
+  },
+  hideview() {
+    this.setData({
+      display: "none"
+    })
+  }
+,
+  onPageScroll(e) {
+    console.log(e.scrollTop);//{scrollTop:99}
+    let that=this;
+    const scrollTop = e.scrollTop;
+    wx.getSystemInfo({
+      success(res) {
+        console.log(res);
+        // 屏幕宽度、高度
+        const windowHeight = res.windowHeight + scrollTop;
+        console.log(windowHeight);
+       
+        that.setData({ onPageScroll: windowHeight })
+      }
+    })
+  
+ 
   },
   getNotice() {
 

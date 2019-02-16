@@ -9,7 +9,7 @@ const api = {
 	order: '/app/order/consume/order', // 下单
 	prePay: '/app/wxPay/prePay', // 预支付
 	getUsingOrder:'/app/order/using/order', // 获取当前用户正在使用的订单
-	getOrder: '/app/order/list', // 获取订单列表
+	getOrder: '/app/order/list',  // 获取订单列表
 	depositOrder: '/app/order/deposit/order', // 押金下单
 	feedback: {
 		url: '/app/feedback/create',
@@ -51,7 +51,8 @@ const api = {
   remind:'/app/packages/order/remind',
   couponReturn:'/app/coupon/couponReturn',
   updateCouponReturn:'/app/coupon/updateCouponReturn',
-  getNotice: '/app/notice/getNotice'
+  getNotice: '/app/notice/getNotice',
+  retreatTimePackage:'/app/packages/retreatTimePackage'
 };
 
 const services = makeApi(api);

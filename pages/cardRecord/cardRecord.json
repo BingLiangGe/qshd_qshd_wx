@@ -1,6 +1,6 @@
 {
   "navigationBarTitleText": "月卡记录",
-  "disableScroll": true,
+ 
   "usingComponents": {
     "modal": "../../components/modal/modal"
   }

@@ -65,22 +65,56 @@
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
   
-	<view class="item bbr" bindtap="callTel">
+	<!-- <view class="item bbr" bindtap="callTel">
 		<image src="{{imgs.infoIconTel}}" class="icon"/>
 		<span>联系客服</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view>
+	</view> -->
 
   
-  
+  <view class="item bbr" bindtap="showview">
+		<image src="{{imgs.infoIconTel}}" class="icon"/>
+		<span>联系客服</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view> 
 	<view class="item" bindtap="navigate" data-url="../about/about">
 		<image src="{{imgs.infoIconAbout}}" class="icon"/>
 		<span>关于我们</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
  <!-- <button open-type='contact' session-from=''>客服-联系我们</button> -->
-
+ 
 </view>
+<!-- index%2?'margin-left: 4%':'' -->
+
+<view class="bg" bindtap='hideview' style="display:{{display}};height:{{onPageScroll==null?'100%':'110%'}}"></view>
+<view class="show" style='display:{{display}}'>
+
+  <view class='show_title'>联系客服</view>
+  <view class='udesk'>
+  <!-- <button class='txt' open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}"></button> -->
+  <view class='contactz'>
+  <button class='txt'   style="background-image: url({{imgs.home_custom}})" open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}">
+  <!-- <image src="{{imgs.customer}}"   class="iconPhones"/> -->
+  
+  </button>
+  <view>在线客服</view>
+   <text>8:00--次日1:00</text>
+  </view>
+  <view class='contacts'>
+  <button class='txt' bindtap="call"  style="background-image: url({{imgs.home_phone}})">
+
+  </button>
+  <view>拨打电话</view>
+  <text>8:00--20:00</text>
+  </view>
+<!-- <button class='call' bindtap="call">拨打电话</button> -->
+ </view>
+</view>
+ 
+
+
+
 <modal visible="{{showTel}}" bindcancel="callTel" bindsubmit="call" submit="好的">
 	<view style="padding: 1.5em;">
 		<image src="{{imgs.popIconTel}}" class="modalIcon" mode="widthFix"/>

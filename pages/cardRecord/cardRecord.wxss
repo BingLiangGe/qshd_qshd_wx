@@ -13,7 +13,7 @@ page {
   margin-bottom: 20rpx;
   width: 90%;
   margin-left: 5%;
-  height: 300rpx;
+  height: 250rpx;
   background-color: gainsboro;
   border-radius: 15rpx;
   color: white;
@@ -50,7 +50,7 @@ page {
 }
 
 .list_title {
-  line-height: 140rpx;
+  line-height: 120rpx;
   display: flex;
   align-items: center;
   font-size: 60rpx;
@@ -72,13 +72,23 @@ page {
 .list_button {
   position: relative;
   display: flex;
-  height: 100rpx;
+  height: 80rpx;
+  align-items: center;
+}
+.list_type{
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
 .byCard{
+ background-color:#2770e1;
+   line-height: 70rpx;
   position: fixed;
-  width: 90%;
-  margin-left: 5%;
-
-  bottom: 30rpx;
+  bottom: 100rpx;
+  margin-left: 7.5%;
+ width: 85%;
+  color: white;
+  font-size: 32rpx;
+  z-index: 1111;
+text-align:center;
 }

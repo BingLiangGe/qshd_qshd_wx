@@ -44,8 +44,9 @@ getStoreToPage({
 		this.setData({ showAlert: false });
 	},
 	getRefundMoney(e) {
-    const { validtime,city, province, isBlocked} = e.currentTarget.dataset;
-    console.log(validtime+'押金页面')
+    const { validtime, city, province, isBlocked} = e.currentTarget.dataset;
+    const userlist = e.currentTarget.dataset.userlist
+    wx.setStorageSync('userList', userlist);
 		const { dispatch } = this.props;
 		dispatch({ type: 'package/refundMoney', city, province });// 提前获取押金和月卡金额
 	},
@@ -53,16 +54,29 @@ getStoreToPage({
 		const { dispatch, order } = this.props;
 		dispatch({ type: 'order/toCurrentOrder', order });
 	},
-	goToBuyCard(e) {
+  goTocardRecord(e) {
 		this.getRefundMoney(e);
     
     const isblocked = e.currentTarget.dataset.isblocked;
     const flag = e.currentTarget.dataset.flag;
     const validtime = e.currentTarget.dataset.validtime;
     const city = e.currentTarget.dataset.city;
-
-    this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`);
+    let userTimePackageOrderList = e.currentTarget.dataset.userTimePackageOrderList;
+    console.log(userTimePackageOrderList)
+    // this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}
+    this.goTo(`../cardRecord/cardRecord?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
 	},
+  goToBuyCard(e) {
+    this.getRefundMoney(e);
+
+    const isblocked = e.currentTarget.dataset.isblocked;
+    const flag = e.currentTarget.dataset.flag;
+    const validtime = e.currentTarget.dataset.validtime;
+    const city = e.currentTarget.dataset.city;
+
+    this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
+  
+  },
 	toDeposit(e) {
 		this.getRefundMoney(e);
 		this.goTo('../deposit/deposit');
@@ -78,8 +92,8 @@ getStoreToPage({
     const { dispatch, list } = this.props;
     console.log(list)
     list.forEach((lang, index) => {
-      const { city, province, isBlocked}=lang;
-     
+      const { city, province, isBlocked, userTimePackageOrderList}=lang;
+      console.log(userTimePackageOrderList)
       dispatch({ type: 'package/refreshcate', city, province });
     })
     

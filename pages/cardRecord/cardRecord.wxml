@@ -1,21 +1,42 @@
-<view class='content'>
-  <view class='list'>
-    <view class='list_date'>
-      <view style='flex:4;margin-left:30rpx;'>到期时间：
-        <text>2019.2.20</text>
-      </view>
-      <view style='flex:1'>使用卡</view>
+<wxs module="m1">
+  module.exports.getStatus = function(formType) {
+    if (formType === 1) {
+      return '优惠券'
+    } else if (formType === 0) {
+      return '自费'
+    } else if (formType === 2) {
+      return '企业代缴'
+    } else if (formType === 5) {
+      return '冻结月卡返'
+    }
+  }
+  module.exports.getActiveStatus=function(activeStatus) {
+    if (activeStatus ==-1) {
+      return '已失效'
+    } else if (activeStatus == 0) {
+      return '未激活'
+    } else if (activeStatus==1) {
+      return '激活'
+    } else if (activeStatus== 2) {
+      return '冻结'
+    } 
+  }
+</wxs>
+<view class='byCard' bindtap='goToBuyCard'>购买月卡</view>
+<view class='list' wx:for="{{userList}}" wx:for-item="item">
+  <view class='list_date'>
+    <view style='flex:6;margin-left:30rpx;'>到期时间：
+      <text>{{item.validTime}}</text>
     </view>
-    <view class='list_title'>
-      <view style='margin-left:30rpx;color:black;'>31天使用卡</view>
-      <view class='usage'>待使用</view>
-    </view>
-
-    <view class='list_button'>
-      <view class='buttonRefund'>冻结</view>
-      <view class='buttonFreeze'>退款</view>
-    </view>
+    <view style='flex:2' class='list_type'>{{m1.getStatus(item.formType)}}</view>
+  </view>
+  <view class='list_title'>
+    <view style='margin-left:30rpx;color:black;'>{{item.title}}</view>
+    <view class='usage'>{{m1.getActiveStatus(item.activeStatus)}}</view>
   </view>
 
-<button class='byCard'>购买月卡</button>
+  <view class='list_button'>
+    <view class='buttonRefund' hidden='{{item.activeStatus==2?false:true}}'>冻结</view>
+    <view class='buttonFreeze' hidden='{{item.formType==0?false:true}}'>退款</view>
+  </view>
 </view>
