@@ -25,6 +25,7 @@ page {
   color: darkgray;
   right: 200rpx;
   border: 1px solid darkgray;
+border-radius: 15px;
   bottom: 30rpx;
   width: 100rpx;
   height: 50rpx;
@@ -39,6 +40,7 @@ page {
   right: 50rpx;
   background-color: white;
   color: darkgray;
+  border-radius: 15px;
   bottom: 30rpx;
   width: 100rpx;
   height: 50rpx;

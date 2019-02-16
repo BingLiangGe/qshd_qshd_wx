@@ -43,6 +43,7 @@ getStoreToPage({
     const { isblocked,flag,validtime,city}=option;
     let userList = wx.getStorageSync('userList');
     console.log(userList)
+    console.log(flag);
     this.setData({
       userList, isblocked, flag, validtime, city
     })

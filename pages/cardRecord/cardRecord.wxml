@@ -36,7 +36,7 @@
   </view>
 
   <view class='list_button'>
-    <view class='buttonRefund' hidden='{{item.activeStatus==2?false:true}}'>冻结</view>
-    <view class='buttonFreeze' hidden='{{item.formType==0?false:true}}'>退款</view>
+    <view class='buttonRefund' hidden='{{item.activeStatus==2&&flag?false:true}}'>冻结</view>
+    <view class='buttonFreeze' hidden='{{item.formType==0&&item.activeStatus!==-1?false:true}}'>退款</view>
   </view>
 </view>
