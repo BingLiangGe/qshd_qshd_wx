@@ -7,19 +7,19 @@ const app = getApp();
 
 getStoreToPage({
   data: {
-    userList:'',
-    isblocked:'',
-    flag:'',
-    validtime:'',
-    city:''
+    userList: '',
+    isblocked: '',
+    flag: '',
+    validtime: '',
+    city: ''
   },
 
 
   goToBuyCard(e) {
-  
 
- 
-    const { isblocked, flag, validtime, city}=this.data
+
+
+    const { isblocked, flag, validtime, city } = this.data
     console.log(isblocked)
     this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
     // this.goTo(`../cardRecord/cardRecord?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
@@ -38,12 +38,38 @@ getStoreToPage({
       this.countTime();
     }, 1000);
   },
+  isFreeze() {
+    const { dispatch, refundMoneyObj} = this.props;
+    const isBlocked = this.data.isblocked == 0 ? '1' : '0';
+    const {  id, city, province, promotionList, discountType} = refundMoneyObj;
+    api.setFrozenOrThaw({ city: city,  province: province,   isBlocked: isBlocked })
+      .then(res => {
+        dispatch({
+          type: 'package/refreshcate',
+          city,
+          province
+        });
+        if (isBlocked == 0) {
+          app.alert('月卡已经解冻，可以继续使用骑士换电服务！')
+          setTimeout(() => wx.navigateBack({
+            delta: 3
+          }), 1000);
+        } else {
+          app.alert('月卡冻结已生效，如需继续租电服务请解冻月卡！')
+          setTimeout(() => wx.navigateBack({
+            delta: 3
+          }), 1000);
+        }
+      }
+      ).catch(err => {
+        console.error(err);
+      });
+
+  },
   onLoad(option) {
     console.log(option)
-    const { isblocked,flag,validtime,city}=option;
+    const { isblocked, flag, validtime, city } = option;
     let userList = wx.getStorageSync('userList');
-    console.log(userList)
-    console.log(flag);
     this.setData({
       userList, isblocked, flag, validtime, city
     })
