@@ -10,6 +10,7 @@ getStoreToPage({
     userList: '',
     isblocked: '',
     coupon:'',
+    orderNo:'',
     flag: '',
     count:'',
     blockedPackageTime:'',
@@ -23,12 +24,22 @@ getStoreToPage({
   },
 
   retreatTimePackage(){
-    api.retreatTimePackage({})
+    
+    const orderNo = this.data.orderNo;
+    console.log(orderNo)
+    api.retreatTimePackage(orderNo)
       .then(res => {
-        app.alert('退款成功，如需继续换电请购买月卡')
-      wx.navigateBack({
-      
-      })
+        if(res==false){
+          app.alert('退款失败，请联系管理员')
+        } else{
+          app.alert('退款成功，如需继续换电请购买月卡')
+        }
+
+        setTimeout(function () {
+          wx.navigateBack({
+            delta: 2
+          })
+        }, 2000)
         this.setData({ isRefund: false });
       }
       ).catch(err => {
@@ -36,7 +47,10 @@ getStoreToPage({
 
       });
   },
-  refundModal() { this.setData({ isRefund: true }); },
+  refundModal(e) {
+    const orderNo = e.currentTarget.dataset.orderno;
+    console.log(orderNo)
+    this.setData({ isRefund: true, orderNo: orderNo });  },
   showModals() {this.setData({ coupon: true});},
   hideLowPower() { this.setData({ coupon: false });},
   hideRefundM() { this.setData({isRefund: false });},

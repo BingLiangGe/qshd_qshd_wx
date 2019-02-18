@@ -11,7 +11,7 @@ page {
 .list {
   margin-top: 20rpx;
   margin-bottom: 20rpx;
-  width: 90%;
+  width:675rpx;
   margin-left: 5%;
   height: 250rpx;
   background-color: gainsboro;
@@ -25,7 +25,7 @@ page {
   color: darkgray;
   right: 200rpx;
   border: 1px solid darkgray;
-border-radius: 15px;
+  border-radius: 15px;
   bottom: 30rpx;
   width: 100rpx;
   height: 50rpx;
@@ -60,8 +60,17 @@ border-radius: 15px;
 }
 
 .list_date {
+  width: 100%;
   line-height: 70rpx;
   display: flex;
+}
+
+.list_date_time {
+  width: 500rpx;
+  margin-left: 30rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .usage {
@@ -77,20 +86,21 @@ border-radius: 15px;
   height: 80rpx;
   align-items: center;
 }
-.list_type{
+
+.list_type {
   display: flex;
   justify-content: center;
   align-items: center;
 }
-.byCard{
- background-color:#2770e1;
-   line-height: 70rpx;
+
+.byCard {
+  background-color: #2770e1;
+  line-height: 90rpx;
   position: fixed;
   bottom: 0rpx;
-
- width: 100%;
+  width: 100%;
   color: white;
   font-size: 32rpx;
   z-index: 1111;
-text-align:center;
+  text-align: center;
 }
