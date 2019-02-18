@@ -25,10 +25,10 @@
 <view class='byCard' bindtap='goToBuyCard'>购买月卡</view>
 <view class='list' wx:for="{{userList}}" wx:for-item="item">
   <view class='list_date'>
-    <view  class='list_date_time'  hidden='{{item.validTime?false:true}}'>到期时间：
-      <text>{{item.validTime}}</text>
+    <view  class='list_date_time'  >
+    <view hidden='{{item.validTime?false:true}}'>到期时间： <text>{{item.validTime}}</text></view>
     </view>
-    <view style='width:30%;' class='list_type'>{{m1.getStatus(item.formType)}}</view>
+    <view  class='list_type'>{{m1.getStatus(item.formType)}}</view>
   </view>
   <view class='list_title'>
     <view style='margin-left:30rpx;color:black;'>{{item.title}}</view>
