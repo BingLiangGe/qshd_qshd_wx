@@ -50,7 +50,7 @@
 
     		<modal title="是否确认退款" visible="{{isRefund}}" bindcancel="hideRefundM" bindsubmit="isFreeze" cancel="取消" submit="确认">
 			<view style="padding:1.5em 1em;">
-				<view style="white-space:normal;color:gray;" wx:if="{{isblocked==0}}">本次冻结最长可冻结{{blockedPackageTime}}天，剩余冻结次数{{count}}次，是否确认冻结？</view>
-        <view style="white-space:normal;color:gray" wx:else>确认是否解冻月卡,冻结月卡次数为{{count}}次！</view>
+				<view style="white-space:normal;color:gray;" >温馨提示：退款后不能继续享用受换电服务，是否确认退款</view>
+        
 			</view>
 		</modal> 

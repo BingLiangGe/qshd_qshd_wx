@@ -11,6 +11,8 @@ getStoreToPage({
     isblocked: '',
     coupon:'',
     flag: '',
+    count:'',
+    blockedPackageTime:'',
     validtime: '',
     city: '',
     coupon: false,
@@ -53,6 +55,7 @@ getStoreToPage({
       this.countTime();
     }, 1000);
   },
+
   isFreeze() {
     const { dispatch, refundMoneyObj} = this.props;
     const isBlocked = this.data.isblocked == 0 ? '1' : '0';
@@ -85,6 +88,21 @@ getStoreToPage({
     console.log(option)
     const { isblocked, flag, validtime, city } = option;
     let userList = wx.getStorageSync('userList');
+    if (validtime !== "null" && flag == "true") {
+      api.remind(city).then(res => {
+        const {
+          count,
+          blockedPackageTime
+        } = res;
+        console.log(res);
+        this.setData({
+          count: count,
+          blockedPackageTime: blockedPackageTime
+        })
+      }).catch(err => {
+        console.error(err);
+      });
+    }
     this.setData({
       userList, isblocked, flag, validtime, city
     })

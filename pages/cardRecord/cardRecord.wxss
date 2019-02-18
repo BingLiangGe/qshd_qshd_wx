@@ -86,9 +86,9 @@ border-radius: 15px;
  background-color:#2770e1;
    line-height: 70rpx;
   position: fixed;
-  bottom: 100rpx;
-  margin-left: 7.5%;
- width: 85%;
+  bottom: 0rpx;
+
+ width: 100%;
   color: white;
   font-size: 32rpx;
   z-index: 1111;
