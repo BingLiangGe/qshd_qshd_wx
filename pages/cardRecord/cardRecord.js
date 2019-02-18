@@ -23,12 +23,17 @@ getStoreToPage({
   },
 
   retreatTimePackage(){
-    api.retreatTimePackage({ city: city, province: province, isBlocked: isBlocked })
+    api.retreatTimePackage({})
       .then(res => {
-       
+        app.alert('退款成功，如需继续换电请购买月卡')
+      wx.navigateBack({
+      
+      })
+        this.setData({ isRefund: false });
       }
       ).catch(err => {
-        console.error(err);
+        this.setData({ isRefund: false });
+
       });
   },
   refundModal() { this.setData({ isRefund: true }); },
@@ -80,6 +85,7 @@ getStoreToPage({
         }
       }
       ).catch(err => {
+        this.setData({ coupon: false });
         console.error(err);
       });
 
