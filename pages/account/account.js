@@ -44,16 +44,13 @@ getStoreToPage({
         console.log(res);
         // 屏幕宽度、高度
         const windowHeight = res.windowHeight + scrollTop;
-        console.log(windowHeight);
-       
+        console.log(windowHeight);    
         that.setData({ onPageScroll: windowHeight })
       }
     })
-  
- 
   },
+  
   getNotice() {
-
     api.getNotice().then(res => {
       console.log(res);
       if (res.length !== 0) {
@@ -63,16 +60,7 @@ getStoreToPage({
       } else {
         this.setData({ showNotice: true })
       }
-
-
     });
-
-
-
-
-    // // 保存定时器name
-
-
 
   },
   didUpdate({ list, user }) {

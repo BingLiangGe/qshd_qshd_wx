@@ -49,13 +49,9 @@ getStoreToPage({
       });
     },
     isFreeze() {
-      const {
-        dispatch,
-        refundMoneyObj
-      } = this.props;
+      const {  dispatch, refundMoneyObj } = this.props;
       const isBlocked = this.data.isblocked == 0 ? '1' : '0';
-      const {
-        id,
+      const { id,
         city,
         province,
         promotionList,

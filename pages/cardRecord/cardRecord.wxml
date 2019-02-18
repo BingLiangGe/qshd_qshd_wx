@@ -25,7 +25,7 @@
 <view class='byCard' bindtap='goToBuyCard'>购买月卡</view>
 <view class='list' wx:for="{{userList}}" wx:for-item="item">
   <view class='list_date'>
-    <view style='flex:6;margin-left:30rpx;' hidden='{{item.validTime?false:true}}'>到期时间：
+    <view style='flex:6;margin-left:30rpx;overflow: hidden;text-overflow:ellipsis;white-space: nowrap;' hidden='{{item.validTime?false:true}}'>到期时间：
       <text>{{item.validTime}}</text>
     </view>
     <view style='flex:2' class='list_type'>{{m1.getStatus(item.formType)}}</view>
@@ -36,7 +36,21 @@
   </view>
 
   <view class='list_button'>
-    <view class='buttonRefund' hidden='{{item.activeStatus==2&&flag?false:true}}'>冻结</view>
-    <view class='buttonFreeze' hidden='{{item.formType==0&&item.activeStatus!==-1?false:true}}'>退款</view>
+    <view class='buttonRefund' hidden='{{item.activeStatus==2&&flag?false:true}}' bindtap='showModals'>{{isblocked==0?'冻结':'解冻'}}</view>
+    <view class='buttonFreeze' hidden='{{item.formType==0&&item.activeStatus!==-1?false:true}}' bindtap='refundModal'>退款</view>
   </view>
 </view>
+
+		<modal title="冻结月卡功能介绍" visible="{{coupon}}" bindcancel="hideLowPower" bindsubmit="isFreeze" cancel="取消" submit="确认">
+			<view style="padding:1.5em 1em;">
+				<view style="white-space:normal;color:gray;" wx:if="{{isblocked==0}}">本次冻结最长可冻结{{blockedPackageTime}}天，剩余冻结次数{{count}}次，是否确认冻结？</view>
+        <view style="white-space:normal;color:gray" wx:else>确认是否解冻月卡,冻结月卡次数为{{count}}次！</view>
+			</view>
+		</modal>   
+
+    		<modal title="是否确认退款" visible="{{isRefund}}" bindcancel="hideRefundM" bindsubmit="isFreeze" cancel="取消" submit="确认">
+			<view style="padding:1.5em 1em;">
+				<view style="white-space:normal;color:gray;" wx:if="{{isblocked==0}}">本次冻结最长可冻结{{blockedPackageTime}}天，剩余冻结次数{{count}}次，是否确认冻结？</view>
+        <view style="white-space:normal;color:gray" wx:else>确认是否解冻月卡,冻结月卡次数为{{count}}次！</view>
+			</view>
+		</modal> 

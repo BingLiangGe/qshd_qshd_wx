@@ -7,7 +7,7 @@
 	
 	</view>
   
-  <view class='' style=' flex:2;'>
+  <view class='' style='flex:2;'>
   	<view class="names color">ID：{{props.user?props.user.id:''}}</view>
   	<button   class='contact'  open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}">
 	<view>在线客服</view>

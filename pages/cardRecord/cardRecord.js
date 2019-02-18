@@ -9,16 +9,31 @@ getStoreToPage({
   data: {
     userList: '',
     isblocked: '',
+    coupon:'',
     flag: '',
     validtime: '',
-    city: ''
+    city: '',
+    coupon: false,
+    isRefund:false
+  },
+  frozen(){
+   console.log(1);
   },
 
-
+  retreatTimePackage(){
+    api.retreatTimePackage({ city: city, province: province, isBlocked: isBlocked })
+      .then(res => {
+       
+      }
+      ).catch(err => {
+        console.error(err);
+      });
+  },
+  refundModal() { this.setData({ isRefund: true }); },
+  showModals() {this.setData({ coupon: true});},
+  hideLowPower() { this.setData({ coupon: false });},
+  hideRefundM() { this.setData({isRefund: false });},
   goToBuyCard(e) {
-
-
-
     const { isblocked, flag, validtime, city } = this.data
     console.log(isblocked)
     this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
