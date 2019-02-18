@@ -37,12 +37,12 @@
 		</view>
 	
 
-
+ <!-- bindtap="{{item.validTime?'goTocardRecord':'goToBuyCard'}}" -->
 
 		<view 
 			class="card-view" 
 			style="background-image: url({{imgs.myWalletImgTopUpBalance}})" 
-			bindtap="{{item.validTime?'goTocardRecord':'goToBuyCard'}}" 
+			 bindtap="goTocardRecord"
       data-validtime="{{item.packageValidTime}}"
 			data-city="{{item.city}}" 
 			data-province="{{item.province}}"
