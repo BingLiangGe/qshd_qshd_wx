@@ -32,7 +32,7 @@
   </view>
   <view class='list_title'>
     <view style='margin-left:30rpx;color:black;'>{{item.title}}</view>
-    <view class='usage'>{{m1.getActiveStatus(item.activeStatus)}}</view>
+    <view class='usage'>{{item.status ==7?'已退款':m1.getActiveStatus(item.activeStatus)}}</view>
   </view>
   
   <view class='list_button'>
