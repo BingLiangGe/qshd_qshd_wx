@@ -1,0 +1,28 @@
+<view class='content' wx:if="{{couponList.length}}">
+<block wx:for="{{couponList}}" wx:for-item="item">
+  <view class='coupon' >
+    <view style="flex:6">
+      <view class='price'>¥{{item.free}}</view>
+      <view class='title'>{{item.name}}</view>
+    </view>
+
+    <view  style="flex:2" class='operation' data-free='{{item.free}}'data-couponkey='{{item.couponKey}}' bindtap='useCashCoupon'>
+    <view  >使用</view>
+    </view>
+  </view>
+  
+</block>
+  
+
+</view>
+<view wx:else class='contentNull'>  
+
+当前暂无可用优惠劵
+
+</view>
+  		<modal title="当前使用该优惠券"   visible="{{isRefund}}" bindcancel="hideRefundM" bindsubmit="{{!buttonClicked?'retreatTimePackage':''}}" cancel="取消" submit="确认">
+			<view style="padding:1.5em 1em;">
+				<view style="white-space:normal;color:gray;" >当前使用的优惠卷为</view>
+        	<view style="white-space:normal;color:gray;" >可减免金额为{{free}}</view>
+			</view>
+		</modal> 

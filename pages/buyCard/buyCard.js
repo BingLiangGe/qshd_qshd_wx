@@ -18,13 +18,14 @@ getStoreToPage({
       selectItem: {},
       selectFee:null,
       isFreeze: '',
+      count:'',//可用优惠券
       city:'',
       flag: true,
       buttonClicked: false,
       isblocked: '',
       time: 0,
       coupon: false,
-      count: '',
+      
       blockedPackageTime: ''
     },
     select(e) {
@@ -57,6 +58,22 @@ getStoreToPage({
         coupon: true
       });
     },
+  couponRtrunCount(userId, city, province) {   //获取当前可用优惠券
+
+    api.couponRtrunCount({
+      userId,
+      city,
+      province,
+    }).then(res => {
+      this.setData({
+        count: res
+      })
+     
+    }).catch(err => {
+      console.log(err)
+    });
+
+  },
     isFreeze() {
       const {  dispatch, refundMoneyObj } = this.props;
       const isBlocked = this.data.isblocked == 0 ? '1' : '0';
@@ -100,6 +117,7 @@ getStoreToPage({
         });
 
     },
+
     pay() {
 
       buttonClicked(this);
@@ -234,6 +252,7 @@ getStoreToPage({
         packageOrder: getPackage(list, city, province)
       });
     },
+    
     didUpdate(props) {
       this.setOption(props);
 
@@ -256,8 +275,12 @@ getStoreToPage({
     },
     onLoad(option) {
       console.log(option)
-      const { city,province}=option;
-      this.setData({city,province})
+      const { user } = this.props;
+      const userId = user.id;
+      const city = option.city ;
+      const province = option.province;
+      this.setData({city,province});
+      this.couponRtrunCount(userId, city, province);
     }
   },
   'app.user',

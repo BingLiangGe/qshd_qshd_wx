@@ -1,0 +1,61 @@
+page{
+  background-color: #EAEAEA;
+}
+
+.content{
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+   align-items: center;
+
+}
+.contentNull{
+    width: 100%;
+  min-height: 70vh;
+  display: flex;
+  font-size:60rpx;
+  flex-direction: column;
+   align-items: center;
+   justify-content: center;
+}
+.coupon{
+  margin-top: 40rpx;
+  width: 700rpx;
+  height: 130rpx;
+  background-color: #1e90ff;
+  border-radius: 8px;
+  color: white;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+}
+.coupon :first-child{
+  display: flex;
+  align-items: center;
+}
+.price{
+  margin-left: 80rpx;
+  margin-right: 40rpx;}
+  .title{
+    font-size: 24rpx;
+  }
+  .operation{
+    width:130rpx;
+     height: 130rpx;
+     background-color:white;
+     border-radius:8px;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+  }
+.operation :first-child{
+ background-color: #1e90ff;
+  width:100rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26rpx;
+  border-radius: 10px;
+  min-height: 5vh;
+}

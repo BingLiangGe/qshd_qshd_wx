@@ -45,7 +45,7 @@
 
 <view  class='deduction' bindtap="navDuction" >
 <view style='flex:4'>优惠券</view>
-<view style='flex:1.5'>1张可用></view>
+<view style='flex:1.5'>{{count}}张可用></view>
 </view>
 
 
