@@ -6,9 +6,9 @@ const config = {
 	name: '骑士换电',
   version: 'v1.3.2',
  appid: 'wxf65ae947f1271535',
-//  apiRoot: 'http://192.168.1.199:8080', //双英
+ apiRoot: 'http://192.168.1.199:8080', //双英
   // apiRoot: 'http://192.168.1.150:8080', //超辉
-   apiRoot: 'https://app.qishilidian.com',
+  //  apiRoot: 'https://app.qishilidian.com',
   imgUrl: 'https://app.qishilidian.com/static/', 
   // apiRoot: 'https://gizwits.app.qishiyidian.com',
   //  imgUrl: 'https://prodtest.qishiyidian.com/static/',
