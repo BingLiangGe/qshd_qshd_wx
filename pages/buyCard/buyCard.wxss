@@ -1,11 +1,11 @@
 /* pages/buyCard/buyCard.wxss */
 page{
-  background-color: white;
+  background-color:gainsboro;
 }
 .content{
 	padding: 1.2em 0.8em;
 	box-sizing: border-box;
-	background: #fff;
+	/* background: #fff; */
 	min-height: 60vh;
   position: relative;
 }
@@ -112,10 +112,55 @@ text-align:center;
 .cardItem.active>.des>view{
 	color: rgba(255,255,255,0.8)
 }
-.bottomButton{
+.bomButton{
+margin-top:0;
+border-radius: 5px;
+	width:30%;
+	height:70rpx;
+	font-size: 1.2em;
+display: flex;
+align-items: center;
+justify-content: center;
+position: absolute;
+ right:40rpx;
+ bottom: 40rpx;
+}
+.payMent{
 
-  margin-left: 10%;
- width: 80%;
- line-height: 70rpx;
-  margin-bottom: 70rpx;
+width: 100%;
+line-height: 100rpx;
+position: fixed;
+display: flex;
+
+bottom: 10rpx;
+}
+.payMentV{
+  width:100%;
+  position: relative;
+  height: 150rpx;
+
+  display: flex;
+  align-items: center;
+}
+.payMentV view{
+  margin-left: 40rpx;
+}
+.price{
+  font-weight: bold;
+  font-size: 36rpx;
+}
+.discount{
+  padding-left: 10rpx;
+  font-size: 24rpx;
+}
+.deduction{
+  position: fixed;
+  bottom: 160rpx;
+  width: 90%;
+  margin-left: 5%;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid  #2770e1;
+  border-bottom: 1px solid #2770e1; 
 }

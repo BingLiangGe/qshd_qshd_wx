@@ -13,7 +13,8 @@
 			wx:for="{{data}}" 
 			class="item {{selectId===item.id?'active':''}}" 
 			style="{{index%2?'margin-left: 4%':''}}"
-			data-id="{{item.id}}"
+			data-fee="{{item.fee}}"
+      	data-id="{{item.id}}"
 			bindtap="select"
 			wx:key="{{item.id}}"
 		>{{item.fee}}<small>元</small></view>
@@ -25,29 +26,40 @@
 		购买月卡后，相应费用不予退还。
 	</view>
 </view>
+
 <view class="content" wx:else>
 	<view>请选择购买金额</view>
-	<view wx:for="{{data}}" wx:key="{{item.id}}" class="cardItem {{selectId===item.id?'active':''}}" data-id="{{item.id}}" bindtap="select">
+	<view wx:for="{{data}}" wx:key="{{item.id}}" class="cardItem {{selectId===item.id?'active':''}}" data-id="{{item.id}}"  	data-fee="{{item.fee}}" bindtap="select">
 
 
 		<view class="des">
 			{{item.name}}
-			<view wx:if="{{item.remark}}">{{item.remark}}</view>
+			<!-- <view wx:if="{{item.remark}}">{{item.remark}}</view> -->
 		</view>
-		<view class="price">{{item.fee}}<small>元</small></view>
+		<view class="price">{{item.fee}}</view>
 	</view>
+
 
 </view>
 
-<button bindtap="{{!buttonClicked?'pay':''}}" class="bottomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'购买'}}</button>
+
+<view  class='deduction' bindtap="navDuction" >
+<view style='flex:4'>优惠券</view>
+<view style='flex:1.5'>1张可用></view>
+</view>
+
+
+<view class='payMent' >
+<view  class='payMentV'>
+<view>
+<text  class='price'>¥{{selectFee}}</text>
+ <text  class='discount'>优惠15元</text> 
+ </view>
+<button bindtap="{{!buttonClicked?'pay':''}}" class="bomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'支付'}}</button>
+</view>
+</view>
+
+
 
   <!-- <view  class="{{isblocked==0?'freeze':'freeze-gary'}}"    bindtap='showModals'   hidden="{{flag}}">{{isblocked==0?'冻结月卡':'月卡解冻'}}</view> -->
 
-  		<modal title="冻结月卡功能介绍" visible="{{coupon}}" bindcancel="hideLowPower" bindsubmit="isFreeze" cancel="取消" submit="确认">
-			<view style="padding:1.5em 1em;">
-
-
-				<view style="white-space:normal;color:gray;" wx:if="{{isblocked==0}}">本次冻结最长可冻结{{blockedPackageTime}}天，剩余冻结次数{{count}}次，是否确认冻结？</view>
-        <view style="white-space:normal;color:gray" wx:else>确认是否解冻月卡,冻结月卡次数为{{count}}次！</view>
-			</view>
-		</modal>   

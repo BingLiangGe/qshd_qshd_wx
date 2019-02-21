@@ -58,13 +58,14 @@ getStoreToPage({
 		this.getRefundMoney(e);
     
     const isblocked = e.currentTarget.dataset.isblocked;
+    const province = e.currentTarget.dataset.province;
     const flag = e.currentTarget.dataset.flag;
     const validtime = e.currentTarget.dataset.validtime;
     const city = e.currentTarget.dataset.city;
     let userTimePackageOrderList = e.currentTarget.dataset.userTimePackageOrderList;
     console.log(userTimePackageOrderList)
     // this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}
-    this.goTo(`../cardRecord/cardRecord?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
+    this.goTo(`../cardRecord/cardRecord?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}&province=${province}`)
 	},
   goToBuyCard(e) {
     this.getRefundMoney(e);

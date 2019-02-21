@@ -1,13 +1,14 @@
 {
   "pages": [
 		"pages/index/index",
+    "pages/buyCard/deduction",	
     "pages/cardRecord/cardRecord",
     "pages/index/notic",
     "pages/offline/offline",
     "pages/depositFeedback/depositFeedback",
     "pages/getcoupon/getcoupon",
     "pages/mycoupon/mycoupon",
-    "pages/buyCard/buyCard",		
+    "pages/buyCard/buyCard",	
     "pages/about/about",
     "pages/phoneNumber/phoneNumber",
     "pages/feedback/feedback",

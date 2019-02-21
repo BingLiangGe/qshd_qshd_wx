@@ -16,7 +16,9 @@ getStoreToPage({
       data: [],
       selectId: null,
       selectItem: {},
+      selectFee:null,
       isFreeze: '',
+      city:'',
       flag: true,
       buttonClicked: false,
       isblocked: '',
@@ -30,12 +32,19 @@ getStoreToPage({
         data
       } = this.data;
       const selectId = e.currentTarget.dataset.id;
+      const selectFee = e.currentTarget.dataset.fee;
+     
       const selectItem = data.find(i => i.id === selectId);
       this.setData({
         selectId,
-        selectItem
+        selectItem,
+        selectFee
       });
     },
+  navDuction(){
+    const { province, city}=this.data
+    this.goTo(`../buyCard/deduction?city=${city}&province=${province}`);
+  },
     hideLowPower() {
       this.setData({
         coupon: false
@@ -190,7 +199,7 @@ getStoreToPage({
         discountType,
         giveList
       } = refundMoneyObj;
-
+      console.log(refundMoneyObj);
       const data = discountType === 1 && promotionList && promotionList.length ?
         promotionList.map(p => ({
           id: p.id,
@@ -216,9 +225,11 @@ getStoreToPage({
             name: `${id}天免费无限次换电`,
           };
         });
+        console.log(data);
       this.setData({
         data,
         selectId: data[0].id,
+        selectFee: data[0].fee,
         selectItem: data[0],
         packageOrder: getPackage(list, city, province)
       });
@@ -244,51 +255,9 @@ getStoreToPage({
 
     },
     onLoad(option) {
-      console.log('是否隐藏')
       console.log(option)
-      const {
-        city,
-        flag,
-        validtime
-      } = option;
-      if (validtime !== "null" && flag == "true") {
-        api.remind(city).then(res => {
-          const {
-            count,
-            blockedPackageTime
-          } = res;
-          this.setData({
-            count: count,
-            blockedPackageTime: blockedPackageTime
-          })
-        }).catch(err => {
-          console.error(err);
-        });
-      }
-
-      const isblocked = option.isBlocked == "undefined" || option.isBlocked == "null" ? '0' : option.isblocked;
-      console.log(isblocked);
-      if (isblocked == "1") {
-
-        this.setData({
-          flag: false
-        })
-
-      } else if (flag == "true" && validtime != "null" && validtime !== "undefined") {
-        this.setData({
-          flag: false
-        })
-
-      } else {
-        this.setData({
-          flag: true
-        })
-      }
-
-      this.setData({
-        isblocked: isblocked
-      });
-
+      const { city,province}=option;
+      this.setData({city,province})
     }
   },
   'app.user',

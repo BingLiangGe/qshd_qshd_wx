@@ -1,7 +1,7 @@
 <view class="card">
 	<image src="{{props.user?props.user.avatar||imgs.infoIconHeadSculpture:imgs.infoIconHeadSculpture}}" class="avatar"/>
-	<view style='  flex:3;'>
-		<view class="name color">{{props.user?props.user.nickname:''}}</view>
+	<view style=' flex:3;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;'>
+		<view class="name color">{{props.user?props.user.nickname:''}}少时诵诗书所所所所所所所所所所所所所所</view>
 		<view>{{mobile}}</view>
    	<view class="color">已缴纳押金:{{city}}</view>
 	

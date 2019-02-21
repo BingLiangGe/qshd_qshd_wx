@@ -3,17 +3,30 @@
 .box{
 	padding: 0.5em 1em;
 }
-
+.cards{
+	margin-bottom: 1em;
+	display: flex;
+	padding: 1.5em;
+	align-items: center;
+}
 .card-view{
-	height: 26vw;
+	height: 24vw;
 	background-size:100% 100%;
 	background-repeat:no-repeat;
 	color: #fff;
 	padding-top: 2em;
+
+
 }
 .des{
+  min-height: 2vh;
 	padding-left: 4em;
 	font-size: 0.8em;
+}
+.desss{
+  min-height: 1vh;
+	padding-left:3em;
+	font-size:32rpx;
 }
 .dess{
   margin: 40rpx;

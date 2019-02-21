@@ -11,6 +11,8 @@ getStoreToPage({
     isblocked: '',
     coupon:'',
     orderNo:'',
+    province:'',
+    buttonClicked: false, //处理多次点击
     flag: '',
     count:'',
     blockedPackageTime:'',
@@ -24,7 +26,7 @@ getStoreToPage({
   },
 
   retreatTimePackage(){
-    
+    buttonClicked(this);
     const orderNo = this.data.orderNo;
     console.log(orderNo)
     api.retreatTimePackage(orderNo)
@@ -55,9 +57,9 @@ getStoreToPage({
   hideLowPower() { this.setData({ coupon: false });},
   hideRefundM() { this.setData({isRefund: false });},
   goToBuyCard(e) {
-    const { isblocked, flag, validtime, city } = this.data
-    console.log(isblocked)
-    this.goTo(`../buyCard/buyCard?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
+    const { city, province } = this.data
+    
+    this.goTo(`../buyCard/buyCard?city=${city}&province=${province}`)
     // this.goTo(`../cardRecord/cardRecord?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
   },
   didUpdate(props) {
@@ -106,9 +108,11 @@ getStoreToPage({
   },
   onLoad(option) {
     console.log(option)
-    const { isblocked, flag, validtime, city } = option;
+    const { isblocked, flag, validtime, city,province} = option;
+
+   
     let userList = wx.getStorageSync('userList');
-    if (validtime !== "null" && flag == "true") {
+    if (validtime !== "null" && flag =="true") {
       api.remind(city).then(res => {
         const {
           count,
@@ -124,7 +128,7 @@ getStoreToPage({
       });
     }
     this.setData({
-      userList, isblocked, flag, validtime, city
+      userList, isblocked, flag, validtime, city, province
     })
   }
 },
