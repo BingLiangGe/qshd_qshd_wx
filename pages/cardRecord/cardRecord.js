@@ -11,6 +11,9 @@ getStoreToPage({
     isblocked: '',
     coupon:'',
     orderNo:'',
+    reFee:'',
+    remainderDay:'',
+
     province:'',
     buttonClicked: false, //处理多次点击
     flag: '',
@@ -52,7 +55,11 @@ getStoreToPage({
   refundModal(e) {
     const orderNo = e.currentTarget.dataset.orderno;
     console.log(orderNo)
-    this.setData({ isRefund: true, orderNo: orderNo });  },
+    this.retreatTimePackageInfo(orderNo)
+    this.setData({ isRefund: true, orderNo: orderNo }); 
+    
+    
+     },
   showModals() {this.setData({ coupon: true});},
   hideLowPower() { this.setData({ coupon: false });},
   hideRefundM() { this.setData({isRefund: false });},
@@ -61,6 +68,13 @@ getStoreToPage({
     
     this.goTo(`../buyCard/buyCard?city=${city}&province=${province}`)
     // this.goTo(`../cardRecord/cardRecord?isblocked=${isblocked}&flag=${flag}&validtime=${validtime}&city=${city}`)
+  },
+  retreatTimePackageInfo(orderNo){
+    api.retreatTimePackageInfo(orderNo).then(res => {
+
+      this.setData({ reFee:res.reFee, remainderDay:res.remainderDay }); 
+    }).catch(err => { console.error(err);});
+  
   },
   didUpdate(props) {
     const { refundMoneyObj } = props;

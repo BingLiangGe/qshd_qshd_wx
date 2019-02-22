@@ -24,7 +24,7 @@
 </wxs>
 <view class='byCard' bindtap='goToBuyCard'>购买月卡</view>
 <view class='content'>
-<view class='list' wx:for="{{userList}}" wx:for-item="item">
+<view class="{{item.activeStatus==1?'list_activation':(item.activeStatus==0?'list_w':'list')}}" wx:for="{{userList}}" wx:for-item="item" >
   <view class='list_date'>
     <view  class='list_date_time'  >
     <view hidden='{{item.validTime?false:true}}'>到期时间： <text>{{item.validTime}}</text></view>
@@ -32,7 +32,7 @@
     <view  class='list_type'>{{m1.getStatus(item.formType)}}</view>
   </view>
   <view class='list_title'>
-    <view style='margin-left:30rpx;color:black;'>{{item.title}}</view>
+    <view style='margin-left:30rpx;color:white;'>{{item.title}}</view>
     <view class='usage'>{{item.status ==7?'已退款':m1.getActiveStatus(item.activeStatus)}}</view>
   </view>
     <view class='list_button'>
@@ -56,6 +56,7 @@
 
   		<modal title="是否确认退款"   visible="{{isRefund}}" bindcancel="hideRefundM" bindsubmit="{{!buttonClicked?'retreatTimePackage':''}}" cancel="取消" submit="确认">
 			<view style="padding:1.5em 1em;">
+      	<view style="white-space:normal;color:gray;">可退款的金额为¥{{reFee}}元，剩余天数{{remainderDay}}天</view>
 				<view style="white-space:normal;color:gray;" >温馨提示：退款后不能继续享用受换电服务，是否确认退款</view>
         
 			</view>

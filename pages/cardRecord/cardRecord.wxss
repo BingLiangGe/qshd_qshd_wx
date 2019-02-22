@@ -10,12 +10,36 @@ page {
   margin-bottom: 20rpx;
   width:675rpx;
   margin-left: 5%;
-  height: 250rpx;
-  background-color: gainsboro;
+  /* height: 250rpx; */
+  min-height: 250rpx;
+  background-color: #888888;
   border-radius: 15rpx;
   color: white;
+   box-shadow: 3px 3px 5px #888888;
 }
 
+.list_activation{
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+  width:675rpx;
+  margin-left: 5%;
+  height: 250rpx;
+  background: linear-gradient(to left, #71E200  ,#00BC00 ,  #009E00);
+  border-radius: 15rpx;
+  color: white;
+   box-shadow: 3px 3px 5px #888888;
+}
+.list_w{
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+  width:675rpx;
+  margin-left: 5%;
+  height: 250rpx;
+  background: linear-gradient(to right, #FF5200 ,#FF9100 , #FFC600 );
+  border-radius: 15rpx;
+  color: white;
+   box-shadow: 3px 3px 5px #888888;
+}
 
 .buttonRefund {
   position: absolute;
