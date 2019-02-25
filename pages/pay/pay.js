@@ -51,9 +51,11 @@ wx.navigateBack({
 
   goMyWallet(){
     const { packageData} =this.data;
-    const { isBlocked, flag, validtime, city, packageValidTime } = packageData;
+    const { isBlocked, flag, validtime, city, packageValidTime, province } = packageData;
+    wx.setStorageSync('province', province);
+    wx.setStorageSync('city', city);
     console.log(packageData)
-    this.goTo(`../buyCard/buyCard?isblocked=${isBlocked}&flag=${flag}&validtime=${packageValidTime}&city=${city}`);
+    this.goTo(`../cardRecord/cardRecord?isblocked=${isBlocked}&flag=${flag}&validtime=${packageValidTime}`);
   },
 	didUpdate({ batteryMode, wallets, deviceDetail, list, paySuccess, user, code, refundMoneyObj }) { // 更新props时会调用
      

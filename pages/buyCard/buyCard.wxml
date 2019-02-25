@@ -1,3 +1,15 @@
+<wxs module="m1">
+  module.exports.getToFixed= function(free) {
+    
+  
+    return free.toFixed(2);
+    
+  }
+ 
+</wxs>
+
+
+
 <view class="content" wx:if="{{!packageOrder||!packageOrder.validTime}}">
 	<view class="header" style="background-image: url({{imgs.myWalletImgTopUpBalance}})">
 		<view class="title">骑士换电·月卡</view>
@@ -52,8 +64,9 @@
 <view class='payMent' >
 <view  class='payMentV'>
 <view>
-<text  class='price'>¥{{selectFee}}</text>
- <text  class='discount'>优惠{{}}元</text> 
+<text  class='price'>¥{{m1.getToFixed(selectFee-free)}}</text>
+ <text  class='discount'  wx:if='{{free}}'>优惠{{free}}元</text> 
+  <text  class='discount' wx:else></text> 
  </view>
 <button bindtap="{{!buttonClicked?'pay':''}}" class="bomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'支付'}}</button>
 </view>

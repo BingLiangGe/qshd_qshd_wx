@@ -122,10 +122,11 @@ getStoreToPage({
   },
   onLoad(option) {
     console.log(option)
-    const { isblocked, flag, validtime, city,province} = option;
-
-   
+    const { isblocked, flag, validtime, } = option;
+    const city = wx.getStorageSync('city');
+    const province = wx.getStorageSync('province');
     let userList = wx.getStorageSync('userList');
+    console.log(city)
     if (validtime !== "null" && flag =="true") {
       api.remind(city).then(res => {
         const {
@@ -133,7 +134,7 @@ getStoreToPage({
           blockedPackageTime
         } = res;
         console.log(res);
-        this.setData({
+        this.setData({   
           count: count,
           blockedPackageTime: blockedPackageTime
         })

@@ -12,10 +12,10 @@ page {
   margin-left: 5%;
   /* height: 250rpx; */
   min-height: 250rpx;
-  background-color: #888888;
+  background-color: #A9A9A9;
   border-radius: 15rpx;
   color: white;
-   box-shadow: 3px 3px 5px #888888;
+   box-shadow: 3px 3px 5px #DCDCDC;
 }
 
 .list_activation{
@@ -23,7 +23,7 @@ page {
   margin-bottom: 20rpx;
   width:675rpx;
   margin-left: 5%;
-  height: 250rpx;
+  min-height: 250rpx;
   background: linear-gradient(to left, #71E200  ,#00BC00 ,  #009E00);
   border-radius: 15rpx;
   color: white;
@@ -34,7 +34,7 @@ page {
   margin-bottom: 20rpx;
   width:675rpx;
   margin-left: 5%;
-  height: 250rpx;
+ min-height: 250rpx;
   background: linear-gradient(to right, #FF5200 ,#FF9100 , #FFC600 );
   border-radius: 15rpx;
   color: white;
@@ -48,7 +48,7 @@ page {
   right: 200rpx;
   border: 1px solid darkgray;
   border-radius: 15px;
-  bottom: 30rpx;
+  bottom: 20rpx;
   width: 100rpx;
   height: 50rpx;
   display: flex;
@@ -63,7 +63,7 @@ page {
   background-color: white;
   color: darkgray;
   border-radius: 15px;
-  bottom: 30rpx;
+  bottom: 20rpx;
   width: 100rpx;
   height: 50rpx;
   border: 1px solid darkgray;

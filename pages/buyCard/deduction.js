@@ -19,11 +19,17 @@ getStoreToPage({
     this.setData({ isRefund: true, couponkey, free });
       },
   retreatTimePackage(){
-    // const { couponkey, free}=this.data,
-  
-    // wx.redirectTo({
-    //   url: '../../pages/myListDetail/myListDetail?couponkey='+couponkey+'&free='+ free 
-    // })
+     const { couponkey, free}=this.data;
+     wx.setStorageSync('couponkey', couponkey);
+     wx.setStorageSync('free', free);
+    wx.navigateBack({
+      detail:1
+    })
+    console.log(couponkey)
+    console.log(free)
+    wx.redirectTo({
+      url: '../../pages/buyCard/buyCard' 
+    })
   },
   hideRefundM(){
     this.setData({ isRefund: false });
@@ -45,6 +51,7 @@ getStoreToPage({
     console.log(province)
     const { user} = this.props;
    const userId =user.id;
+   
     api.couponReturnList({ userId, city, province}).then(res => {
 
       const couponList= res;

@@ -24,17 +24,19 @@ getStoreToPage({
       buttonClicked: false,
       isblocked: '',
       time: 0,
+      free:'',
+      couponkey:'',
       coupon: false,
       
       blockedPackageTime: ''
     },
     select(e) {
       const {
-        data
+        data, free
       } = this.data;
       const selectId = e.currentTarget.dataset.id;
       const selectFee = e.currentTarget.dataset.fee;
-     
+      console.log(selectFee);
       const selectItem = data.find(i => i.id === selectId);
       this.setData({
         selectId,
@@ -155,7 +157,8 @@ getStoreToPage({
         discountType
       } = refundMoneyObj;
       const {
-        selectId
+        selectId, 
+        couponkey
       } = this.data;
       const deviceSno = wx.getStorageSync('sno');
       const order = {
@@ -171,6 +174,7 @@ getStoreToPage({
         .then(orderNo => api.prePay({
           orderNo,
           payType: 1,
+          couponkey,
           sno: deviceSno
         }).catch(err => {
           //  app.alert(err.message);
@@ -217,6 +221,7 @@ getStoreToPage({
         discountType,
         giveList
       } = refundMoneyObj;
+    
       console.log(refundMoneyObj);
       const data = discountType === 1 && promotionList && promotionList.length ?
         promotionList.map(p => ({
@@ -269,17 +274,32 @@ getStoreToPage({
         this.countTime();
       }, 1000);
     },
-    onShow() {
+    onShow(e) {
+      console.log('onShow');
       this.setOption();
-
+      var that=this;
+      wx.getStorage({
+        key: 'free',  success(res) {
+          that.setData({ free: res.data }, ()=> {  
+            wx.removeStorageSync('free');});     } });
+      wx.getStorage({
+        key: 'couponkey', success(res) {
+          that.setData({ couponkey: res.data }, () => {
+            wx.removeStorageSync('couponkey');
+          });
+        }
+      });
     },
     onLoad(option) {
-      console.log(option)
+      console.log(option);
       const { user } = this.props;
       const userId = user.id;
-      const city = option.city ;
-      const province = option.province;
-      this.setData({city,province});
+      
+
+      const city = wx.getStorageSync('city');
+      const province = wx.getStorageSync('province');
+ 
+      this.setData({ city, province});
       this.couponRtrunCount(userId, city, province);
     }
   },
