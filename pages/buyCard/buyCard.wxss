@@ -1,6 +1,6 @@
 /* pages/buyCard/buyCard.wxss */
 page{
-  background-color:gainsboro;
+  background-color:#F5F5F5;
 }
 .content{
 	padding: 1.2em 0.8em;
@@ -161,6 +161,6 @@ bottom: 10rpx;
   height: 70rpx;
   display: flex;
   align-items: center;
-  border-top: 1px solid  #2770e1;
-  border-bottom: 1px solid #2770e1; 
+  border-top: 1px solid  #fff;
+  border-bottom: 1px solid #fff; 
 }

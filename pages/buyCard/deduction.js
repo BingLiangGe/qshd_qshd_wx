@@ -14,18 +14,20 @@ getStoreToPage({
   },
   useCashCoupon(e){
   
-    const {couponkey,free} = e.currentTarget.dataset;
+    const free = e.currentTarget.dataset.free;
+    const couponKey = e.currentTarget.dataset.couponkey;
+    console.log(couponKey)
     console.log(free)
-    this.setData({ isRefund: true, couponkey, free });
+    this.setData({ isRefund: true, couponKey, free });
       },
   retreatTimePackage(){
-     const { couponkey, free}=this.data;
-     wx.setStorageSync('couponkey', couponkey);
+    const { couponKey, free}=this.data;
+    wx.setStorageSync('couponKey', couponKey);
      wx.setStorageSync('free', free);
     wx.navigateBack({
       detail:1
     })
-    console.log(couponkey)
+    
     console.log(free)
     wx.redirectTo({
       url: '../../pages/buyCard/buyCard' 

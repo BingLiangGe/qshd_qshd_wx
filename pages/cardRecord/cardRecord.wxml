@@ -1,6 +1,6 @@
 <wxs module="m1">
   module.exports.getStatus = function(formType) {
-    if (formType ==1) {
+    if (formType == 1) {
       return '优惠券'
     } else if (formType == 0) {
       return '自费'
@@ -10,54 +10,61 @@
       return '冻结月卡返'
     }
   }
-  module.exports.getActiveStatus=function(activeStatus) {
-    if (activeStatus ==-1) {
+  module.exports.getActiveStatus = function(activeStatus) {
+    if (activeStatus == -1) {
       return '已失效'
     } else if (activeStatus == 0) {
       return '未激活'
-    } else if (activeStatus==1) {
+    } else if (activeStatus == 1) {
       return '激活'
-    } else if (activeStatus== 2) {
+    } else if (activeStatus == 2) {
       return '冻结'
-    } 
+    }
   }
 </wxs>
-<view class='byCard' bindtap='goToBuyCard'>购买月卡</view>
-<view class='content'>
-<view class="{{item.activeStatus==1?'list_activation':(item.activeStatus==0?'list_w':'list')}}" wx:for="{{userList}}" wx:for-item="item" >
-  <view class='list_date'>
-    <view  class='list_date_time'  >
-    <view hidden='{{item.validTime?false:true}}'>到期时间： <text>{{item.validTime}}</text></view>
+
+<view class='content' wx:if="{{userList.length}}">
+  <view class="{{item.activeStatus==1?'list_activation':(item.activeStatus==0?'list_w':'list')}}" wx:for="{{userList}}" wx:for-item="item">
+    <view class='list_date'>
+      <view class='list_date_time'>
+        <view hidden='{{item.validTime?false:true}}'>到期时间：
+          <text>{{item.validTime}}</text>
+        </view>
+      </view>
+      <view class='list_type'>{{m1.getStatus(item.formType)}}</view>
     </view>
-    <view  class='list_type'>{{m1.getStatus(item.formType)}}</view>
-  </view>
-  <view class='list_title'>
-    <view style='margin-left:30rpx;color:white;'>{{item.title}}</view>
-    <view class='usage'>{{item.status ==7?'已退款':m1.getActiveStatus(item.activeStatus)}}</view>
-  </view>
+    <view class='list_title'>
+      <view style='margin-left:30rpx;color:white;'>{{item.title}}</view>
+      <view class='usage'>{{item.status ==7?'已退款':m1.getActiveStatus(item.activeStatus)}}</view>
+    </view>
     <view class='list_button'>
- 
-   <!-- <view class='buttonRefund' hidden='{{flag==true?true:false}}' bindtap='showModals'>{{item.activeStatus ==2?'解冻':'冻结'}}</view> -->
-     <view wx:if="{{flag=='true'&&item.activeStatus>0}}"  class='buttonRefund' bindtap='showModals'> {{item.activeStatus ==2?'解冻':'冻结'}}</view>
-  <view wx:else > </view>
-    <view class='buttonFreeze' bindtap='refundModal' data-orderno="{{item.orderNo}}" wx:if="{{item.refundStatus==true}}">退款</view>
+
+      <!-- <view class='buttonRefund' hidden='{{flag==true?true:false}}' bindtap='showModals'>{{item.activeStatus ==2?'解冻':'冻结'}}</view> -->
+      <view wx:if="{{flag=='true'&&item.activeStatus>0}}" class='buttonRefund' bindtap='showModals'> {{item.activeStatus ==2?'解冻':'冻结'}}</view>
       <view wx:else> </view>
-  </view>
+      <view class='buttonFreeze' bindtap='refundModal' data-orderno="{{item.orderNo}}" wx:if="{{item.refundStatus==true}}">退款</view>
+      <view wx:else>
+
+      </view>
+    </view>
   </view>
 
 </view>
+<view wx:else style='color:black;' class='nullContent'>
+  暂无月卡</view>
 
-		<modal title="冻结月卡功能介绍"   visible="{{coupon}}" bindcancel="hideLowPower" bindsubmit="isFreeze" cancel="取消" submit="确认">
-			<view style="padding:1.5em 1em;">
-				<view style="white-space:normal;color:gray;" wx:if="{{isblocked==0}}">本次冻结最长可冻结{{blockedPackageTime}}天，剩余冻结次数{{count}}次，是否确认冻结？</view>
-        <view style="white-space:normal;color:gray" wx:else>确认是否解冻月卡,冻结月卡次数为{{count}}次！</view>
-			</view>
-		</modal>   
+<view class='byCard' bindtap='goToBuyCard'>购买月卡</view>
+<modal title="冻结月卡功能介绍" visible="{{coupon}}" bindcancel="hideLowPower" bindsubmit="isFreeze" cancel="取消" submit="确认">
+  <view style="padding:1.5em 1em;">
+    <view style="white-space:normal;color:gray;" wx:if="{{isblocked==0}}">本次冻结最长可冻结{{blockedPackageTime}}天，剩余冻结次数{{count}}次，是否确认冻结？</view>
+    <view style="white-space:normal;color:gray" wx:else>确认是否解冻月卡,冻结月卡次数为{{count}}次！</view>
+  </view>
+</modal>
 
-  		<modal title="是否确认退款"   visible="{{isRefund}}" bindcancel="hideRefundM" bindsubmit="{{!buttonClicked?'retreatTimePackage':''}}" cancel="取消" submit="确认">
-			<view style="padding:1.5em 1em;">
-      	<view style="white-space:normal;color:gray;">可退款的金额为¥{{reFee}}元，剩余天数{{remainderDay}}天</view>
-				<view style="white-space:normal;color:gray;" >温馨提示：退款后不能继续享用受换电服务，是否确认退款</view>
-        
-			</view>
-		</modal> 
+<modal title="是否确认退款" visible="{{isRefund}}" bindcancel="hideRefundM" bindsubmit="{{!buttonClicked?'retreatTimePackage':''}}" cancel="取消" submit="确认">
+  <view style="padding:1.5em 1em;">
+    <view style="white-space:normal;color:gray;">可退款的金额为¥{{reFee}}元，剩余天数{{remainderDay}}天</view>
+    <view style="white-space:normal;color:gray;">温馨提示：退款后不能继续享用受换电服务，是否确认退款</view>
+
+  </view>
+</modal>

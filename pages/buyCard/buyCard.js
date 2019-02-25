@@ -25,7 +25,7 @@ getStoreToPage({
       isblocked: '',
       time: 0,
       free:'',
-      couponkey:'',
+      couponKey:'',
       coupon: false,
       
       blockedPackageTime: ''
@@ -158,7 +158,7 @@ getStoreToPage({
       } = refundMoneyObj;
       const {
         selectId, 
-        couponkey
+        couponKey
       } = this.data;
       const deviceSno = wx.getStorageSync('sno');
       const order = {
@@ -174,7 +174,7 @@ getStoreToPage({
         .then(orderNo => api.prePay({
           orderNo,
           payType: 1,
-          couponkey,
+          couponKey,
           sno: deviceSno
         }).catch(err => {
           //  app.alert(err.message);
@@ -283,9 +283,9 @@ getStoreToPage({
           that.setData({ free: res.data }, ()=> {  
             wx.removeStorageSync('free');});     } });
       wx.getStorage({
-        key: 'couponkey', success(res) {
-          that.setData({ couponkey: res.data }, () => {
-            wx.removeStorageSync('couponkey');
+        key: 'couponKey', success(res) {
+          that.setData({ couponKey: res.data }, () => {
+            wx.removeStorageSync('couponKey');
           });
         }
       });
