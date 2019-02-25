@@ -48,7 +48,7 @@
    bindcontroltap="controltap" 
   polyline="{{polyline}}"
   show-location 
-bindtap='bindmap'
+
 	>
 
 <cover-image src="{{imgs.homeMyimg}}"  class='clickcontrol'   bindtap="clickcontrol" />

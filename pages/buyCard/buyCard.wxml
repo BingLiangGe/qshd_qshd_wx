@@ -53,7 +53,7 @@
 <view  class='payMentV'>
 <view>
 <text  class='price'>¥{{selectFee}}</text>
- <text  class='discount'>优惠15元</text> 
+ <text  class='discount'>优惠{{}}元</text> 
  </view>
 <button bindtap="{{!buttonClicked?'pay':''}}" class="bomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'支付'}}</button>
 </view>

@@ -252,10 +252,6 @@ getStoreToPage({
       })
     }); 
   },
-  bindmap(){
-    console.log(1);
-
-  },
 
 getNotice() {
     

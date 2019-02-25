@@ -4,8 +4,6 @@
 const config = require('../config');
 
 const imgs = {
-  home_custom:'home_custom.png',
-  home_phone:'home_phone.png',
   horn_one:'horn_one.png',
   homeIconkeyboard: 'home_icon_keyboard.png',
 	batteryLeaseBtnTypeNor: 'battery_lease_btn_type_nor.png',

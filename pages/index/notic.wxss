@@ -47,7 +47,6 @@ border-radius:15rpx;
 .noticeDetail{
   /* display: flex;  
   flex-wrap:  wrap; */
-  padding-left: 2rpx;
   width: 100%;
   text-indent:1.9em;
   font-size: 32rpx;

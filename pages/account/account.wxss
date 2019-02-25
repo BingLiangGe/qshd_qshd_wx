@@ -18,7 +18,7 @@ page{
 	margin-right: 1.5em;
 }
 .name{
-	font-size: 1.6em;
+	font-size: 1.1em;
 }
 .names{
 	font-size: 1.3em;

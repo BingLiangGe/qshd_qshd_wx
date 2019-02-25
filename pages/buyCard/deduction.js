@@ -18,6 +18,13 @@ getStoreToPage({
     console.log(free)
     this.setData({ isRefund: true, couponkey, free });
       },
+  retreatTimePackage(){
+    // const { couponkey, free}=this.data,
+  
+    // wx.redirectTo({
+    //   url: '../../pages/myListDetail/myListDetail?couponkey='+couponkey+'&free='+ free 
+    // })
+  },
   hideRefundM(){
     this.setData({ isRefund: false });
   },
@@ -26,6 +33,7 @@ getStoreToPage({
     const tem = amounts.find(a => a.value === value);
     dispatch({ type: 'app/recharge', amount: tem.name, id: value });
   },
+
 
   /**
    * 生命周期函数--监听页面加载

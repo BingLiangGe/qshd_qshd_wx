@@ -51,11 +51,9 @@ module.exports = extend({
 				wx.showToast({ title: '刷新月卡', duration: 2000 });
 			}
 			wx.hideLoading();
-			wx.navigateBack({
-        delta: 2
-      }
-        
-      );
+      wx.navigateBack({
+        delta: 2,
+      });
 		},
     *refreshcate({ city, province }, { put }) { // 刷新月卡
       // wx.showLoading({ title: '正在刷新月卡', mask: true });
@@ -97,7 +95,7 @@ module.exports = extend({
 				wx.showToast({ title: '刷新押金', duration: 2000 });
 			}
 			wx.hideLoading();
-			wx.navigateBack();
+      wx.navigateBack( );
 		}
 	},
 	reducers: {
