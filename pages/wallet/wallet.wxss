@@ -10,11 +10,12 @@
 	align-items: center;
 }
 .card-view{
-	height: 24vw;
+	height: 27vw;
 	background-size:100% 100%;
 	background-repeat:no-repeat;
+  
 	color: #fff;
-	padding-top: 2em;
+	padding-top: 1em;
 
 
 }

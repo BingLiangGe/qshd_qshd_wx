@@ -15,6 +15,7 @@ getStoreToPage({
 		models,
 		payType: 2,
 		showModal: false,
+    showBMonth:false,
 		price: 0,
 		balance: 0,
     uppon:'',
@@ -65,7 +66,13 @@ wx.navigateBack({
 		const data = { batteryMode };
 		const packageData = getPackage(list, deviceDetail.city, deviceDetail.province);
     console.log(packageData)
+    if (packageData.day>0){
+      this.setData({ showBMonth: false });
+    } else{
+      this.setData({ showBMonth: true });
+    }
 		data.showModal = !packageData || !packageData.deposit;
+  
 		data.refundMoney = refundMoneyObj.deposit;
 		data.price = refundMoneyObj.price;
 		data.balance = getBalance(wallets).toFixed(2);

@@ -37,7 +37,7 @@
 	</view>
 	<button bindtap="pay" class="bottomButton">确定</button>
 </view>
-<modal title="租借前需包月" visible="{{!singlePay&&!showModal&&!packageTime}}" bindcancel="back" bindsubmit="goToBuyCard" submit="去购买">
+<modal title="租借前需包月" visible="{{showBMonth}}" bindcancel="back" bindsubmit="goToBuyCard" submit="去购买">
 	<view class="deposit-box">
 		<p class="colorText depositText">请先购买月卡包月再继续租借流程。</p>
 	</view>

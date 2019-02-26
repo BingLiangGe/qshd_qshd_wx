@@ -71,7 +71,7 @@ text-align:center;
 	margin: 1em 0;
 	padding-left: 1em;
 	position: relative;
-	color: #F0F0F0;
+	color: #B5B5B5;
 }
 .li::before{
 	font-size: 2em;

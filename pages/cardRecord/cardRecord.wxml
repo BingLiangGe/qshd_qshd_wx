@@ -63,8 +63,9 @@
 
 <modal title="是否确认退款" visible="{{isRefund}}" bindcancel="hideRefundM" bindsubmit="{{!buttonClicked?'retreatTimePackage':''}}" cancel="取消" submit="确认">
   <view style="padding:1.5em 1em;">
-    <view style="white-space:normal;color:gray;">可退款的金额为¥{{reFee}}元，剩余天数{{remainderDay}}天</view>
-    <view style="white-space:normal;color:gray;">温馨提示：退款后不能继续享用受换电服务，是否确认退款</view>
-
+ 
+    <view style="white-space:normal; font-size:36rpx;">月卡剩余天数{{remainderDay}}天,可退款的金额为¥{{reFee}}元</view>
+   
+  <view style="white-space:normal;color:red;">温馨提示：退款后不能继续享受换电服务，是否确认退款!</view>
   </view>
 </modal>
