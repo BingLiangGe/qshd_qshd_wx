@@ -8,6 +8,7 @@ page{
 	/* background: #fff; */
 	min-height: 60vh;
   position: relative;
+  
 }
 .header{
 	position: relative;

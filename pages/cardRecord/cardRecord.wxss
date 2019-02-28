@@ -15,7 +15,8 @@ page {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 70rpx;
+  font-weight: bold;
+  font-size: 65rpx;
 }
 
 .list {
@@ -25,7 +26,7 @@ page {
   margin-left: 5%;
   height: 250rpx; 
   /* min-height: 250rpx; */
-  background-color: #EAEBED;
+  background-color: #bfc0c1;
   border-radius: 15rpx;
   color: white;
    box-shadow: 3px 3px 5px #DCDCDC;
@@ -49,6 +50,17 @@ page {
   margin-left: 5%;
  height: 250rpx;
   background: linear-gradient(to right, #FF5200 ,#FF9100 , #FFC600 );
+  border-radius: 15rpx;
+  color: white;
+   box-shadow: 3px 3px 5px #888888;
+}
+.listBlue{
+  margin-top: 20rpx;
+  margin-bottom: 20rpx;
+  width:675rpx;
+  margin-left: 5%;
+ height: 250rpx;
+  background: linear-gradient(to left, #00C6F0   ,#0090E0 ,  #0060D0);
   border-radius: 15rpx;
   color: white;
    box-shadow: 3px 3px 5px #888888;

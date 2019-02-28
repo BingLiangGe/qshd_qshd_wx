@@ -7,7 +7,8 @@ getStoreToPage({
     isRefund:false,
     couponList:'',
     couponkey:'',
-    free:''
+    free:'',
+    name:''
   },
   valueChange({ detail }) {
     this.setData({ value: detail.value });
@@ -16,9 +17,10 @@ getStoreToPage({
   
     const free = e.currentTarget.dataset.free;
     const couponKey = e.currentTarget.dataset.couponkey;
+    const name = e.currentTarget.dataset.name;
     console.log(couponKey)
     console.log(free)
-    this.setData({ isRefund: true, couponKey, free });
+    this.setData({ isRefund: true, couponKey, free, name});
       },
   retreatTimePackage(){
     const { couponKey, free}=this.data;

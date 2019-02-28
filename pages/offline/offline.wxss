@@ -1,7 +1,7 @@
 .Toptitle{
   text-align: center;
   margin: 100rpx auto 46rpx;
-  font-size: 40rpx;
+  font-size: 65rpx;
   font-weight: bold;
 }
 .toptto{

@@ -7,7 +7,7 @@ const {
 const {
 	isEqual,
 	getDistance,
-	getDeviceStateIconName
+  getDeviceStateIconName, buttonClicked
 } = require('../../utils/util');
 const api = require('../../services/app');
 const {
@@ -16,7 +16,7 @@ const {
 const navigation = require('./navigation');
 const app = getApp();
 
-
+ 
 const selfIcon = '../../assets/icon_self.png';
 const markerIcon = '../../assets/home_map_icon_positioning_nor.png';
 const offlineMarkerIcon = '../../assets/home_map_icon_positioning_nor_offline.png';
@@ -30,7 +30,7 @@ const marker = {
 	width: 50,
 	height: 50
 };
-
+let putLower = 0;
 const SELF_ID = -1;
 
 
@@ -75,16 +75,13 @@ function getMarker(obj, selectId) {
 		iconPath: onlineStatus === 1 ? markerIcon : offlineMarkerIcon
 	};
 }
-
-
-
-
 getStoreToPage({
 		data: {
 			markers: [],
 			location: null,
       showNotice:true,
 			showBattery: false,
+      buttonClicked: false,
       curupons:'',//轮询定时器
 			models,
 			longtimes: '', //清除定时任务
@@ -119,6 +116,8 @@ getStoreToPage({
 		},
 		refreshTime: 20 * 1000,
 		didUpdate(nextProps) {
+      
+     
 			const {
 				power,
 				lowPowerShowed,
@@ -127,90 +126,53 @@ getStoreToPage({
 				user,
 				list
 			} = nextProps;
-			console.log(list);
-			const {
-				avatar,
-				mobile,
-				id,
-				city,
-			} = user;
+      
+      const { devices } = this.data;
+  
+      console.log(putLower)
+			const {	avatar,mobile,	id,	city,	} = user;
 			const customer_info_str = JSON.stringify(this.data.customer_info_str);
 			let customer_info = JSON.stringify(this.data.customer_info_str);
 			const data = {};
-
 			const nick_name = user.nickname;
-      
-      // const curupons = setInterval(() => {
-      //   this.heartReport();
-      // }, 30000)
+      console.log('进入')
+			this.data.customer_info_str.cellphones = [	["", mobile]]
+			if (order && power < 30 && !lowPowerShowed) { 
+        putLower++;
+        if (!(putLower % 10)) {
+          data.lowPowerShow = true;
 
+        }
+        //检测订单 电量 是否已提醒
+				// const {	devices} = this.data;
+				// const {
+				// 	latitude: selfLat,
+				// 	longitude: selfLng
+				// } = this.findSelf();
+				// let nearDis = 1000000;
+				// let name = '未知';
 
-		
-			 
-        // const i = this.heartReport();
-			 
-			
-
-			this.data.customer_info_str.cellphones = [
-				["", mobile]
-			]
-
-			list.forEach((x, index) => {
-				const city = x.city;
-				const province = x.province;
-				if (x.isBlocked == 1 && x.blockedValid == true) {
-					const isBlocked = x.isBlocked == 1 ? 0 : 1;
-					api.setFrozenOrThaw({
-							city: city,
-							province: province,
-							isBlocked: isBlocked
-						})
-						.then(res => {
-							this.props.dispatch({
-								type: 'package/refreshcate',
-								city,
-								province
-							});
-							app.alert(city + '月卡解冻成功，可以继续扫码换电')
-						}).catch(err => {
-							console.error(err);
-						});
-				}
-			})
-			const {
-				devices
-			} = this.data;
-
-			if (order && power < 30 && !lowPowerShowed) { //检测订单 电量 是否已提醒
-				const {
-					devices
-				} = this.data;
-				const {
-					latitude: selfLat,
-					longitude: selfLng
-				} = this.findSelf();
-				let nearDis = 1000000;
-				let name = '未知';
-
-				devices.forEach(({
-					latitude,
-					longitude,
-					address
-				}) => {
-					const dis = getDistance(latitude, longitude, selfLat, selfLng);
-					console.log(dis)
-					if (dis < nearDis) {
-						nearDis = dis;
-						name = address;
-					}
-				});
-				data.lowPowerShow = true;
-				data.nearReturnName = name;
+				// devices.forEach(({
+				// 	latitude,
+				// 	longitude,
+				// 	address
+				// }) => {
+				// 	const dis = getDistance(latitude, longitude, selfLat, selfLng);
+				// 	console.log(dis)
+				// 	if (dis < nearDis) {
+				// 		nearDis = dis;
+				// 		name = address;
+				// 	}
+				// });
+        
+       
+				// data.nearReturnName = name;
+       
 			} else {
 				data.lowPowerShow = false;
 			}
 
-
+   
 
 			data.icon = getDeviceStateIconName(code);
 			this.setData(data);
@@ -310,6 +272,7 @@ getNotice() {
 			});
 		},
 		scan() { // 扫码逻辑
+      this.getInformation();
 			const {
 				user,
 				dispatch
@@ -323,10 +286,29 @@ getNotice() {
 			// 	});
 			// 	return;
 			// }
+    
+   
 			dispatch({
 				type: 'lease/scan'
 			});
 		},
+  getInformation(){
+    buttonClicked(this);
+    wx.getSetting({
+      success: (res) => {
+        console.log(res.authSetting)
+        if (res.authSetting["scope.userLocation"] == true){
+    
+ 
+
+        }else{
+       this.getLocation();
+   
+        }
+     
+      }
+    })
+  },
 		offlineScan() { // 扫码逻辑
 			const {
 				user,
@@ -431,24 +413,50 @@ getNotice() {
 				return res;
 			}).catch(err => {
 				console.error('获取位置出错', err);
-				if (err.errMsg == 'getLocation:fail auth deny') {
+        app.alert('小程序需要获取您的位置信息以查看附近的换电柜，请允许授权位置信息！', {
+          success: () => {
+            callWxApi('openSetting').then(newSetting => {
+              if (newSetting.authSetting['scope.userLocation']) {
+                setTimeout(this.getLocation.bind(this), 2000);
+                // this.getLocation();
 
-					app.alert('小程序需要获取您的位置信息以查看附近的换电柜，请允许授权位置信息！', {
-						success: () => {
-							callWxApi('openSetting').then(newSetting => {
-								if (newSetting.authSetting['scope.userLocation']) {
-									setTimeout(this.getLocation.bind(this), 2000);
-									// this.getLocation();
+              }
+            }); // 打开设置让用户打开授权
+          }
+        });
+				// if (err.errMsg =="getLocation:fail auth deny") {
 
-								}
-							}); // 打开设置让用户打开授权
-						}
-					});
-				}
+				// 	app.alert('小程序需要获取您的位置信息以查看附近的换电柜，请允许授权位置信息！', {
+				// 		success: () => {
+				// 			callWxApi('openSetting').then(newSetting => {
+				// 				if (newSetting.authSetting['scope.userLocation']) {
+				// 					setTimeout(this.getLocation.bind(this), 2000);
+				// 					// this.getLocation();
+
+				// 				}
+				// 			}); // 打开设置让用户打开授权
+				// 		}
+				// 	});
+				// }
+        // if (err.errMsg == "getLocation:fail authorize no response"){
+        //   app.alert('小程序需要获取您的位置信息以查看附近的换电柜，请允许授权位置信息！', {
+        //     success: () => {
+        //       callWxApi('openSetting').then(newSetting => {
+        //         if (newSetting.authSetting['scope.userLocation']) {
+        //           setTimeout(this.getLocation.bind(this), 2000);
+        //           // this.getLocation();
+
+        //         }
+        //       }); // 打开设置让用户打开授权
+        //     }
+        //   });
+        // }
 
 			});
 		},
-		clickcontrol(e) {
+		clickcontrol(e) { 
+      console.log(1);
+      this.getInformation();
 			const map = wx.createMapContext('map', this);
 			map.moveToLocation();
 

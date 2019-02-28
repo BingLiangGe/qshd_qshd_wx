@@ -35,7 +35,7 @@
 		当前若无月卡，购买后月卡立即生效，当前若有月卡，续费后有效期顺延。
 	</view>
 	<view class="li">
-		购买月卡后，相应费用不予退还。
+		购买月卡后，未冻结月卡，相应费用可以退还。
 	</view>
 </view>
 
@@ -55,11 +55,11 @@
 </view>
 
 
-<view  class='deduction' bindtap="navDuction" >
+<view  class='deduction' bindtap="navDuction"  wx:if='{{count!==0}}'>
 <view style='flex:4'>优惠券</view>
 <view style='flex:1.5'>{{count}}张可用></view>
 </view>
-
+ <view  class='discount' wx:else></view> 
 
 <view class='payMent' >
 <view  class='payMentV'>

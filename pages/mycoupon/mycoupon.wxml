@@ -14,7 +14,7 @@
     </view>
   </view>
 
-  <view wx:if='{{!ywcoupon}}' class='nocoupon'>暂无优惠卷</view>
+  <view wx:if='{{!ywcoupon}}' class='nocoupon'>暂无优惠券</view>
 
 </scroll-view>
 <view hidden='{{hiddenloading}}'>没有更多数据了</view>

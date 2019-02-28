@@ -177,7 +177,8 @@ getStoreToPage({
           couponKey,
           sno: deviceSno
         }).catch(err => {
-          //  app.alert(err.message);
+         console.log(err);
+         console.log(data);
           wx.showModal({
             title: '新版本续费需知',
             content: '首次续费时，需扫描充电柜二维码进行续费',
@@ -193,6 +194,7 @@ getStoreToPage({
               }
             }
           });
+
         }))
         .then(res =>
 
