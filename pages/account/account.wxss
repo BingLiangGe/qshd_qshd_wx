@@ -7,6 +7,9 @@ page{
 	background: #fff;
  
 }
+.time{
+  font-size: 26rpx;
+}
 .card{
 	margin-bottom: 0.5em;
 	display: flex;
@@ -64,9 +67,9 @@ line-height: 50rpx;
 
 }
 .contacts{
-  width: 200rpx;
+  width: 260rpx;
 height: 100%;
-  margin-left: 60rpx;
+
  display: flex;
 
  flex-direction: column;
@@ -75,7 +78,7 @@ height: 100%;
 align-items: center;
 }
 .contactz{
- width: 200rpx;
+ width: 300rpx;
 
  display: flex;
 

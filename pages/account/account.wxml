@@ -99,14 +99,14 @@
   
   </button>
   <view>在线客服</view>
-   <text>8:00--次日1:00</text>
+   <text class='time' >09:00<text>--</text> 次日01:00</text>
   </view>
   <view class='contacts'>
   <button class='txt' bindtap="call"  style="background-image: url({{imgs.home_phone}})">
 
   </button>
   <view>拨打电话</view>
-  <text>8:00--20:00</text>
+  <text class='time'>09:00<text>--</text>20:00</text>
   </view>
 <!-- <button class='call' bindtap="call">拨打电话</button> -->
  </view>

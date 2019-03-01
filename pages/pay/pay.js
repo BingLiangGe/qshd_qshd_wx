@@ -31,7 +31,9 @@ getStoreToPage({
 		this.setData({ payType: e.target.dataset.value });
 	},
 	pay() {
+
 		const { payType, batteryMode } = this.data;
+    
 		this.props.dispatch({ type: 'lease/order', payType: payType * 1, batteryMode });
 	},
 	goToDeposit() {
@@ -66,10 +68,10 @@ wx.navigateBack({
 		const data = { batteryMode };
 		const packageData = getPackage(list, deviceDetail.city, deviceDetail.province);
     console.log(packageData)
-    if (packageData.day>0){
-      this.setData({ showBMonth: false });
-    } else{
+    if (!packageData || !packageData.day) {
       this.setData({ showBMonth: true });
+    } else {
+      this.setData({ showBMonth: false });
     }
 		data.showModal = !packageData || !packageData.deposit;
   
