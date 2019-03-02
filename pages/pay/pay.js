@@ -69,8 +69,18 @@ wx.navigateBack({
 		const packageData = getPackage(list, deviceDetail.city, deviceDetail.province);
     console.log(packageData)
     if (!packageData || !packageData.day) {
-      this.setData({ showBMonth: true });
+      var timestamp = new Date().getTime();
+      if (packageData.day == 0 && packageData.packageValidTime > timestamp){
+        this.setData({ showBMonth: false });
+       
+      }else{
+        this.setData({ showBMonth: true });
+      }
+ 
+    
     } else {
+      var timestamp = new Date().getTime();
+      console.log(timestamp)
       this.setData({ showBMonth: false });
     }
 		data.showModal = !packageData || !packageData.deposit;

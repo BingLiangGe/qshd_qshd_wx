@@ -73,7 +73,10 @@ getStoreToPage({
     api.retreatTimePackageInfo(orderNo).then(res => {
 
       this.setData({ reFee:res.reFee, remainderDay:res.remainderDay }); 
-    }).catch(err => { console.error(err);});
+    }).catch(err => {
+      this.setData({ isRefund: false });
+      
+       console.error(err);});
   
   },
   didUpdate(props) {

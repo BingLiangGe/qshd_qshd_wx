@@ -22,12 +22,32 @@
           <small>￥</small>
           <span>{{item.deposit||0}}</span>
         </view>
-
         <view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" hidden='{{item.companyId>0?true:false}}'>
+          退还押金
+          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" />
+        </view>
+        <view wx:else class="iconArrowRight" bindtap="toDeposit" data-city="{{item.city}}" data-province="{{item.province}}">
+          缴纳押金
+          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" />
+        </view>
+      </view>
+    </view>
+
+<!-- 企业用户个人自费退押金显示 -->
+ <view class="card-view" style="background-image: url({{imgs.myWalletImgDepositRefund}})" wx:if="{{item.userlevername}}">
+      <view class="des}}">押金 </view>
+      <view class="card" >
+        <view class="money">
+          <small>￥</small>
+          <span>{{item.deposit||0}}</span>
+        </view>
+
+        <view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" >
           退还押金
           <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" />
 
         </view>
+
 
         <view wx:else class="iconArrowRight" bindtap="toDeposit" data-city="{{item.city}}" data-province="{{item.province}}">
           缴纳押金
@@ -36,7 +56,7 @@
       </view>
     </view>
 
-
+<!-- 企业用户个人自费退押金显示 -->
     <!-- bindtap="{{item.validTime?'goTocardRecord':'goToBuyCard'}}" -->
 
     <view class="card-view" style="background-image: url({{imgs.myWalletImgTopUpBalance}})" bindtap="goTocardRecord" data-validtime="{{item.packageValidTime}}" data-city="{{item.city}}" data-province="{{item.province}}" data-isblocked="{{item.isBlocked}}"
@@ -67,11 +87,11 @@
           {{item.validTime?'详情':'购买'}}
           <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" />
         </view>
-          
+
       </view>
-   <view class='desss' wx:if="{{item.day}}">剩余使用天数{{item.day}}天</view>
+      <view class='desss' wx:if="{{item.day}}">剩余使用天数{{item.day}}天</view>
     </view>
-       
+
   </view>
 
 </view>
