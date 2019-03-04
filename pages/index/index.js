@@ -297,17 +297,7 @@ getNotice() {
     wx.getSetting({
       success: (res) => {
         console.log(res.authSetting)
-        if (res.authSetting["scope.userLocation"] == true){
-    
- 
-
-        }else{
-       this.getLocation();
-   
-        }
-     
-      }
-    })
+        if (res.authSetting["scope.userLocation"] == true){    }else{this.getLocationNull(); } }})
   },
 		offlineScan() { // 扫码逻辑
 			const {
@@ -367,9 +357,65 @@ getNotice() {
 				order
 			});
 		},
+  getLocation() { // 10秒定位
+    clearTimeout(this.getLocationTimeId);
+    return callWxApi('getLocation', {
+      type: 'gcj02'
+    }).then(res => {
+      // console.log('定位回调')
+      // console.log(res)
+      const {
+        location,
+        markers
+      } = this.data;
+      const data = {};
+      if (!location) {
 
+        data.location = res;
+        this.getDeviceLocation(res, 1);
+      }
+      let hasSelf = false;
+      let setMarker = false;
+      const selfMarker = makeSelfMarker(res);
+      data.markers = markers.map(m => {
+        if (m.id === selfMarker.id) {
+          hasSelf = true;
+          if (!isEqual(m, selfMarker)) {
+            setMarker = true;
+            return selfMarker;
+          }
+        }
+        return m;
+      });
+      if (!hasSelf) {
+        setMarker = true;
+        data.markers.unshift(selfMarker);
+      }
+      if (!setMarker) {
+        delete data.markers
+      };
+      this.setData(data);
+      this.getLocationTimeId = setTimeout(this.getLocation.bind(this), this.refreshTime);
+      return res;
+    }).catch(err => {
+      if (err.errMsg == 'getLocation:fail auth deny') {
 
-		getLocation() { // 10秒定位
+        app.alert('小程序需要获取您的位置信息以查看附近的换电柜，请允许授权位置信息！', {
+          success: () => {
+            callWxApi('openSetting').then(newSetting => {
+              if (newSetting.authSetting['scope.userLocation']) {
+                setTimeout(this.getLocation.bind(this), 2000);
+                // this.getLocation();
+
+              }
+            });// 打开设置让用户打开授权
+          }
+        });
+      }
+    });
+  },
+
+		getLocationNull() { // 10秒定位
 			clearTimeout(this.getLocationTimeId);
 			return callWxApi('getLocation', {
 				type: 'gcj02'
@@ -424,33 +470,6 @@ getNotice() {
             }); // 打开设置让用户打开授权
           }
         });
-				// if (err.errMsg =="getLocation:fail auth deny") {
-
-				// 	app.alert('小程序需要获取您的位置信息以查看附近的换电柜，请允许授权位置信息！', {
-				// 		success: () => {
-				// 			callWxApi('openSetting').then(newSetting => {
-				// 				if (newSetting.authSetting['scope.userLocation']) {
-				// 					setTimeout(this.getLocation.bind(this), 2000);
-				// 					// this.getLocation();
-
-				// 				}
-				// 			}); // 打开设置让用户打开授权
-				// 		}
-				// 	});
-				// }
-        // if (err.errMsg == "getLocation:fail authorize no response"){
-        //   app.alert('小程序需要获取您的位置信息以查看附近的换电柜，请允许授权位置信息！', {
-        //     success: () => {
-        //       callWxApi('openSetting').then(newSetting => {
-        //         if (newSetting.authSetting['scope.userLocation']) {
-        //           setTimeout(this.getLocation.bind(this), 2000);
-        //           // this.getLocation();
-
-        //         }
-        //       }); // 打开设置让用户打开授权
-        //     }
-        //   });
-        // }
 
 			});
 		},

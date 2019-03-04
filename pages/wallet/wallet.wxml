@@ -34,8 +34,8 @@
     </view>
 
 <!-- 企业用户个人自费退押金显示 -->
- <view class="card-view" style="background-image: url({{imgs.myWalletImgDepositRefund}})" wx:if="{{item.userlevername}}">
-      <view class="des}}">押金 </view>
+ <view class="card-view" style="background-image: url({{imgs.myWalletImgDepositRefund}})" wx:if="{{item.ownDeposit&&item.companyId>0}}">
+      <view class="des">押金 </view>
       <view class="card" >
         <view class="money">
           <small>￥</small>
