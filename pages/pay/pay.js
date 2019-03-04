@@ -68,24 +68,17 @@ wx.navigateBack({
 		const data = { batteryMode };
 		const packageData = getPackage(list, deviceDetail.city, deviceDetail.province);
     console.log(packageData)
-    if (packageData &&packageData.day) {
-      var timestamp = new Date().getTime();
-      console.log('1');
-      console.log(timestamp);
+    if (packageData &&packageData.card) {
+      
     
 
        this.setData({ showBMonth: false });
     
     } else {
-      var timestamp = new Date().getTime();
-      console.log(timestamp);
-      if (packageData.day == 0 && packageData.packageValidTime > timestamp) {
-        this.setData({ showBMonth: false });
+      
 
-      } else {
-        this.setData({ showBMonth: true });
-      }
-   
+      this.setData({ showBMonth: true });
+
     }
 
 		data.showModal = !packageData || !packageData.deposit;

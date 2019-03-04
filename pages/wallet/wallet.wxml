@@ -89,7 +89,10 @@
         </view>
 
       </view>
-      <view class='desss' wx:if="{{item.day}}">剩余使用天数{{item.day}}天</view>
+
+      <view class='desss' wx:if="{{item.day&&item.day !==0&&item.isBlocked!==1}}">剩余使用天数{{item.day}}天</view>
+            <view class='desss' wx:if="{{item.day==0&&item.isBlocked!==1}}">剩余使用时间为{{item.hourAndMinute}}</view>
+             <view class='desss' wx:else></view>
     </view>
 
   </view>
