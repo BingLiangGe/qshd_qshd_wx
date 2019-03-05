@@ -41,7 +41,7 @@
     <view class='list_button'>
 
       <!-- <view class='buttonRefund' hidden='{{flag==true?true:false}}' bindtap='showModals'>{{item.activeStatus ==2?'解冻':'冻结'}}</view> -->
-      <view wx:if="{{flag=='true'&&item.activeStatus>0}}" class='buttonRefund' bindtap='showModals'> {{item.activeStatus ==2?'解冻':'冻结'}}</view>
+      <view wx:if="{{flag=='true'&&item.activeStatus>0||formType == 0||formType == 1}}" class='buttonRefund' bindtap='showModals'> {{item.activeStatus ==2?'解冻':'冻结'}}</view>
       <view wx:else> </view>
       <view class='buttonFreeze' bindtap='refundModal' data-orderno="{{item.orderNo}}" wx:if="{{item.refundStatus==true}}">退款</view>
       <view wx:else>
