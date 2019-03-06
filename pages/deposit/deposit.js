@@ -37,11 +37,12 @@ getStoreToPage({
 		})
 		.then(res => sdk.wxPay(res))
 		.then(() => {
-			if (this.order.firstGiveNum) {
-				app.alert(`当前是首次使用，系统赠送您时长为${this.order.firstGiveNum}天的使用期`, { success: () => this.success() });
-			} else {
-				this.success();
-			}
+      this.success();
+			// if (this.order.firstGiveNum) {
+			// 	app.alert(`当前是首次使用，系统赠送您时长为${this.order.firstGiveNum}天的使用期`, { success: () => this.success() });
+			// } else {
+		
+			// }
 		});
 	},
 	success() {
