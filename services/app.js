@@ -55,7 +55,8 @@ const api = {
   retreatTimePackage: '/app/packages/retreatTimePackage',//退款接口
   couponReturnList: '/app/coupon/couponReturnList',
   couponRtrunCount: '/app/coupon/couponRtrunCount',
-  retreatTimePackageInfo:'/app/packages/retreatTimePackageInfo'
+  retreatTimePackageInfo:'/app/packages/retreatTimePackageInfo',
+  qrCodeOrder:'/app/order/qrCodeOrder'
 };
 
 const services = makeApi(api);

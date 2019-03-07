@@ -39,7 +39,7 @@
       <view class="card" >
         <view class="money">
           <small>￥</small>
-          <span>{{item.deposit||0}}</span>
+          <span>{{item.ownDeposit||0}}</span>
         </view>
 
         <view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" >

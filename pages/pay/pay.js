@@ -61,7 +61,7 @@ wx.navigateBack({
     this.goTo(`../cardRecord/cardRecord?isblocked=${isBlocked}&flag=${flag}&validtime=${packageValidTime}`);
   },
 	didUpdate({ batteryMode, wallets, deviceDetail, list, paySuccess, user, code, refundMoneyObj }) { // 更新props时会调用
-     
+   
 		if (this.props && !this.props.paySuccess && paySuccess) {
 			setTimeout(() => this.back(), 3000);
 		}
@@ -96,7 +96,8 @@ wx.navigateBack({
    * 生命周期函数--监听页面加载
    */
   onLoad() {
-    
+
+
     
 	}
 },

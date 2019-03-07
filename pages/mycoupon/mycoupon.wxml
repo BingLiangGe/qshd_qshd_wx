@@ -3,11 +3,17 @@
     <view class='describe' style="background-color:{{item.used ==1?'': '#EDEDED' }}">
       <view class="">有效期限：{{item.validTime}} </view>
       <view>仅限城市:{{item.province}}{{item.city}}</view>
+      <view wx:if='{{item.type==1}}'>11</view>
+       <view wx:if='{{item.type==2}}'>22</view>
+        <view wx:if='{{item.type==0}}'>33</view>
     </view>
     <view class='employ' style="background-color:{{item.used ==1?'': '#EDEDED' }}">
-      <button data-text='{{item.couponKey}}' style="background-color:{{item.used ==1?'': '#EDEDED' }}" hidden="{{item.used ==1?'':'true'}}" bindtap='immediate'>
+
+      <button data-text='{{item.couponKey}}' style="background-color:{{item.used ==1?'': '#EDEDED' }}" hidden="{{item.used ==1?'':'true'}}" bindtap='immediate' wx:if='{{item.type==1}}'>
         立即使用
       </button>
+
+
       <button data-text='{{item.couponKey}}' style="background-color:{{item.used !==1?'gray': '' }}" hidden="{{item.used !==1?'':'true'}}">
         已使用
       </button>

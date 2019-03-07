@@ -137,8 +137,9 @@ module.exports = extend({
           data: sno,
         })
 				const detail = yield call(appApi.getDeviceDetail, sno);
-      
-        console.log(detail)
+    
+        const list = yield call(appApi.getPackage);
+        yield put({ type: 'package/set', list });
         const { order } = yield select(s => s.lease); 
 				if (detail.onlineStatus !== 1) {
 					wx.hideLoading();
@@ -178,11 +179,14 @@ module.exports = extend({
 
 		*order({ payType, mode }, { put }) { // 下单支付
 			const { sno } = yield select(s => s.lease);
+     
 			wx.showLoading({ title: '正在下单...', mask: true });
 			try {
 				const order = yield call(appApi.order, { sno });// 下单
+        console.log(order);
 				yield put({ type: 'pay', order, payType, sno, checkOrder: true });
 			} catch (error) {
+        console.log(error);
 				wx.hideLoading(); 
 			}
 		},
