@@ -28,8 +28,8 @@ getStoreToPage({
       hiddenloading: true, // “加载更多
     },
     immediate(e) {
-      console.log(e.target.dataset.text);
-      const couponKey = e.target.dataset.text
+      console.log(e);
+      const couponKey = e.currentTarget.dataset.text;
       const {
         dispatch,
         refundMoneyObj

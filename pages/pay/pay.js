@@ -75,7 +75,11 @@ wx.navigateBack({
 		data.refundMoney = refundMoneyObj.deposit;
 		data.price = refundMoneyObj.price;
 		data.balance = getBalance(wallets).toFixed(2);
+       
+    
 		if (packageData) {
+    let  userlist = packageData.userTimePackageOrderList;
+      wx.setStorageSync('userList', userlist);
 			data.packageTime = packageData.validTime;
       if (packageData.isBlocked == 1 && packageData.packageValidTime !== null) { //月卡冻结时的操作
         this.setData({ uppon: true });
@@ -96,7 +100,13 @@ wx.navigateBack({
    * 生命周期函数--监听页面加载
    */
   onLoad() {
-
+    // const { dispatch, list } = this.props;
+    // console.log(list)
+    // list.forEach((lang, index) => {
+    //   const { city, province, isBlocked, userTimePackageOrderList } = lang;
+    //   console.log(userTimePackageOrderList)
+    //   dispatch({ type: 'package/refreshcate', city, province });
+    // })
 
     
 	}

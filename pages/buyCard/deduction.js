@@ -52,7 +52,7 @@ getStoreToPage({
     console.log(option)
     const city = option.city;
     const province = option.province;
-    console.log(province)
+    console.log(province);
     const { user} = this.props;
    const userId =user.id;
    
