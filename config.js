@@ -3,7 +3,7 @@
  */
 
 const config = { 
-	name: '骑士换电',
+	name: '骑士i换电',
   version: 'v1.3.3',
   appid: 'wxf65ae947f1271535',
 //  apiRoot: 'http://192.168.1.56:8080',
@@ -31,3 +31,4 @@ const config = {
 };
 
 module.exports = config;
+ 

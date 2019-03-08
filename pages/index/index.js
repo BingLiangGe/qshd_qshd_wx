@@ -272,7 +272,7 @@ getNotice() {
 			});
 		},
 		scan() { // 扫码逻辑
-      this.getInformation();
+      // this.getInformation();
 			const {
 				user,
 				dispatch

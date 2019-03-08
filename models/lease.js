@@ -91,6 +91,7 @@ module.exports = extend({
            
       console.log(user)
     },
+
 		*scan({ url }, { put }) {
 			const { app, lease: { fetchOrder } } = yield select(s => s);
 			if (!fetchOrder) {
@@ -247,6 +248,19 @@ module.exports = extend({
 			// wx.showModal({ title: '确认超时', content: '订单超时，请联系客服。' });
 			yield put({ type: 'showOrderLoading', orderNo, checkOrder: true });
 		},
+    *reFetchOrder({ init }, { put }) {
+      const { user } = yield select(s => s.app);
+      if (user) {
+        let newData = null;
+        try {
+          newData = yield call(appApi.getUsingOrder);
+          yield put({ type: 'setFetchOrder', order: newData });
+        } catch (error) {
+          return console.error('刷新订单错误', error);
+        }
+      }
+    },
+   
 		*refreshOrder({ init }, { put }) {
 			console.log('刷新');
 			refreshOrderKey = Math.random();

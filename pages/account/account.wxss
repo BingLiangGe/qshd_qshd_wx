@@ -61,7 +61,7 @@ page{
 }
 
 .avatar{
-	border-radius: 50%;
+	border-radius: 20%;
   flex: 1;
 }
 .contact{
