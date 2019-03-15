@@ -24,11 +24,11 @@
         </view>
         <view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" hidden='{{item.companyId>0?true:false}}'>
           退还押金
-          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" />
+          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" />
         </view>
         <view wx:else class="iconArrowRight" bindtap="toDeposit" data-city="{{item.city}}" data-province="{{item.province}}">
           缴纳押金
-          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" />
+          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" />
         </view>
       </view>
     </view>
@@ -42,16 +42,16 @@
           <span>{{item.ownDeposit||0}}</span>
         </view>
 
-        <view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" >
+        <view wx:if="{{item.deposit}}" class="iconArrowRight" bindtap="toRefund" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" >
           退还押金
-          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" />
+          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" />
 
         </view>
 
 
         <view wx:else class="iconArrowRight" bindtap="toDeposit" data-city="{{item.city}}" data-province="{{item.province}}">
           缴纳押金
-          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.deposit}}" />
+          <image src="{{imgs.iconArrowRightWhite}}" class="icon-arrow" data-city="{{item.city}}" data-province="{{item.province}}" data-deposit="{{item.ownDeposit}}" />
         </view>
       </view>
     </view>

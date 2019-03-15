@@ -57,12 +57,12 @@ getStoreToPage({
     console.log(inputValue)
     let city = this.data.city;
     let province = this.data.province;
-    let deposit = this.data.deposit;
+    const deposit = this.data.deposit;
     if (vauFeedback || inputValue){} else{
       app.alert('内容不能为空')
       return;
     }
-
+    console.log(deposit)
     console.log('跳转')
     this.goTo(`../verifyMobile/verifyMobile?city=${city}&refundMoney=${deposit}
     &province=${province}&vauFeedback=${vauFeedback}&inputValue=${inputValue}`);

@@ -15,7 +15,7 @@
     </view>
   </view> -->
 
-  <block wx:for="{{records}}"  wx:if='{{ywcoupon}}'>
+  <block wx:for="{{records}}"  wx:key="unqid" wx:if='{{ywcoupon}}'>
     <view class='{{item.used==1?"coupon blue":"coupon gray" }}'>
       <view class='details' style="background-image:url({{imgs.photo_blank}})">
         <!-- <view class='price'>{{item.type==1?'骑士使用劵':item.type==0?'美团返惠劵':(item.type==2?'现金抵扣券':'其他使用卷')}}</view> -->
@@ -29,7 +29,7 @@
       data-text='{{item.couponKey}}' bindtap="{{item.type==1?'immediate':''}}" wx:if='{{item.used==1}}'>
     
         <view class='operationNum'  wx:if='{{item.type ==0}}'>抵扣劵</view>
-        <view class='operationNum'  wx:if='{{item.type ==1}}'>月卡使用劵</view>
+        <view class='operationNum'  wx:if='{{item.type ==1}}'>{{item.num}}优惠劵</view>
         <view class='operationNum'  wx:if='{{item.type ==2}}'>赠送余额</view>
         <view wx:if="{{item.type ==1}}" class='use'>使用</view>
       </view>

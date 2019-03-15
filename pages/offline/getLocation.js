@@ -2,6 +2,8 @@
 const {
   getStore
 } = require('../../utils/getStore');
+
+const  wxbarcode = require('../../utils/index.js');
 const api = require('../../services/app');
 const {
   extendsPage,
@@ -10,68 +12,39 @@ const {
 const config = require('../../config');
 const getProps = getStore('app.user', 'app.wallets');
 const app = getApp();
+
 getStoreToPage({
   data: {
-    Length: 6, //输入框个数
-    isFocus: true, //聚焦
-    Value: '******', //输入的内容
-    time: 90
+    code:']Ì±Â0 EÑys ;v»°Ó¹#¨YdÿNXXîtt_Øï9ç$Ù¼~3!ÚþÛ[sÇ ¦ØYJÉU &\{Dþ\GÈ<*~¯ã%N}kCÑjv ÒÊ^ª)Þ¿ãü'
+
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
-  countTime() {
-    const {
-      time
-    } = this.data;
-    if (time <= 0) {
-      // wx.redirectTo({
-      //   url: '../index/index',
-      // })
 
-      return;
-    }
-    setTimeout(() => {
-      this.setData({
-        time: time - 1
-      });
-      this.countTime();
-    }, 1000);
-  },
-  bindrect() {
-    wx.navigateBack()
-
-  },
   onReady() {
 
 
   },
+ 
   onLoad(option) {
-    const { Value } = option;
-    var that = this;
-    this.setData({
-      Value
-    });
-    // api.getPinKey(sno).then((res) => {
-    //     console.log(res);
-
-    //   })
-    //   .catch(err => {
-    //     app.alert(err.message)
-    //     // this.setData({
-    //     //   Value: '123456'
-    //     // });
-    //   });
+    // wxbarcode.barcode('barcode', 'http://blog.geekxz.com', 680, 200);
+    // wxbarcode.qrcode('qrcode','http://blog.geekxz.com', 520, 520);
+  
+    api.qrCodeOrder().then((res) => {
+      console.log(res)
+      wxbarcode.qrcode('qrcode', res, 620, 620);
+   
+     })
+      .catch(err => {
+     
+     });
 
 
   },
   onShow() { },
 
 },
-  'app.user',
-  'app.batteryMode',
-  'package.refundMoneyObj',
-  'lease.power',
-  'lease.lowPowerShowed',
+
 );

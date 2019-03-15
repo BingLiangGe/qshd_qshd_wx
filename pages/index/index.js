@@ -129,14 +129,15 @@ getStoreToPage({
       
       const { devices } = this.data;
   
-      console.log(putLower)
-			const {	avatar,mobile,	id,	city,	} = user;
-			const customer_info_str = JSON.stringify(this.data.customer_info_str);
-			let customer_info = JSON.stringify(this.data.customer_info_str);
+      // console.log(putLower)
+			// const {	avatar,mobile,	id,	city,	} = user;
+			// const customer_info_str = JSON.stringify(this.data.customer_info_str);
+			// let customer_info = JSON.stringify(this.data.customer_info_str);
+      // const nick_name = user.nickname;
+      // console.log('进入')
 			const data = {};
-			const nick_name = user.nickname;
-      console.log('进入')
-			this.data.customer_info_str.cellphones = [	["", mobile]]
+		
+			// this.data.customer_info_str.cellphones = [	["", mobile]]
 			if (order && power < 30 && !lowPowerShowed) { 
         putLower++;
         if (!(putLower % 10)) {
@@ -176,7 +177,7 @@ getStoreToPage({
 
 			data.icon = getDeviceStateIconName(code);
 			this.setData(data);
-			this.setData(nick_name, avatar, customer_info);
+			// this.setData(nick_name, avatar, customer_info);
 			// if (!order && this.props && this.props.order) {
 			// 	app.alert('归还成功');
 			// }
@@ -500,22 +501,11 @@ getNotice() {
 							devices
 						} = this.data;
 						console.log(location)
-						//  if (location==null){
-						// app.alert('小程序需要获取您的位置信息以查看附近的电池柜，请授权位置信息', {
-						//   success: () => {
-						//     callWxApi('openSetting').then(newSetting => {
-						//       console.log(newSetting)
-						//       if (newSetting.authSetting['scope.userLocation']) {
+						  if (location==null){
+					
 
-						//          setTimeout(this.getLocation.bind(this), 2000);
-						//         // this.getLocation();
-						//       }
-						//     });// 打开设置让用户打开授权
-						//   }
-						// });
-
-						// return;
-						//  }
+						return;
+						  }
 
 						if (location.latitude === latitude && location.longitude === longitude) { // 点击了地图
 							this.setData({
@@ -668,7 +658,20 @@ getNotice() {
 		},
 
 		onReady() {
-			console.log("onReady")
+      const curupons = setInterval(() => {
+        const { user } = this.props;
+        if (user) {
+          const { avatar, mobile, id, city, } = user;
+          const customer_info_str = JSON.stringify(this.data.customer_info_str);
+          let customer_info = JSON.stringify(this.data.customer_info_str);
+          const nick_name = user.nickname;
+          this.data.customer_info_str.cellphones = [["", mobile]];
+          this.setData(nick_name, avatar, customer_info);
+          this.heartReport();
+          this.getNotice();
+          clearInterval(curupons);
+        }
+      }, 1000)
      
 		},
 		onLoad() {
@@ -692,13 +695,7 @@ getNotice() {
 			}), 1000);
 
      
-   const curupons=setInterval(()=>{ const { user } = this.props;
-    if(user){
-       this.heartReport();
-        this.getNotice();
-       clearInterval(curupons);
-     }
-   },1000)
+
     
 
     

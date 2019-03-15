@@ -1,7 +1,7 @@
 
 
 
-<view class='content' wx:for="{{noticList}}" wx:for-index="index" wx:for-item="item" wx:if="{{noticList}}">
+<view class='content' wx:for="{{noticList}}" wx:key="notic" wx:for-index="index" wx:for-item="item" wx:if="{{noticList}}">
 
   <view class='notice_title'>
     <view class='title'>{{item.title}}</view>
