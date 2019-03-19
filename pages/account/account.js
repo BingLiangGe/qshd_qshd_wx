@@ -84,7 +84,7 @@ getStoreToPage({
 	 * 生命周期函数--监听页面加载
 	 */
   onLoad() {
-    this.getNotice();
+    // this.getNotice();
     const { user } = this.props;
     this.setData({ mobile: user && user.mobile ? user.mobile.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2') : '******' });
   },

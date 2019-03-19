@@ -1,16 +1,29 @@
+<!-- 
+  <view wx:for="{{lists}}">
+  
+         <view>{{lists}}</view>
+      <!-- <view class='notice_title'>
+    <view class='title'>{{item.title}}</view>
+    <view class='releaseTime'>{{item.releaseTime}}</view>
 
 
+    </view>-->
+ 
 
-<view class='content' wx:for="{{noticList}}" wx:key="notic" wx:for-index="index" wx:for-item="item" wx:if="{{noticList}}">
 
+<block wx:for="{{listTotal}}"  >
+<view class='content'>
   <view class='notice_title'>
     <view class='title'>{{item.title}}</view>
     <view class='releaseTime'>{{item.releaseTime}}</view>
   </view>
-  <view class='noticeDetail'>
+    <view class='noticeDetail'>
     <text style='padding-left:5rpx;'>{{item.noticeDetail}}</text>
   </view>
-
 </view>
+</block>
 
-<view wx:if="{{!noticList}}"   class='contents'>暂时没有公告</view>
+
+
+
+<view wx:if="{{!listTotal}}" class='contents'>暂时没有公告</view>

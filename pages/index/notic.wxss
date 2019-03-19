@@ -1,10 +1,17 @@
+
 page{
-  background-color: white;
-  display: flex;
-  flex-direction: column;
- align-items: center;
- width: 100%;
- height: 100%;
+  width: 100%;
+  height: 100%;
+
+ 
+ 
+  
+
+}
+.list{
+  min-height: 100rpx;
+
+  color:  bisque;
 }
 .contents{
 
@@ -18,13 +25,15 @@ page{
 }
 .content{
   width: 95%;
+  color: black;
   line-height: 60rpx;
   border: 1px solid 	#F2F2F2;
-  background-color:	#FAFAFA ;
+
 margin-top: 30rpx;
 border-radius:15rpx;
 }
 .notice_title{
+
    margin-top: 20rpx;
 
   font-size: 34rpx;

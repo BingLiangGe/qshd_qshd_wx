@@ -218,26 +218,19 @@ getStoreToPage({
 
 getNotice() {
     
-      api.getNotice().then(res => {
-        console.log(res);
+    const data={size:1,current:0};
+  api.getNotice(data).then(res => {
+    console.log(res.records);
         if(res.length!==0){
           const noticeList = res;
-          const notic = wx.setStorageSync('noticeList', noticeList)
+          console.log(noticeList)
+          // const notic = wx.setStorageSync('noticeList', noticeList)
           this.setData({ noticeList, showNotice:false });
         }else{
           this.setData({ showNotice: true})
-        }
-     
-      
-     });
-      
-  
-     
-    
-      // // 保存定时器name
-    
-		
-		
+        }   
+     }); 
+      // // 保存定时器name		
 		},
 		calcelCoupon() {//美团返惠确认接口
 			const {		id		} = this.props.user;
