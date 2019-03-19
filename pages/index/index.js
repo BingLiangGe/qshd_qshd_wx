@@ -87,7 +87,7 @@ getStoreToPage({
 			longtimes: '', //清除定时任务
 			devices: [],
 			user: '',
-      noticeList:'',//公告详情
+      noticeList:[],//公告详情
 			coupon: false, //兑换劵
 			selectDevice: {},
 			showDetail: false,
@@ -218,14 +218,34 @@ getStoreToPage({
 
 getNotice() {
     
-    const data={size:1,current:0};
+  let data = {
+    asc: true,
+    current: 1,
+    limit: 0,
+    offset: 0,
+    openSort: true,
+    optimizeCount: true,
+    orderByField: "string",
+    pages: 0,
+    searchCount: true,
+    size: 1,
+    total: 0
+  };
   api.getNotice(data).then(res => {
-    console.log(res.records);
+
         if(res.length!==0){
-          const noticeList = res;
-          console.log(noticeList)
+          const listR = res.records;
+          let arr = []
+          for (let i in listR) {
+            console.log("?=" + i)
+            let o = {};
+            o = listR[i];
+            arr.push(o)
+
+          }
+      
           // const notic = wx.setStorageSync('noticeList', noticeList)
-          this.setData({ noticeList, showNotice:false });
+          this.setData({ noticeList: this.data.noticeList.concat(arr), showNotice:false });
         }else{
           this.setData({ showNotice: true})
         }   
