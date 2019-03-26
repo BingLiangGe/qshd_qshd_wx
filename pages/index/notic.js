@@ -46,8 +46,9 @@ getStoreToPage({
         api.getNotice(data).then(res => {
           wx.hideLoading();
           let listR = res.records;
-          console.log(res)
+     
           let arr = []
+   
           if (listR.length !== 0) {
             for (let i in listR) {
               // console.log("?=" + i)
@@ -114,6 +115,7 @@ getStoreToPage({
 
     },
     onShow() {
+      // console.dir(Promise)
 
     },
     onHide() {},

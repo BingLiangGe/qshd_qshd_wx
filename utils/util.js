@@ -42,7 +42,7 @@ function buttonClicked(self) {
 }
 
 function request(url, opt) {
-	console.log('请求：', url, opt.data);
+	// console.log('请求：', url, opt.data);
 	 const timeout =  30* 1000;// 默认30秒超时
 	const p = new Promise((resolve, ret) => {
 		wx.request({

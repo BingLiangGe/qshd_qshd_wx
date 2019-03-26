@@ -212,7 +212,10 @@ module.exports = extend({
 						});
 						return setTimeout(() => wx.navigateTo({ url: '../recharge/recharge' }), 2000);
 					}
+
 					yield call(appApi.walletPay, { orderNo: order.orderNo });
+
+
 					yield put({ type: 'app/getWallets' });
 				}
 				yield put({ type: 'paySuccess', order });

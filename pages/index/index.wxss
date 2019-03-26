@@ -39,7 +39,7 @@
 
 
 .content-view{
-	position: absolute;
+	position: fixed;
 
 
 	width:100%;
@@ -58,6 +58,7 @@
 	height: calc(26vw + 1.2em);
 	position: relative;
 	padding: 0 2em;
+  z-index: 1000;
 }
 .iconBut,.scan-view{
 	position: relative;
@@ -138,6 +139,7 @@
 }
 .text{
 	display: inline-block;
+  color: gray;
 	/* padding-right: 0.5em; */
 }
 .button .text{

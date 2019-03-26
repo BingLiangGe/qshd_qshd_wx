@@ -26,20 +26,21 @@ page{
 .content{
   width: 95%;
   color: black;
+  margin-left: 15rpx;
   line-height: 60rpx;
   border: 1px solid 	#F2F2F2;
-
-margin-top: 30rpx;
-border-radius:15rpx;
+  margin-top: 30rpx;
+  border-radius:15rpx;
+  background-color: white;
 }
 .notice_title{
-
-   margin-top: 20rpx;
-
-  font-size: 34rpx;
+  margin-top: 20rpx;
+  font-size: 36rpx;
   margin-bottom: 20rpx;
   margin-left: 30rpx;
  color: black;
+ overflow: hidden;/*超出部分隐藏*/
+ text-overflow:ellipsis;/*超出部分文字以...显示*/
  display: flex;
  
 }
@@ -50,6 +51,7 @@ border-radius:15rpx;
             white-space: nowrap;/*不换行*/
             text-overflow:ellipsis;/*超出部分文字以...显示*/
   margin-right: 10rpx;
+  font-weight: bold;
 }
 .releaseTime{
  

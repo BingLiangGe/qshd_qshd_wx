@@ -232,8 +232,8 @@ getNotice() {
     total: 0
   };
   api.getNotice(data).then(res => {
-
-        if(res.length!==0){
+console.log(res.records[0]);
+        if(res.records.length!==0&&res.records[0] !==null){
           const listR = res.records;
           let arr = []
           for (let i in listR) {

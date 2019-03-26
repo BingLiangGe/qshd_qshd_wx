@@ -80,7 +80,7 @@ wx.navigateBack({
 		if (packageData) {
     let  userlist = packageData.userTimePackageOrderList;
       wx.setStorageSync('userList', userlist);
-			data.packageTime = packageData.validTime;
+      data.packageTime = packageData.packageValidTime;
       if (packageData.isBlocked == 1 && packageData.packageValidTime !== null) { //月卡冻结时的操作
         this.setData({ uppon: true });
       }

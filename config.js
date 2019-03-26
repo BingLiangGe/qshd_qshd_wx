@@ -7,9 +7,8 @@ const config = {
   version: 'v1.3.8',
   appid: 'wxf65ae947f1271535',
 //  apiRoot: 'http://192.168.1.56:8080',
- apiRoot: 'http://192.168.1.48:8080',
-  
-  // apiRoot:'https://app.qishilidian.com',
+//  apiRoot: 'http://192.168.1.48:8080',
+  apiRoot:'https://app.qishilidian.com',
   imgUrl: 'https://app.qishilidian.com/static/', 
   // apiRoot: 'https://gizwits.app.qishiyidian.com',
   //  imgUrl: 'https://prodtest.qishiyidian.com/static/',
