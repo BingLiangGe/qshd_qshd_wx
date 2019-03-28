@@ -15,7 +15,7 @@
 .modal-box{
 	background: #fff;
 	border-radius: 4px;
-	width: 60vw;
+	width: 70vw;
 	text-align: center;
 	position: relative;
 	padding-bottom: 3em;

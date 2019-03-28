@@ -218,13 +218,11 @@
 
 </view>
 
-<modal title="用户许可与隐私政策" visible="{{showPrivacy}}" bindcancel="" bindsubmit="submitPrivacy" cancel="" submit="同意并继续" style="zindex:1000;">
+<modal title="用户许可与隐私政策" visible="{{showPrivacy}}" bindcancel="" bindsubmit="submitPrivacy" cancel="" submit="同意并继续" style="	width: 90vw;">
 			<cover-view class="text color tilte">欢迎进入"骑士i换电"小程序！</cover-view>
 			<cover-view class="p">
-				<cover-view class="text">在您开始使用前，请您仔细阅读《用户许可协议》和《隐私政策》。如果您同意，请点击“同意并继续”，开始使用"骑士i换电"。</cover-view>
-        <checkbox-group>
-      <checkbox>1</checkbox>
-        </checkbox-group>
+<cover-view class="text"> 	请您仔细阅读 《用户许可协议》。</cover-view>
+            <cover-view class="text">     如果您同意,请点击“同意并继续”，开始使用"骑士i换电"。</cover-view>
 			</cover-view>
       <!-- <cover-view class="p">同意用户协议	<cover-view class="iconBut" bindtap="navigate" data-url="../account/account">查看用户协</cover-view>	</cover-view> -->
 		</modal>

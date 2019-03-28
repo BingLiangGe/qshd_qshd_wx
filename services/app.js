@@ -58,7 +58,8 @@ const api = {
   couponReturnList: '/app/coupon/couponReturnList',
   couponRtrunCount: '/app/coupon/couponRtrunCount',
   retreatTimePackageInfo: '/app/packages/retreatTimePackageInfo',
-  qrCodeOrder: '/app/order/qrCodeOrder'
+  qrCodeOrder: '/app/order/qrCodeOrder',
+  protocol:'/app/protocol/userProtocol/list'
 };
 
 const services = makeApi(api);

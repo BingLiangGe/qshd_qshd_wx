@@ -8,7 +8,7 @@ const config = {
   appid: 'wxf65ae947f1271535',
 //  apiRoot: 'http://192.168.1.56:8080',
 //  apiRoot: 'http://192.168.1.48:8080',
-  apiRoot:'https://app.qishilidian.com',
+  apiRoot:'https://app.qishilidian.c0om',
   imgUrl: 'https://app.qishilidian.com/static/', 
   // apiRoot: 'https://gizwits.app.qishiyidian.com',
   //  imgUrl: 'https://prodtest.qishiyidian.com/static/',
@@ -19,7 +19,7 @@ const config = {
 
   // imgUrl: 'https://apptest.dgqishihddz.com/static/',
 
-	apiVersion: 'boliwei',
+	apiVersion:'boliwei',
 	appKey: '123456',
 	keys: {
 		privacy: 'privacyKey',

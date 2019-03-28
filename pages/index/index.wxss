@@ -171,7 +171,7 @@
 }
 
 .p{
-	padding: 0.5em 1em;
+	padding: 0.5em 0.4em;
 	text-align: left;
 }
 .p .text{
@@ -184,6 +184,7 @@
 	text-align: center;
 	display: block;
 	padding-top: 0.5em;
+  font-weight: bold;
 }
 
 .order-view{

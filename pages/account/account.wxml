@@ -59,6 +59,11 @@
 		<span>我的优惠劵</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
+   <view class="item bbr" bindtap="navigate" data-url="../privacy/aGreeMent">
+		<image src="{{imgs.myscal}}" class="icon"/>
+		<span>用户协议</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
 	<view class="item bbr" bindtap="navigate" data-url="../feedback/feedback">
 		<image src="{{imgs.infoIconFeedback}}" class="icon"/>
 		<span>问题反馈</span>

@@ -1,6 +1,7 @@
 {
   "pages": [
 		"pages/index/index",
+    "pages/agreePdf/agreePdf",
     "pages/verifyMobile/modifyMobile",
     "pages/verifyMobile/verifyMobile",
     "pages/wallet/record",
@@ -9,6 +10,7 @@
     "pages/deposit/deposit",
     "pages/pay/pay",
     "pages/privacy/privacy",
+      "pages/privacy/aGreeMent",
     "pages/order/order",
     "pages/account/account",
     "pages/feedback/feedback",
