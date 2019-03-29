@@ -127,6 +127,11 @@
 	display: flex;
 	margin-top: 0.5em;
 }
+.modal_text{
+  
+  display: flex;
+    color: gray;
+}
 .leftText,.rightText{
 	flex-grow: 0;
 }
@@ -140,6 +145,12 @@
 .text{
 	display: inline-block;
   color: gray;
+	/* padding-right: 0.5em; */
+}
+.text_blue{
+
+	display: inline-block;
+  color: #2770e1;
 	/* padding-right: 0.5em; */
 }
 .button .text{
@@ -172,7 +183,9 @@
 
 .p{
 	padding: 0.5em 0.4em;
-	text-align: left;
+	text-align: center;
+  display: flex;
+  flex-direction: column;
 }
 .p .text{
 	white-space: pre-line;
