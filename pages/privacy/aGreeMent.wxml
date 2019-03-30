@@ -1,6 +1,6 @@
 <block  wx:for="{{list}}" wx:key='xiey'>
-<view class='aGreement' bindtap='navgate'  data-url='{{item.protocolInfo}}'>
- <view style='flex:6'><text>《</text>{{item.protocolName}}<text>》</text></view>
+<view class='aGreement' bindtap='navgate'  data-id='{{item.id}}'>
+ <view style='flex:6;overflow:hidden; text-overflow:ellipsis; white-space:nowrap;'><text>《</text>{{item.protocolName}}<text>》</text></view>
 <image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 </view>
 </block>

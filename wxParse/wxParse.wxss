@@ -14,15 +14,15 @@
     margin: 0 5px;
     font-family: Helvetica,sans-serif;
     font-size: 28rpx;
-    color: #666;
-    line-height: 1.8;
+    color: gray;
+    line-height: 2;
 }
 view{
     word-break:break-all; overflow:auto;
 }
 .wxParse-inline{
     display: inline;
-    margin: 0;
+    margin-left: 4rpx;
     padding: 0;
 }
 /*//标题 */

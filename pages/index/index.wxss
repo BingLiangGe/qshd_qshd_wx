@@ -182,15 +182,16 @@
 }
 
 .p{
-	padding: 0.5em 0.4em;
+	/* padding: 0.5em 0.4em; */
 	text-align: center;
   display: flex;
   flex-direction: column;
 }
 .p .text{
 	white-space: pre-line;
-	line-height: 1.5;
+	/* line-height: 1.5; */
 	display: inline;
+  padding-bottom: 10rpx;
 }
 
 .tilte{

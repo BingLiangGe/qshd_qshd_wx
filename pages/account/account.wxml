@@ -9,7 +9,7 @@
   
   <view class='' style='flex:2;margin-top:10rpx;'>
   	<view class="names color">ID：{{props.user?props.user.id:''}}</view>
-  	<button   class='contact'  open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}">
+  	<button   class='contact' bindtap="showview">
 	<view>在线客服</view>
 
 	</button>
@@ -77,11 +77,11 @@
 	</view> -->
 
   
-  <view class="item bbr" bindtap="showview">
+  <!-- <view class="item bbr" bindtap="showview">
 		<image src="{{imgs.infoIconTel}}" class="icon"/>
 		<span>联系客服</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view> 
+	</view>  -->
 	<view class="item" bindtap="navigate" data-url="../about/about">
 		<image src="{{imgs.infoIconAbout}}" class="icon"/>
 		<span>关于我们</span>

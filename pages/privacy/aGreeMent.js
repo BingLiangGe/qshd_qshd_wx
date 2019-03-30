@@ -11,14 +11,14 @@ getStoreToPage({
   },
 navgate(e){
   console.log(e)
-  const xUrl = e.currentTarget.dataset.url;
-  wx.setStorageSync('protocolInfo', xUrl);
-  this.goTo(`../agreePdf/agreePdf`);
+  const id = e.currentTarget.dataset.id;
+  // wx.setStorageSync('protocolInfo', xUrl);
+  this.goTo(`../agreePdf/agreePdf?id=${id}`);
 
 },
   protocol() {
   
-    api.protocol().then(res => {
+    api.protocol(0).then(res => {
       this.setData({
    list:res
 
