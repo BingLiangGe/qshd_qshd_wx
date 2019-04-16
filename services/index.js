@@ -51,9 +51,32 @@ function makeApi(paths) {
 				if (checkCode(res)) return res.data;
 				else if (res.code === '505') {
 					getData('dispatch')({ type: 'app/login' });
-				}
-				if (!needError) wx.showModal({ title: '', content: res.message });
-				throw new Error(`${res.message}`);
+        } else if (res.code ==='1300009'){
+          const city = wx.getStorageSync('city');
+            wx.showModal({
+              title: '您的月卡已到期，是否确认购买当前月卡:' + city,
+              content: '',
+              success:(res)=>{
+                if(res.confirm){
+                  wx.navigateTo({
+                    url: '../buyCard/buyCard',
+                  })
+                }else if(res.cancel){
+
+                }
+              }
+            })
+        } else if (res.code === '2100002') {
+        
+          wx.showModal({
+            title: '发送指令失败' ,
+            content: '',
+          
+          })
+        }  
+       
+				// if (!needError) wx.showModal({ title: '', content: res.message });
+				// throw new Error(`${res.message}`);
 			});
 		});
 	}

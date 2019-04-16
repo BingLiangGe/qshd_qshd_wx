@@ -142,9 +142,38 @@
 .color.text{
 	margin-right: 0.5em;
 }
+.modalContent{
+
+  width: 80%;
+  font-size: 26rpx;
+  margin-top: 30rpx;
+  margin-left: 10%;
+text-align: left;
+line-height: 50rpx;
+  white-space:pre-wrap;
+  
+padding-bottom: 20rpx;
+
+}
+.line{
+  margin-left: 10%;
+  width: 80%;
+  height: 1px;
+  background-color: gainsboro;
+  margin-bottom: 10rpx;
+}
 .text{
 	display: inline-block;
   color: gray;
+	/* padding-right: 0.5em; */
+}
+.text_title{
+  margin-left: 40rpx;
+  margin-top: 30rpx;
+  font-size: 37rpx;
+  margin-bottom: 10rpx;
+ /* font-weight: bold; */
+   color: #2770e1;
 	/* padding-right: 0.5em; */
 }
 .text_blue{
@@ -152,6 +181,8 @@
 	display: inline-block;
   color: #2770e1;
 	/* padding-right: 0.5em; */
+  margin-top: 10rpx;
+  margin-bottom: 20rpx;
 }
 .button .text{
 	vertical-align: top;
@@ -183,7 +214,8 @@
 
 .p{
 	/* padding: 0.5em 0.4em; */
-	text-align: center;
+
+
   display: flex;
   flex-direction: column;
 }

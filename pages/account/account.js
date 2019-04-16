@@ -13,7 +13,9 @@ getStoreToPage({
     avatar: '',
     customer_info: '',
     customer_info_str: {
-      "cellphones": [["", "18600164484"]], //数组 [[电话ID, 电话文本]]
+      "description": "描述",
+      "cellphones": [["", "18600164484"]],
+       //数组 [[电话ID, 电话文本]]
     },
   },
   callTel() {
@@ -65,19 +67,21 @@ getStoreToPage({
   },
   didUpdate({ list, user }) {
 
-
+    console.log(user.nickname)
     const nick_name = user.nickname;
     const { avatar, mobile } = user;
     const customer_info_str = JSON.stringify(this.data.customer_info_str)
     console.log(user)
-    this.data.customer_info_str.cellphones = [["", mobile]]
+    this.data.customer_info_str.cellphones = [["", mobile]],
+      this.data.customer_info_str.description = "测试字段-----"
     let customer_info = JSON.stringify(this.data.customer_info_str);
+    console.log(customer_info)
     this.setData({
       city: list.map(p => p.city).join('，')
 
     });
 
-    this.setData(nick_name, avatar, customer_info);
+    this.setData({nick_name, avatar, customer_info});
 
   },
 	/**

@@ -37,7 +37,8 @@
 <view class="body">
   <!-- <cover-view class="marquee_container" style="--marqueeWidth--:-12em">
     <cover-view class="marquee_text">各位骑士用户好，由于昨天系统服务器出现波动导致出现大家无法正常换电我们深感抱歉，我们已修复BUG并且会尽全力保障系统的运转 让大家有更好的体验 </cover-view>
-</cover-view> -->
+<!-- </cover-view> -->
+<!-- <view  class=''>12324</view>  -->
   <map id="map" longitude="{{location.longitude||113.324520}}" latitude="{{location.latitude||23.099994}}" markers="{{markers}}" catchtap='getInformation' bindregionchange="regionchange" bindmarkertap="markertap" scale='14' bindcontroltap="controltap" polyline="{{polyline}}"
     show-location>
 
@@ -207,15 +208,10 @@
 
 </view>
 
-<modal title="用户许可与隐私政策" visible="{{showPrivacy}}" bindcancel="" bindsubmit="submitPrivacy" cancel="" submit="同意并继续" style="	width: 90vw;">
-  <cover-view class="text color tilte">欢迎进入"骑士i换电"小程序！</cover-view>
-  <cover-view class="p">
-    <cover-view class="text"> 
-    请您仔细阅读
-      <cover-view class="text_blue" bindtap="navigate" data-url="../privacy/aGreeMent" >《用户许可协议》</cover-view>
-    </cover-view>
-
-    <cover-view class="text"> 如果您同意,请点击“同意并继续”，开始使用"骑士i换电"。</cover-view>
-  </cover-view>
+<modal title="骑士换电" visible="{{showPrivacy}}" bindcancel="" bindsubmit="submitPrivacy" cancel="" submit="同意并继续" style="	width: 90vw;">
+  <!-- <cover-view class="text_title">骑士换电欢迎您！</cover-view> -->
+    <cover-view class="modalContent">在您开始使用前，请仔细阅读《骑士换电用户服务协议》，如您同意请点击同意并继续按钮，开始您的骑士之路！</cover-view>
+    <cover-view class='line'></cover-view>
+ <cover-view class="text_blue" bindtap="navgatePdf"  >《骑士换电用户服务协议》</cover-view>
   <!-- <cover-view class="p">同意用户协议	<cover-view class="iconBut" bindtap="navigate" data-url="../account/account">查看用户协</cover-view>	</cover-view> -->
 </modal>

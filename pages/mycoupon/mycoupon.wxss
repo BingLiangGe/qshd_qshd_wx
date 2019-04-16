@@ -54,7 +54,7 @@ position: relative;
   margin-bottom: 20rpx;
 }
   .title{
-    font-size: 24rpx;
+    font-size: 22rpx;
     color: gray;
   }
   .operation{
@@ -71,7 +71,9 @@ position: relative;
   .operationNum{
    
     color: white;
-   font-size: 32rpx;
+    padding-top: 35rpx;
+  
+   font-size: 36rpx;
   }
     .operations{
    width:250rpx;
@@ -98,6 +100,8 @@ position: relative;
  
 }
 .use{
+  
+
   width:120rpx;
   height: 40rpx;
   border-radius: 3px;
@@ -107,6 +111,6 @@ position: relative;
   font-size: 26rpx;
   color: gray;
    background-color: white;
-   margin-top: 10rpx;
-   margin-bottom:3rpx;
+  margin-top: 10rpx;
+  
 }

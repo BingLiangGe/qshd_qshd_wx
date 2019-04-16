@@ -1,0 +1,7 @@
+page{
+	border-top: 1rpx solid #eee;
+  color: gray;
+}
+.wxParse{
+  margin-left: 10rpx;
+}

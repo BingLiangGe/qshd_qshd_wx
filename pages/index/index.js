@@ -232,12 +232,12 @@ getNotice() {
     total: 0
   };
   api.getNotice(data).then(res => {
-console.log(res.records[0]);
+// console.log(res.records[0]);
         if(res.records.length!==0&&res.records[0] !==null){
           const listR = res.records;
           let arr = []
           for (let i in listR) {
-            console.log("?=" + i)
+            // console.log("?=" + i)
             let o = {};
             o = listR[i];
             arr.push(o)
@@ -255,8 +255,8 @@ console.log(res.records[0]);
 		calcelCoupon() {//美团返惠确认接口
 			const {		id		} = this.props.user;
 			api.updateCouponReturn({	userId: id	}).then(res => {
-				console.log('返回')
-				console.log(res)
+				// console.log('返回')
+				// console.log(res)
 			});
 			this.setData({
 				coupon: false
@@ -291,7 +291,7 @@ console.log(res.records[0]);
 				user,
 				dispatch
 			} = this.props;
-			console.log(user)
+			// console.log(user)
 			// if (!user || !user.mobile) {
 			// 	wx.showToast({
 			// 		title: '获取用户信息',
@@ -310,7 +310,7 @@ console.log(res.records[0]);
     buttonClicked(this);
     wx.getSetting({
       success: (res) => {
-        console.log(res.authSetting)
+        // console.log(res.authSetting)
         if (res.authSetting["scope.userLocation"] == true){    }else{this.getLocationNull(); } }})
   },
 		offlineScan() { // 扫码逻辑
@@ -353,8 +353,8 @@ console.log(res.records[0]);
 			api.updateCouponReturn({
 				userId: id
 			}).then(res => {
-				console.log('返回')
-				console.log(res)
+				// console.log('返回')
+				// console.log(res)
 			});
 			this.setData({
 				coupon: false
@@ -487,8 +487,15 @@ console.log(res.records[0]);
 
 			});
 		},
+  navgatePdf(e) {
+    // console.log(e)
+    const id = -1;
+    // wx.setStorageSync('protocolInfo', xUrl);
+    this.goTo(`../agreePdf/agreePdf?id=${id}`);
+
+  },
 		clickcontrol(e) { 
-      console.log(1);
+      // console.log(1);
       this.getInformation();
 			const map = wx.createMapContext('map', this);
 			map.moveToLocation();
@@ -498,7 +505,7 @@ console.log(res.records[0]);
 
 			if (e.type == 'end') {
 				this.regionchangeCount++;
-				console.log(this.regionchangeCount)
+				// console.log(this.regionchangeCount)
 				if (this.regionchangeCount % 2) return;
 				const eType = e.type;
 				const map = wx.createMapContext('map', this);
@@ -513,7 +520,7 @@ console.log(res.records[0]);
 							location,
 							devices
 						} = this.data;
-						console.log(location)
+						// console.log(location)
 						  if (location==null){
 					
 
@@ -598,7 +605,7 @@ console.log(res.records[0]);
 			const markers = devices.map(d => getMarker(d, id));
 			const self = this.findSelf();
 			if (self) markers.unshift(self);
-			console.log(markers);
+			// console.log(markers);
 			return markers;
 		},
 
@@ -675,11 +682,16 @@ console.log(res.records[0]);
         const { user } = this.props;
         if (user) {
           const { avatar, mobile, id, city, } = user;
-          const customer_info_str = JSON.stringify(this.data.customer_info_str);
+          const customer_info_str = JSON.stringify(this.data.customer_info_str)
+          console.log(customer_info_str)
+          this.data.customer_info_str.cellphones = [["", mobile]]
           let customer_info = JSON.stringify(this.data.customer_info_str);
+     
           const nick_name = user.nickname;
-          this.data.customer_info_str.cellphones = [["", mobile]];
-          this.setData(nick_name, avatar, customer_info);
+          console.log(customer_info)
+          
+          this.setData(nick_name, avatar, customer_info );
+
           this.heartReport();
           this.getNotice();
           clearInterval(curupons);
@@ -687,13 +699,19 @@ console.log(res.records[0]);
       }, 1000)
      
 		},
-		onLoad() {
+		onLoad(options) {
+      // console.log('options');
+      // console.log(options);
 			this.regionchangeCount = 0;
 			this.couponReturnCount = 0;
 			const data = {
 				showMap: false
 			};
+
+
+
 			const privacy = wx.getStorageSync(config.keys.privacy);
+      console.log(privacy)
 			if (privacy) this.getLocation();
 			else data.showPrivacy = true;
 
@@ -706,16 +724,6 @@ console.log(res.records[0]);
 				showMap: true,
 				show: true
 			}), 1000);
-
-     
-
-    
-
-    
-  
-  
- 
-
 
 		},
 		onShow() {

@@ -1,1 +1,28 @@
-<web-view src="https://app.qishilidian.com/static/052917511102.html"></web-view>
+<view class='content'>
+<view class='imagePhotos'>  </view>
+<view class='titile'>邀请好友，得使用时长奖励</view>
+<view class='imagePhoto'>  </view>
+	<view class="li">
+1.邀请的好友需从未没有使用过骑士换电服务的用户。
+	</view>
+	<view class="li">
+2.邀请后3天内，好友没有进行购买月卡操作则取消邀请关系。
+	</view>
+  	<view class="li">
+3.邀请关系存续期内，若好友打开其他的邀请链接，则更新最新的邀请人。
+	</view>
+  	<view class="li">
+4.好友购买且激活月卡后使用服务超过10天即可获得奖励；期间有退款行为则无法获得奖励。
+	</view>
+</view>
+
+<view class='dottedTitle'>
+<view class='dottedLine'>  </view>
+<view class=''> 已成功邀请好友0人 </view>
+<view class='dottedLine'>  </view>
+</view>
+<button class='buttonYq' open-type="share">立即邀请好友</button>
+<view class='myInviter'>
+<view>我的邀请人：郑韬</view>
+<view class='see' bindtap="navigate" data-url="../mycoupon/mycoupon">点击查看优惠券>></view>
+</view>

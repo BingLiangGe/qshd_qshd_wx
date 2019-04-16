@@ -9,12 +9,16 @@
  * for: 微信小程序富文本解析
  * detail : http://weappdev.com/t/wxparse-alpha0-1-html-markdown/184
  */
+ page{
+
+ }
 
 .wxParse{
-    margin: 0 5px;
+ 
+    margin: 4px 5px;
     font-family: Helvetica,sans-serif;
     font-size: 28rpx;
-    color: gray;
+   
     line-height: 2;
 }
 view{
@@ -24,6 +28,7 @@ view{
     display: inline;
     margin-left: 4rpx;
     padding: 0;
+    color: gainsboro;
 }
 /*//标题 */
 .wxParse-div{margin: 0;padding: 0;}

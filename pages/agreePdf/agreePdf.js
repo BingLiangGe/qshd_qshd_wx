@@ -21,14 +21,18 @@ getStoreToPage({
     var that = this;
     const id =e.id;
     api.protocol(id).then(res => {
-      
-      const article = res[0].protocolInfo;
-      console.log(article)
-      WxParse.wxParse('article', 'html', article, that, 5);
+      console.log(res)
+      if(res.length !== 0){
+        const article = res[0].protocolInfo;
+        console.log(article)
+        WxParse.wxParse('article', 'html', article, that, 5);
+      }
+   
+  
 
     });
     /**
-     * 初始化emoji设置
+     * 初始化emoji设置 
      */
     // WxParse.emojisInit('[]', "/wxParse/emojis/", {
     //   "00": "00.gif",
