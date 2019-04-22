@@ -20,7 +20,11 @@ getStoreToPage({
     console.log(e);
     var that = this;
     const id =e.id;
+    wx.showLoading({
+      title: '加载中',
+    })
     api.protocol(id).then(res => {
+      wx.hideLoading();
       console.log(res)
       if(res.length !== 0){
         const article = res[0].protocolInfo;

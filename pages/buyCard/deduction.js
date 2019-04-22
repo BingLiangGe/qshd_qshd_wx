@@ -1,14 +1,15 @@
 // 充值
 const { getStoreToPage } = require('../../utils/pageUtil');
 const api = require('../../services/app');
-
+const app = getApp();
 getStoreToPage({
   data: {
     isRefund:false,
     couponList:'',
     couponkey:'',
     free:'',
-    name:''
+    name:'',
+    selectFee:''
   },
   valueChange({ detail }) {
     this.setData({ value: detail.value });
@@ -18,8 +19,14 @@ getStoreToPage({
     const free = e.currentTarget.dataset.free;
     const couponKey = e.currentTarget.dataset.couponkey;
     const name = e.currentTarget.dataset.name;
-    console.log(couponKey)
+    const selectFee = this.data.selectFee;
+    console.log(selectFee)
     console.log(free)
+    if (selectFee < free){
+      app.alert('不能使用这张优惠劵');
+      return;
+    }
+  
     this.setData({ isRefund: true, couponKey, free, name});
       },
   retreatTimePackage(){
@@ -52,9 +59,11 @@ getStoreToPage({
     console.log(option)
     const city = option.city;
     const province = option.province;
-    console.log(province);
+    const selectFee = option.selectFee;
+
     const { user} = this.props;
    const userId =user.id;
+    this.setData({ selectFee});
    
     api.couponReturnList({ userId, city, province}).then(res => {
 

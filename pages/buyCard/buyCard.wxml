@@ -44,6 +44,7 @@
 
 <view class="content" wx:else>
 	<view>请选择购买金额</view>
+  <view style='display:flex;'>
 	<view wx:for="{{data}}" wx:key="{{item.id}}" class="cardItem {{selectId===item.id?'active':''}}" data-id="{{item.id}}"  	data-fee="{{item.fee}}" bindtap="select">
 
 
@@ -53,6 +54,8 @@
 		</view>
 		<view class="price">{{item.fee}}</view>
 	</view>
+</view>
+
 
 	<view class="li">
 		无使用中的月卡，购买后将立刻激活使用,有使用中的月卡，当前月卡使用完毕后再自动激活新购买的月卡.
@@ -65,7 +68,9 @@
 	</view>
 </view>
 
-
+<view  class='deductions' wx:if='{{inviter}}' >
+我的邀请人:{{inviter}}<view class='update' bindtap='updateP'>修改</view>
+</view>
 <view  class='deduction' bindtap="navDuction"  wx:if='{{count!==0}}'>
 <view style='flex:4'>优惠券</view>
 <view style='flex:1.5'>{{count}}张可用></view>
@@ -83,7 +88,13 @@
 </view>
 </view>
 
-
+<modal visible="{{showMod}}" bindcancel="hideModID" bindsubmit="updateId" submit="确认">
+	<view style="padding: 1.5em;">
+  <view style='margin-bottom:20rpx;'>请输入邀请人ID</view>
+  <input  placeholder='请输入邀请人ID' bindinput ="idInput" class='showInput' maxlength='7'> </input>
+	
+	</view>
+</modal>
 
   <!-- <view  class="{{isblocked==0?'freeze':'freeze-gary'}}"    bindtap='showModals'   hidden="{{flag}}">{{isblocked==0?'冻结月卡':'月卡解冻'}}</view> -->
 

@@ -89,10 +89,11 @@ text-align:center;
 	padding: 0 2em;
 	font-size: 0.8em;
 	border-radius: 4px;
-	height: 48px;
+	height:100px;
 	position: relative;
 	display:table;
-	width: 100%;
+	width: 45%;
+  margin-left: 5%;
 	box-sizing: border-box;
 }
 .cardItem>.price{
@@ -164,4 +165,24 @@ bottom: 10rpx;
   align-items: center;
   border-top: 1px solid  #fff;
   border-bottom: 1px solid #fff; 
+}
+
+.deductions{
+  position: fixed;
+  bottom: 250rpx;
+  width: 90%;
+  margin-left: 5%;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid  #fff;
+  border-bottom: 1px solid #fff; 
+}
+.update{
+  color: #2770e1;
+  margin-left: 20rpx;
+}
+.showInput{
+  border: 1px solid rgba(0,0,0,0.2);
 }

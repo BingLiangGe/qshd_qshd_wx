@@ -22,6 +22,7 @@
         <!-- <view class='price'>{{item.name ==null?'骑士使用劵':item.name}}</view> -->
           <view wx:if='{{item.type ==1}}'>优惠券</view>
            <view wx:if='{{item.type ==0}}'>现金抵扣劵</view>
+           <view wx:if='{{item.type ==2}}'>满减劵</view>
           <view class='title'>仅限城市:{{item.province}}{{item.city}}</view>
         <view class='title'>有效期:{{item.validTime}}</view>
         <!-- <view class='title'>¥{{item.name}}</view> -->

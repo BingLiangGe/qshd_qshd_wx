@@ -76,7 +76,15 @@ module.exports = extend({
       // wx.navigateTo({ url: '../offline/offline?sno='+sno });
       try {
         const detail = yield call(appApi.getPinKey, sno);
-        wx.navigateTo({ url: '../offline/offline?Value=' + detail });
+        if (detail){
+          wx.navigateTo({ url: '../offline/offline?Value=' + detail });
+        }else{
+          wx.showModal({
+            title: '',
+            content: '',
+          })
+        }
+        
       } catch (error) {
 
         wx.hideLoading();
@@ -143,11 +151,11 @@ module.exports = extend({
         const list = yield call(appApi.getPackage);
         yield put({ type: 'package/set', list });
         const { order } = yield select(s => s.lease); 
-				// if (detail.onlineStatus !== 1) {
-				// 	wx.hideLoading();
-				// 	wx.showModal({ title: '设备离线', content: '当前电池柜已离线，暂不能租用。' });
-				// 	return;
-				// }
+				if (detail.onlineStatus !== 1) {
+					wx.hideLoading();
+					wx.showModal({ title: '设备离线', content: '当前电池柜已离线，暂不能租用。' });
+					return;
+				}
      
         // if (!detail.borrowAvail) { // 没有可借电池
         //   wx.hideLoading();

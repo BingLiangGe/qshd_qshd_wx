@@ -73,7 +73,23 @@ function makeApi(paths) {
             content: '',
           
           })
-        }  
+        
+        } else if (res.code === '704') {
+
+          wx.showModal({
+            title: '支付金额不能小于0',
+            content: '',
+
+          })
+        } else if (res.code === '500') {
+
+          wx.showModal({
+            title: '系统内部异常',
+            content: '',
+
+          })
+        }
+      
        
 				// if (!needError) wx.showModal({ title: '', content: res.message });
 				// throw new Error(`${res.message}`);

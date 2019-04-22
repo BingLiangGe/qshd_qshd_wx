@@ -13,6 +13,9 @@ const {
 const app = getApp();
 getStoreToPage({
     data: {
+      inviter:'',//邀请人
+      showMod:false,
+      idInput:'',
       data: [],
       selectId: null,
       selectItem: {},
@@ -45,8 +48,34 @@ getStoreToPage({
       });
     },
   navDuction(){
-    const { province, city}=this.data
-    this.goTo(`../buyCard/deduction?city=${city}&province=${province}`);
+    const { province, city, selectFee}=this.data;
+    console.log(selectFee)
+    this.goTo(`../buyCard/deduction?city=${city}&province=${province}&selectFee=${selectFee}`);
+  },
+  hideModID(){
+    this.setData({ showMod: false })
+  },
+  idInput(e){
+    console.log(e.detail.value);
+    this.setData({ idInput:e.detail.value})
+  },
+  updateId(e) {
+    console.log(this.data.idInput);
+    const userId= this.data.idInput;
+    api.inviterInfo(userId).then(res => {
+  console.log(res);
+     this. getUserOld();
+      this.setData({ showMod: false })
+
+    }).catch(err => {
+      console.log(err)
+      this.setData({ showMod: false })
+    });
+  
+  },
+  updateP(){
+
+    this.setData({ showMod: !this.data.showMod});
   },
     hideLowPower() {
       this.setData({
@@ -71,6 +100,20 @@ getStoreToPage({
         count: res
       })
      
+    }).catch(err => {
+      console.log(err)
+    });
+
+  },
+  getUserOld() {   
+
+    api.getOldUser({}).then(res => {
+      console.log('获取当前老用户')
+  console.log(res)
+  if(res){
+    this.setData({ inviter:res})
+  }
+
     }).catch(err => {
       console.log(err)
     });
@@ -124,8 +167,6 @@ getStoreToPage({
 
       buttonClicked(this);
 
-      console.log(buttonClicked(this))
-      console.log()
       // wx.showLoading({
       //   title: '正在支付',
       //   mask: true
@@ -303,6 +344,7 @@ getStoreToPage({
  
       this.setData({ city, province});
       this.couponRtrunCount(userId, city, province);
+      this.getUserOld();
     }
   },
   'app.user',
