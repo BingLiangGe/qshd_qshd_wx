@@ -1,4 +1,4 @@
-// 选择型号，支付页面
+ // 选择型号，支付页面
 const {
   getStore
 } = require('../../utils/getStore');

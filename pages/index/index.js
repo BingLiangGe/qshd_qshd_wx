@@ -86,6 +86,7 @@ getStoreToPage({
 			models,
 			longtimes: '', //清除定时任务
 			devices: [],
+      returnCouponID:'',
 			user: '',
       noticeList:[],//公告详情
 			coupon: false, //兑换劵
@@ -207,12 +208,12 @@ getStoreToPage({
     api.couponReturn({
       userId: id
     }).then(res => {
-      const coupon = res
+      if (res == 2 || res == 3 ||res ==1){
+        this.setData({ coupon: !this.data.coupon, returnCouponID:res})
+      }
       
       const longtimes = setTimeout(() => { this.heartReport() }, 30000);
-      this.setData({ coupon :coupon,
- 
-      })
+      
     }); 
   },
 
@@ -254,10 +255,15 @@ getNotice() {
 		},
 		calcelCoupon() {//美团返惠确认接口
 			const {		id		} = this.props.user;
-			api.updateCouponReturn({	userId: id	}).then(res => {
-				// console.log('返回')
-				// console.log(res)
-			});
+      const { returnCouponID } = this.data;
+
+      if (returnCouponID == 2 || returnCouponID == 3){
+        api.updateCouponReturn({ userId: id }).then(res => {
+          // console.log('返回')
+          // console.log(res)
+        });
+      }
+		
 			this.setData({
 				coupon: false
 			});
@@ -347,15 +353,18 @@ getNotice() {
 			this.goTo('../privacy/privacy');
 		},
 		mycoupon() {
-			const {
-				id
-			} = this.props.user;
-			api.updateCouponReturn({
-				userId: id
-			}).then(res => {
-				// console.log('返回')
-				// console.log(res)
-			});
+			const {	id	} = this.props.user;
+      const { returnCouponID } = this.data;
+      console.log(returnCouponID)
+      if (returnCouponID == 2 || returnCouponID == 3) {
+        api.updateCouponReturn({
+          userId: id
+        }).then(res => {
+          // console.log('返回')
+          // console.log(res)
+        });
+      }
+	
 			this.setData({
 				coupon: false
 			});
@@ -701,7 +710,10 @@ getNotice() {
 		},
 		onLoad(options) {
       // console.log('options');
-      // console.log(options);
+      console.log('获取ID');
+       console.log(options.id);
+
+
 			this.regionchangeCount = 0;
 			this.couponReturnCount = 0;
 			const data = {

@@ -23,7 +23,7 @@
           <view wx:if='{{item.type ==1}}'>优惠券</view>
            <view wx:if='{{item.type ==0}}'>现金抵扣劵</view>
            <view wx:if='{{item.type ==2}}'>满减劵</view>
-          <view class='title'>仅限城市:{{item.province}}{{item.city}}</view>
+          <view class='title' wx:if='{{item.type !==2}}'>仅限城市:{{item.province}}{{item.city}}</view>
         <view class='title'>有效期:{{item.validTime}}</view>
         <!-- <view class='title'>¥{{item.name}}</view> -->
       </view>
@@ -33,7 +33,7 @@
     
         <view class=''  style='color:white;'   wx:if='{{item.type ==0}}'>¥{{item.free}}</view>
         <view class='operationNum'  wx:if='{{item.type ==1}}'>{{item.num}}天</view>
-        <view class=''  wx:if='{{item.type ==2}}' style='color:white'>满减劵</view>
+        <view class=''  wx:if='{{item.type ==2}}' style='color:white;font-size:28rpx;'>满{{item.freeFlag}}减{{item.free}}{{item.unit}}</view>
         <view wx:if="{{item.type ==1}}" class='use' bindtap="{{item.type==1?'immediate':''}}" data-text='{{item.couponKey}}'>使用</view>
       </view>
 

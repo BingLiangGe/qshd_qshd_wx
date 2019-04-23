@@ -9,8 +9,8 @@ const config = {
   apiRoot: 'http://192.168.1.90:8080',
 //  apiRoot: 'http://192.168.1.56:8080',
 //  apiRoot: 'http://192.168.1.48:8080',
-  // apiRoot:'https://app.qishilidian.com',
-  imgUrl: 'https://app.qishilidian.com/static/', 
+  // apiRoot:'https://uatapp.qishilidian.com',
+  imgUrl: 'https://uatapp.qishilidian.com/static/', 
   // apiRoot: 'https://gizwits.app.qishi                                                                                                                                                                                                                                                                                                                                                yidian.com',
   //  imgUrl: 'https://prodtest.qishiyidian.com/static/',
 

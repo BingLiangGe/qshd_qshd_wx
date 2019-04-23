@@ -91,8 +91,8 @@ function makeApi(paths) {
         }
       
        
-				// if (!needError) wx.showModal({ title: '', content: res.message });
-				// throw new Error(`${res.message}`);
+				if (!needError) wx.showModal({ title: '', content: res.message });
+				throw new Error(`${res.message}`);
 			});
 		});
 	}

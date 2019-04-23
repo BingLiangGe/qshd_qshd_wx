@@ -3,6 +3,7 @@ const { getStoreToPage } = require('../../utils/pageUtil');
 const api = require('../../services/app');
 getStoreToPage({
   data: {
+    inviter:0
    
   },
   
@@ -15,6 +16,12 @@ getStoreToPage({
 	 * 生命周期函数--监听页面加载
 	 */
   onLoad() {
+    api.getCountUser().then(res => {
+      this.setData({
+        inviter:res
+      })
+    });
+ 
  
   },
   onShareAppMessage: function (res) {

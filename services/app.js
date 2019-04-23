@@ -61,7 +61,8 @@ const api = {
   qrCodeOrder: '/app/order/qrCodeOrder',
   protocol:'/app/protocol/userProtocol/list',
   getOldUser:'/app/coupon/getOldUser',
-  inviterInfo:'/app/coupon/inviterInfo'
+  inviterInfo:'/app/coupon/inviterInfo',
+   getCountUser:'/app/coupon/getCountUser'
 };
 
 const services = makeApi(api);
