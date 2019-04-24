@@ -24,12 +24,13 @@ getStoreToPage({
  
  
   },
-  onShareAppMessage: function (res) {
+  onShareAppMessage(res) {
+    const { user} = this.props;
     if (res.from === 'button') {
     }
     return {
       title: '转发',
-      path: '/pages/index/index',
+      path: `/pages/index/index?id=${user.id}`,
       success: function (res) {
         console.log('成功', res)
       }

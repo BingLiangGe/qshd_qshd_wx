@@ -11,13 +11,13 @@
  <view> {{num}}天</view>
       <view style="flex:2" class='operation' 
       style="background-image:url({{imgs.photo_blue}})"   
-      data-name='{{item.name}}' data-free='{{item.free}}' data-couponkey='{{item.couponKey}}' bindtap="useCashCoupon" wx:if='{{item.used==1}}'>
+      data-name='{{item.name}}' data-free='{{item.free}}' data-couponkey='{{item.couponKey}}' bindtap="{{selectFee>item.free?'useCashCoupon':''}}" wx:if='{{item.used==1}}'>
             
         <!-- bindtap="{{item.type!==2?'useCashCoupon':''}}" -->
 <view    class='operationNum'  wx:if='{{item.type==2}}'>¥{{item.free}}</view>
 <view    class='operationNum'  wx:elif="{{item.type==0}}">¥{{item.free}}</view>
 <view class='operationNum' wx:else>{{item.num}}天</view>
-        <view    class='use' >使用</view>
+        <view    class='use'  wx:if='{{selectFee>item.free}}' >使用</view>
         
       </view>
 

@@ -695,12 +695,8 @@ getNotice() {
           console.log(customer_info_str)
           this.data.customer_info_str.cellphones = [["", mobile]]
           let customer_info = JSON.stringify(this.data.customer_info_str);
-     
           const nick_name = user.nickname;
-          console.log(customer_info)
-          
           this.setData(nick_name, avatar, customer_info );
-
           this.heartReport();
           this.getNotice();
           clearInterval(curupons);
@@ -709,21 +705,18 @@ getNotice() {
      
 		},
 		onLoad(options) {
-      // console.log('options');
-      console.log('获取ID');
-       console.log(options.id);
+      this.regionchangeCount = 0;
+      this.couponReturnCount = 0;
+      const data = { showMap: false };
+      const privacy = wx.getStorageSync(config.keys.privacy);
+      console.log(options)
+      if (options.id){
+        console.log(options.id)
+        api.inviterInfo(options.id).then(res => {
+        
+        });
+      }
 
-
-			this.regionchangeCount = 0;
-			this.couponReturnCount = 0;
-			const data = {
-				showMap: false
-			};
-
-
-
-			const privacy = wx.getStorageSync(config.keys.privacy);
-      console.log(privacy)
 			if (privacy) this.getLocation();
 			else data.showPrivacy = true;
 

@@ -37,6 +37,7 @@ getStoreToPage({
       const {
         data, free
       } = this.data;
+      console.log(data);
       const selectId = e.currentTarget.dataset.id;
       const selectFee = e.currentTarget.dataset.fee;
       console.log(selectFee);

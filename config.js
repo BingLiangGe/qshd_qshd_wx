@@ -11,7 +11,7 @@ const config = {
 //  apiRoot: 'http://192.168.1.48:8080',
   // apiRoot:'https://uatapp.qishilidian.com',
   imgUrl: 'https://uatapp.qishilidian.com/static/', 
-  // apiRoot: 'https://gizwits.app.qishi                                                                                                                                                                                                                                                                                                                                                yidian.com',
+  // apiRoot: 'https://app.qishilidian.com',
   //  imgUrl: 'https://prodtest.qishiyidian.com/static/',
 
   // appid: 'wx57546500d859dc2b',

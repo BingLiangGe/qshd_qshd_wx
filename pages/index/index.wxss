@@ -186,6 +186,7 @@ padding-bottom: 20rpx;
 }
 .button .text{
 	vertical-align: top;
+  color: white;
 }
 
 .hr{
