@@ -3,7 +3,8 @@ const { getStoreToPage } = require('../../utils/pageUtil');
 const api = require('../../services/app');
 getStoreToPage({
   data: {
-    inviter:0
+    inviter:0,
+    oldUser:''
    
   },
   
@@ -12,13 +13,29 @@ getStoreToPage({
 
 
   },
+  getUserOld() {
+
+    api.getOldUser({}).then(res => {
+      console.log('获取当前老用户')
+      console.log(res)
+      if (res) {
+        this.setData({ oldUser: res });
+      }
+
+    }).catch(err => {
+      console.log(err)
+    });
+
+  },
 	/**
 	 * 生命周期函数--监听页面加载
 	 */
   onLoad() {
+    this.getUserOld();
     api.getCountUser().then(res => {
       this.setData({
-        inviter:res
+        inviter: res.countUser,
+        oldUser: res.inviter
       })
     });
  

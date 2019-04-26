@@ -177,7 +177,6 @@ padding-bottom: 20rpx;
 	/* padding-right: 0.5em; */
 }
 .text_blue{
-
 	display: inline-block;
   color: #2770e1;
 	/* padding-right: 0.5em; */

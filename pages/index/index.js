@@ -105,15 +105,10 @@ getStoreToPage({
 			customer_info: '',
 			customer_info_str: {
 				"cellphones": [
-					["", "18600164484"]
-				], //数组 [[电话ID, 电话文本]]
+					["", "**********"]
+				], 
 			},
-			note_info: JSON.stringify({
-				"title": "业务记录标题",
-				"custom_fields": {
-					"TextField_1": "普通文本内容",
-				}
-			})
+
 		},
 		refreshTime: 20 * 1000,
 		didUpdate(nextProps) {
@@ -692,11 +687,12 @@ getNotice() {
         if (user) {
           const { avatar, mobile, id, city, } = user;
           const customer_info_str = JSON.stringify(this.data.customer_info_str)
-          console.log(customer_info_str)
+        
           this.data.customer_info_str.cellphones = [["", mobile]]
           let customer_info = JSON.stringify(this.data.customer_info_str);
+          console.log(customer_info)
           const nick_name = user.nickname;
-          this.setData(nick_name, avatar, customer_info );
+          this.setData({nick_name, avatar, customer_info });
           this.heartReport();
           this.getNotice();
           clearInterval(curupons);

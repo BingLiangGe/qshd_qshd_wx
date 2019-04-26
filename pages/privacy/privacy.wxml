@@ -23,6 +23,6 @@
 </view>
 <button class='buttonYq' open-type="share">立即邀请好友</button>
 <view class='myInviter'>
-<view>我的邀请人：郑韬</view>
+<view  wx:if="{{oldUser}}">我的邀请人：{{oldUser}}</view>
 <view class='see' bindtap="navigate" data-url="../mycoupon/mycoupon">点击查看优惠券>></view>
 </view>

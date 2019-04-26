@@ -195,7 +195,7 @@
 
     <modals title="优惠劵" visible="{{coupon}}" bindcancel="calcelCoupon" bindsubmit="mycoupon" cancel="忽略" submit="立即查看">
       <cover-view class='coupon_view'>
-        您的企业抵扣劵已到账</cover-view>
+        您的优惠劵已到账</cover-view>
 
     </modals>
 
