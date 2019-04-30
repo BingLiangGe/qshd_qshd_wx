@@ -91,8 +91,10 @@ getStoreToPage({
       });
     },
   couponRtrunCount(userId, city, province) {   //获取当前可用优惠券
-
+    console.log(this.data.selectFee)
+    const free = this.data.selectFee;
     api.couponRtrunCount({
+      free,
       userId,
       city,
       province,
