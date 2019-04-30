@@ -31,6 +31,7 @@ getStoreToPage({
       },
   retreatTimePackage(){
     const { couponKey, free}=this.data;
+    console.log(couponKey)
     wx.setStorageSync('couponKey', couponKey);
      wx.setStorageSync('free', free);
     wx.navigateBack({
