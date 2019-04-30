@@ -18,6 +18,14 @@ justify-content: center;
 
  
 }
+.nocoupon{
+  min-height: 70%;
+  font-weight: bold;
+  font-size: 65rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 .contentNull{
     width: 100%;
   min-height: 70vh;

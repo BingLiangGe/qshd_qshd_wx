@@ -376,7 +376,7 @@ function validate(extension, name) {
         if (ext.listeners.hasOwnProperty(ln)) {
           if (typeof ext.listeners[ln] !== 'function') {
             ret.valid = false;
-            ret.error = baseMsg + '"listeners" property must be an hash of [event name]: [callback]. listeners.' + ln +
+            ret.error = baseMsg + '"吧v " property must be an hash of [event name]: [callback]. listeners.' + ln +
               ' must be a function but ' + typeof ext.listeners[ln] + ' given';
             return ret;
           }

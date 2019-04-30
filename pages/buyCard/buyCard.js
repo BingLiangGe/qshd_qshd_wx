@@ -273,7 +273,7 @@ getStoreToPage({
           num: p.num,
           fee: p.fee,
           // name: `${p.num}天免费无限次换电`,
-          name: `一个月内免费无限次换电`,
+          name: `一个月内无限次换电`,
           remark: '优惠套餐'
         })) :
         discountType === 2 && giveList && giveList.length ? giveList.map(g => ({

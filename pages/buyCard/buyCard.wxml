@@ -91,7 +91,7 @@
 <modal visible="{{showMod}}" bindcancel="hideModID" bindsubmit="updateId" submit="确认">
 	<view style="padding: 1.5em;">
   <view style='margin-bottom:20rpx;'>请输入邀请人ID</view>
-  <input  placeholder='请输入邀请人ID' bindinput ="idInput" class='showInput' maxlength='7'> </input>
+  <input  placeholder='请输入邀请人ID' bindinput ="idInput" type='number' class='showInput' maxlength='7'> </input>
 	
 	</view>
 </modal>

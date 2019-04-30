@@ -24,7 +24,8 @@
            <view wx:if='{{item.type ==0}}'>现金抵扣劵</view>
            <view wx:if='{{item.type ==2}}'>满减劵</view>
           <view class='title' wx:if='{{item.type !==2}}'>仅限城市:{{item.province}}{{item.city}}</view>
-        <view class='title'>有效期:{{item.validTime}}</view>
+        <view class='title'  wx:if='{{item.permanentValidity!==-1}}'>有效期:{{item.validTime}}</view>
+        <view class='title'  wx:if='{{item.permanentValidity==-1}}'>永久有效</view>
         <!-- <view class='title'>¥{{item.name}}</view> -->
       </view>
      
