@@ -61,12 +61,12 @@ getStoreToPage({
     const city = option.city;
     const province = option.province;
     const selectFee = option.selectFee;
-
+        const free   =option.selectFee;
     const { user} = this.props;
    const userId =user.id;
     this.setData({ selectFee});
    
-    api.couponReturnList({ userId, city, province}).then(res => {
+    api.couponReturnList({ free, userId, city, province}).then(res => {
 
       const couponList= res;
       this.setData({
