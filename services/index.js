@@ -55,6 +55,7 @@ function makeApi(paths) {
           const city = wx.getStorageSync('city');
             wx.showModal({
               title: '您的月卡已到期，是否确认购买当前月卡:' + city,
+              
               content: '',
               success:(res)=>{
                 if(res.confirm){
@@ -66,14 +67,6 @@ function makeApi(paths) {
                 }
               }
             })
-        } else if (res.code === '2100002') {
-        
-          wx.showModal({
-            title: '发送指令失败' ,
-            content: '',
-          
-          })
-        
         } else if (res.code === '704') {
 
           wx.showModal({
@@ -81,17 +74,10 @@ function makeApi(paths) {
             content: '',
 
           })
-        } else if (res.code === '500') {
-
-          wx.showModal({
-            title: '系统内部异常',
-            content: '',
-
-          })
-        }
+        } 
       
        
-				if (!needError) wx.showModal({ title: '', content: res.message });
+        if (!needError) wx.showModal({ title: '', content: res.message, });
 				throw new Error(`${res.message}`);
 			});
 		});

@@ -4,6 +4,7 @@
 const config = require('../config');
 
 const imgs = {
+  inviIcon:'inviIcon.png',
   proto_Icon:'proto_Icon.png',
   photo_blank:'photo_blank.png',
   photo_gray: 'photo_gray.png',
