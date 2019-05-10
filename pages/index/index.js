@@ -194,6 +194,9 @@ getStoreToPage({
 				selectDevice: target
 			});
 		},
+  controltap(e){
+    console.log(e);
+  },
   heartReport(){
     if (!this.mType){
       setTimeout(() => { this.heartReport() }, 30000);

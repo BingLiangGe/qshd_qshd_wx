@@ -1,7 +1,7 @@
 <view class='content'>
-<view class='imagePhotos'>  </view>
+	<image src="{{imgs.iviti_qs}}" class="imagePhotos"/>
 <view class='titile'>邀请好友，得使用时长奖励</view>
-<view class='imagePhoto'>  </view>
+
 	<view class="li">
 1.邀请的好友需从未没有使用过骑士换电服务的用户。
 	</view>

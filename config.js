@@ -4,8 +4,8 @@
 
 const config = { 
 	name: '骑士i换电',
-  version: 'v1.5.4',
-  appid: 'wxf65ae947f1271535',
+  version: 'v1.4.5',
+  appid: 'wxf65ae947f1271535', 
   // apiRoot: 'http://192.168.1.90:8080',
 //  apiRoot: 'http://192.168.1.56:8080',
 //  apiRoot: 'http://192.168.1.48:8080',

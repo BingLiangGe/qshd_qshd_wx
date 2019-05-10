@@ -2,6 +2,10 @@
 	width: 100vw;
 	height: 100vh;
 }
+.headBar{
+  width: 100vh;
+  height: 5vh;
+}
 
 @keyframes around {
   from {

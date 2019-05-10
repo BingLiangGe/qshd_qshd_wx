@@ -35,9 +35,7 @@
   module.exports.getDistance = getDistance;
 </wxs>
 <view class="body">
-  <!-- <cover-view class="marquee_container" style="--marqueeWidth--:-12em">
-    <cover-view class="marquee_text">各位骑士用户好，由于昨天系统服务器出现波动导致出现大家无法正常换电我们深感抱歉，我们已修复BUG并且会尽全力保障系统的运转 让大家有更好的体验 </cover-view>
-<!-- </cover-view> -->
+
 <!-- <view  class=''>12324</view>  -->
   <map id="map" longitude="{{location.longitude||113.324520}}" latitude="{{location.latitude||23.099994}}" markers="{{markers}}" catchtap='getInformation' bindregionchange="regionchange" bindmarkertap="markertap" scale='14' bindcontroltap="controltap" polyline="{{polyline}}"
     show-location>

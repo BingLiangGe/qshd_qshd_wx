@@ -52,21 +52,22 @@ function makeApi(paths) {
 				else if (res.code === '505') {
 					getData('dispatch')({ type: 'app/login' });
         } else if (res.code ==='1300009'){
-          const city = wx.getStorageSync('city');
-            wx.showModal({
-              title: '您的月卡已到期，是否确认购买当前月卡:' + city,
+          // const city = wx.getStorageSync('city');
+          //   wx.showModal({
+          //     title: '您的月卡已到期，是否确认购买当前月卡:' + city,
               
-              content: '',
-              success:(res)=>{
-                if(res.confirm){
-                  wx.navigateTo({
-                    url: '../buyCard/buyCard',
-                  })
-                }else if(res.cancel){
+          //     content: '',
+          //     success:(res)=>{
+          //       if(res.confirm){
+                 
+          //       }else if(res.cancel){
 
-                }
-              }
-            })
+          //       }
+          //     }
+          //   })
+          wx.navigateTo({
+            url: '../buyCard/buyCard',
+          })
         } else if (res.code === '704') {
 
           wx.showModal({
@@ -84,5 +85,6 @@ function makeApi(paths) {
 	}
 	return obj;
 }
+
 
 module.exports = makeApi;

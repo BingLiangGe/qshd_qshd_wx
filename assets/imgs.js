@@ -9,6 +9,7 @@ const imgs = {
   photo_blank:'photo_blank.png',
   photo_gray: 'photo_gray.png',
   photo_blue: 'photo_blue.png',
+  iviti_qs:'ivitiQs.png',
   horn_one:'horn_one.png',
   home_custom:'home_custom.png',
   home_phone:'home_phone.png',
