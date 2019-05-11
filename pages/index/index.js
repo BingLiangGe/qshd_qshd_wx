@@ -710,10 +710,10 @@ getNotice() {
       const privacy = wx.getStorageSync(config.keys.privacy);
       console.log(options)
       if (options.id){
-        console.log(options.id)
-        api.inviterInfo(options.id).then(res => {
-        
-        });
+        setTimeout(api.inviterInfo(options.id).then(res => {
+
+        }), 2000);
+      
       }
 
 			if (privacy) this.getLocation();
