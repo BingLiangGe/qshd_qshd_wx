@@ -692,10 +692,7 @@ getNotice() {
           const { avatar, mobile, id, city, } = user;
           const {optionId}=this.data;
           if (optionId){
-            wx.showModal({
-              title: '',
-              content: optionId,
-            })
+            api.inviterInfo(optionId).then(res => { });
           }
           const customer_info_str = JSON.stringify(this.data.customer_info_str)
           this.data.customer_info_str.cellphones = [["", mobile]]
@@ -707,14 +704,15 @@ getNotice() {
           this.getNotice();
          
           clearInterval(curupons);
-        }else{
+         }
+       // else{
 
-          this.props.dispatch({
-            type: 'app/login'
-          });
+        //   this.props.dispatch({
+        //     type: 'app/login'
+        //   });
 
-          setTimeout(() => clearInterval(curupons),30000)
-        }
+        //   setTimeout(() => clearInterval(curupons),30000)
+        // }
       }, 1000)
      
 		},
