@@ -78,6 +78,7 @@ function getMarker(obj, selectId) {
 getStoreToPage({
 		data: {
 			markers: [],
+      optionId:'',//用户邀请码
 			location: null,
       showNotice:true,
 			showBattery: false,
@@ -689,8 +690,14 @@ getNotice() {
         const { user } = this.props;
         if (user) {
           const { avatar, mobile, id, city, } = user;
+          const {optionId}=this.data;
+          if (optionId){
+            wx.showModal({
+              title: '',
+              content: optionId,
+            })
+          }
           const customer_info_str = JSON.stringify(this.data.customer_info_str)
-        
           this.data.customer_info_str.cellphones = [["", mobile]]
           let customer_info = JSON.stringify(this.data.customer_info_str);
           console.log(customer_info)
@@ -698,7 +705,15 @@ getNotice() {
           this.setData({nick_name, avatar, customer_info });
           this.heartReport();
           this.getNotice();
+         
           clearInterval(curupons);
+        }else{
+
+          this.props.dispatch({
+            type: 'app/login'
+          });
+
+          setTimeout(() => clearInterval(curupons),30000)
         }
       }, 1000)
      
@@ -709,12 +724,7 @@ getNotice() {
       const data = { showMap: false };
       const privacy = wx.getStorageSync(config.keys.privacy);
       console.log(options)
-      if (options.id){
-        setTimeout(api.inviterInfo(options.id).then(res => {
-
-        }), 2000);
-      
-      }
+      if (options.id){this.setData({  optionId: options.id, }) }
 
 			if (privacy) this.getLocation();
 			else data.showPrivacy = true;

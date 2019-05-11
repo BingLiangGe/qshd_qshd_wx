@@ -43,7 +43,7 @@ module.exports = extend({
 			 setData('token', res.token.jwtAuthenticationDto.token);
 			 setData('openid', res.openid);
 			const userRes = yield call(appApi.userInfo);
-      console.log(userRes)
+    
 			yield put({ type: 'set', user: { ...userRes } });
 			if (!userRes.nickname) { // 第一次登录
 				wx.navigateTo({ url: '../phoneNumber/phoneNumber' });
