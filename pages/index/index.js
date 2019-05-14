@@ -702,7 +702,6 @@ getNotice() {
           this.setData({nick_name, avatar, customer_info });
           this.heartReport();
           this.getNotice();
-         
           clearInterval(curupons);
          }
        // else{

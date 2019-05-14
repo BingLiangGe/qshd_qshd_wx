@@ -27,6 +27,9 @@ page{
 	font-size: 1.2em;
 	margin-top: 1em;
 }
+.mycouponP{
+  color: gray;
+}
 .h1>span{
 	color: #2770e1;
 }
@@ -119,28 +122,29 @@ margin-top:0;
 border-radius: 5px;
 	width:30%;
 	height:70rpx;
+  font-weight: bold;
 	font-size: 1.2em;
 display: flex;
 align-items: center;
 justify-content: center;
 position: absolute;
  right:40rpx;
- bottom: 40rpx;
+ bottom: 10rpx;
 }
 .payMent{
 
 width: 100%;
-line-height: 100rpx;
+line-height: 80rpx;
 position: fixed;
 display: flex;
-
+background-color: white;
 bottom: 10rpx;
 }
 .payMentV{
   width:100%;
   position: relative;
-  height: 150rpx;
-
+  height: 100rpx;
+background-color: white;
   display: flex;
   align-items: center;
 }
@@ -157,14 +161,29 @@ bottom: 10rpx;
 }
 .deduction{
   position: fixed;
-  bottom: 160rpx;
-  width: 90%;
-  margin-left: 5%;
+  bottom: 130rpx;
+  width: 100%;
   height: 70rpx;
   display: flex;
   align-items: center;
-  border-top: 1px solid  #fff;
-  border-bottom: 1px solid #fff; 
+  background-color: white;
+ 
+}
+.couponSty{
+  margin-left: 50rpx;
+  flex:3.5;
+
+}
+.deduc{
+  
+  width: 90%;
+
+  margin-left: 5%;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  /* border-top: 1px solid  des#fff;
+  border-bottom: 1px solid #fff;  */
 }
 
 .deductions{
@@ -180,7 +199,7 @@ bottom: 10rpx;
   border-bottom: 1px solid #fff; 
 }
 .update{
-  color: #2770e1;
+ color: #2770e1;
   margin-left: 20rpx;
 }
 .showInput{

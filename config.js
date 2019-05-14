@@ -4,12 +4,11 @@
 
 const config = { 
 	name: '骑士i换电',
-  version: 'v1.4.5',
+  version: 'v1.4.6',
   appid: 'wxf65ae947f1271535', 
-  // apiRoot: 'http://192.168.1.90:8080',
-//  apiRoot: 'http://192.168.1.56:8080',
-//  apiRoot: 'http://192.168.1.48:8080',
-  apiRoot: 'https://uatapp.qishilidian.com',
+  apiRoot: 'http://192.168.1.90:8080',
+  // apiRoot:'https://prodtest.qishiyidian.com',
+  // apiRoot: 'https://uatapp.qishilidian.com',
   imgUrl: 'https://uatapp.qishilidian.com/static/',
   // imgUrl: 'https://app.qishilidian.com/static/', 
   // apiRoot: 'https://app.qishilidian.com',

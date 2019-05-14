@@ -1,16 +1,16 @@
 {
   "pages": [
-		"pages/index/index",
-      "pages/privacy/privacy",
+    "pages/index/index",
+    "pages/privacy/privacy",
     "pages/agreePdf/agreePdf",
     "pages/verifyMobile/modifyMobile",
     "pages/verifyMobile/verifyMobile",
     "pages/wallet/record",
     "pages/wallet/wallet",
-		"pages/recharge/recharge",
+    "pages/recharge/recharge",
     "pages/deposit/deposit",
     "pages/pay/pay",
-      "pages/privacy/aGreeMent",
+    "pages/privacy/aGreeMent",
     "pages/order/order",
     "pages/account/account",
     "pages/feedback/feedback",
@@ -23,20 +23,20 @@
     "pages/mycoupon/mycoupon",
     "pages/buyCard/buyCard",
     "pages/buyCard/deduction",
-    
     "pages/about/about",
     "pages/order/detail"
   ],
-    "permission": {
-      "scope.userLocation": {
-        "desc": "你的位置信息将用于定位导航使用"
-      }
-    },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于定位导航使用"
+    }
+  },
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#ffffff",
     "navigationBarTitleText": "骑士i换电",
     "navigationBarTextStyle": "black",
     "enablePullDownRefresh": false
-  }
+  },
+  "sitemapLocation": "sitemap.json"
 }

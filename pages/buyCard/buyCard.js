@@ -14,6 +14,7 @@ const app = getApp();
 getStoreToPage({
     data: {
       inviter:'',//邀请人
+      inviteType:'',//类型
       showMod:false,
       idInput:'',
       data: [],
@@ -65,7 +66,12 @@ getStoreToPage({
     const userId= this.data.idInput;
     api.inviterInfo(userId).then(res => {
   console.log(res);
-     this. getUserOld();
+  if(res){
+    this.getUserOld();
+  }else{
+    app.alert('添加失败')
+  }
+     
       this.setData({ showMod: false })
 
     }).catch(err => {
@@ -112,9 +118,10 @@ getStoreToPage({
 
     api.getOldUser({}).then(res => {
       console.log('获取当前老用户')
-  console.log(res)
+  console.log(res.name)
+      console.log(res.type)
   if(res){
-    this.setData({ inviter:res})
+    this.setData({ inviter: res.name, inviteType:res.type})
   }
 
     }).catch(err => {
