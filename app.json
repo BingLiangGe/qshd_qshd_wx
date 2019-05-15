@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/invitDetail/invitDetail",
     "pages/privacy/privacy",
     "pages/agreePdf/agreePdf",
     "pages/verifyMobile/modifyMobile",

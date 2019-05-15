@@ -4,7 +4,7 @@ const api = require('../../services/app');
 getStoreToPage({
   data: {
     inviter:0,
-    oldUser:''
+     oldUser:''
    
   },
   
@@ -19,7 +19,7 @@ getStoreToPage({
       console.log('获取当前老用户')
       console.log(res)
       if (res) {
-        this.setData({ oldUser: res });
+        this.setData({ oldUser: res.name});
       }
 
     }).catch(err => {
@@ -46,7 +46,7 @@ getStoreToPage({
     if (res.from === 'button') {
     }
     return {
-      title: '转发',
+      title: '换电一时爽，一直换电一直爽！兄dei，骑士换电一起爽！',
       path: `/pages/index/index?id=${user.id}`,
       success: function (res) {
         console.log('成功', res)

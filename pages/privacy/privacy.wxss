@@ -35,7 +35,7 @@
  
 }
 .dottedLine{
-height:1px; width:33%; border-bottom:1px dashed #000;
+height:1px; width:30%; border-bottom:1px dashed #000;
   size:1;
 
 }
@@ -67,7 +67,7 @@ height:1px; width:33%; border-bottom:1px dashed #000;
 .imagePhotos{
     width: 100%;
   height: 350rpx;
-  margin-bottom: 50rpx;
+  margin-bottom: 20rpx;
 
 }
 

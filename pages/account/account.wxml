@@ -61,7 +61,7 @@
 	</view>
     <view class="item bbr" bindtap="navigate" data-url="../privacy/privacy">
 		<image src="{{imgs.inviIcon}}" class="icon"/>
-		<span>邀请好友</span>
+		<span>好友邀请</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
    <view class="item bbr" bindtap="navigate" data-url="../privacy/aGreeMent">

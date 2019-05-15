@@ -32,9 +32,9 @@
 			wx:key="{{item.id}}"
 		>{{item.fee}}<small>元</small></view>
 	</view>
-      <view  class='deduc'  >
-<text class='mycouponP' decode="{{true}}"    wx:if='{{inviter}}'>我的邀请人:&ensp;{{inviter}}</text>
-<text class='mycouponP' decode="{{true}}"    wx:else>我的邀请人:&ensp;无</text>
+      <view  class='deduc'  hidden='{{inviteType!==1?false:true}}'>
+<text class='mycouponP' decode="{{true}}"   wx:if='{{inviteType!==1}}' >我的邀请人:&ensp;{{inviter?inviter:'无'}}</text>
+<text class='mycouponP' decode="{{true}}"    ></text>
 <view class='update' bindtap='updateP'  wx:if='{{inviteType!==1}}'>修改</view>
 <view class='update' bindtap='updateP'  wx:else></view>
 
@@ -73,9 +73,9 @@
 		<view class="price">{{item.fee}}</view>
 	</view>
 </view>
-      <view  class='deduc'  >
-<text class='mycouponP' decode="{{true}}"    wx:if='{{inviter}}'>我的邀请人:&ensp;{{inviter}}</text>
-<text class='mycouponP' decode="{{true}}"    wx:else>我的邀请人:&ensp;无</text>
+      <view  class='deduc'  hidden='{{inviteType!==1?false:true}}'>
+<text class='mycouponP' decode="{{true}}"   wx:if='{{inviteType!==1}}' >我的邀请人:&ensp;{{inviter?inviter:'无'}}</text>
+<text class='mycouponP' decode="{{true}}"    ></text>
 <view class='update' bindtap='updateP'  wx:if='{{inviteType!==1}}'>修改</view>
 <view class='update' bindtap='updateP'  wx:else></view>
 
