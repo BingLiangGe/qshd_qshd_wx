@@ -1,4 +1,4 @@
-<view  class="list" >
+<scroll-view scroll-y="true" class="list" bindscrolltolower="DingBu" bindscroll="scroll">
   <!-- <view class='Individual' wx:for="{{records}}" id='{{index}}' wx:if='{{ywcoupon}}'>
     <view class='describe' style="background-color:{{item.used ==1?'': '#EDEDED' }}">
       <view class="">有效期限：{{item.validTime}} </view>
@@ -15,28 +15,23 @@
     </view>
   </view> -->
 
-  <block wx:for="{{records}}"  wx:key="unqid" wx:if='{{ywcoupon}}'>
+  <block wx:for="{{records}}"  wx:if='{{ywcoupon}}'>
     <view class='{{item.used==1?"coupon blue":"coupon gray" }}'>
       <view class='details' style="background-image:url({{imgs.photo_blank}})">
         <!-- <view class='price'>{{item.type==1?'骑士使用劵':item.type==0?'美团返惠劵':(item.type==2?'现金抵扣券':'其他使用卷')}}</view> -->
         <!-- <view class='price'>{{item.name ==null?'骑士使用劵':item.name}}</view> -->
-          <view wx:if='{{item.type ==1}}'>优惠券</view>
-           <view wx:if='{{item.type ==0}}'>现金抵扣劵</view>
-           <view wx:if='{{item.type ==2}}'>满减劵</view>
-           <view wx:if='{{item.type ==2}}' style='font-size:26rpx;overflow:hidden;white-space:nowrap;'>满{{item.freeFlag}}减{{item.free}}{{item.unit}}</view>
-          <view class='title' wx:if='{{item.type !==2}}'>仅限城市:{{item.province}}{{item.city}}</view>
-        <view class='title'  wx:if='{{item.permanentValidity!==-1}}'>有效期:{{item.validTime}}</view>
-        <view class='title'  wx:if='{{item.permanentValidity==-1}}'>永久有效</view>
+          <view style='color:gray;'>仅限城市:{{item.province}}{{item.city}}</view>
+        <view class='title'>有效期:{{item.validTime}}</view>
         <!-- <view class='title'>¥{{item.name}}</view> -->
       </view>
      
       <view style="flex:2" class='operation' style="background-image:url({{imgs.photo_blue}})" 
-        wx:if='{{item.used==1}}'>
+      data-text='{{item.couponKey}}' bindtap="{{item.type==1?'immediate':''}}" wx:if='{{item.used==1}}'>
     
-        <view class=''  style='color:white;'   wx:if='{{item.type ==0}}'>¥{{item.free}}</view>
-        <view class='operationNum'  wx:if='{{item.type ==1}}'>{{item.num}}天</view>
-        <view class=''  wx:if='{{item.type ==2}}' style='color:white;font-size:28rpx; white-space:nowrap;  overflow:hidden; text-overflow:ellipsis;'>满减优惠券</view>
-        <view wx:if="{{item.type ==1}}" class='use' bindtap="{{item.type==1?'immediate':''}}" data-text='{{item.couponKey}}'>使用</view>
+        <view class='operationNum'  wx:if='{{item.type ==0}}'>抵扣劵</view>
+        <view class='operationNum'  wx:if='{{item.type ==1}}'>{{item.num}}优惠劵</view>
+        <view class='operationNum'  wx:if='{{item.type ==2}}'>赠送余额</view>
+        <view wx:if="{{item.type ==1}}" class='use'>使用</view>
       </view>
 
       <view style="flex:2" class='operations' style="background-image:url({{imgs.photo_gray}})"  data-couponkey='{{item.couponKey}}' wx:else>
@@ -50,6 +45,6 @@
 
   <view wx:if='{{!ywcoupon}}' class='nocoupon'>暂无优惠券</view>
 
-</view>
+</scroll-view>
 <view hidden='{{hiddenloading}}'>没有更多数据了</view>
 

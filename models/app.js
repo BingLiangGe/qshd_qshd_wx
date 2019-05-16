@@ -43,7 +43,7 @@ module.exports = extend({
 			 setData('token', res.token.jwtAuthenticationDto.token);
 			 setData('openid', res.openid);
 			const userRes = yield call(appApi.userInfo);
-    
+      console.log(userRes)
 			yield put({ type: 'set', user: { ...userRes } });
 			if (!userRes.nickname) { // 第一次登录
 				wx.navigateTo({ url: '../phoneNumber/phoneNumber' });
@@ -60,6 +60,7 @@ module.exports = extend({
 				const { mobile } = yield take('app/getPhoneNumberSuccess');
 				userRes.mobile = mobile;
 			}
+      
 			const wallets = yield call(appApi.walletList);
 			yield put({ type: 'package/query' });
 			yield put({ type: 'loginSuccess', user: userRes, wallets });
@@ -72,6 +73,7 @@ module.exports = extend({
 		*getPhoneNumber({ detail }, { put }) {
 			const { iv, encryptedData } = detail;
 			const res = yield call(appApi.getWxMobile, { iv, encryptedData, openid: getData('openid') });
+      console.log(res);
 			const json = JSON.parse(res);
 			wx.navigateBack();
 			yield put({ type: 'getPhoneNumberSuccess', mobile: json.phoneNumber });

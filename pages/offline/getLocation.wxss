@@ -1,6 +1,6 @@
 /**index.wxss**/
 page {
-    background-color: #439057;
+    background-color: #2770e1;
 }
 
 .page {
@@ -15,23 +15,54 @@ page {
 }
 
 .panel {
-  margin-top: 200rpx;
+  margin-top: 50rpx;
     display: flex;
     flex-direction: column;
    /* justify-content: center;
     align-items: center; */
     box-sizing: border-box;
-    width: 710rpx;
-    height: 70vh;
+    width: 650rpx;
+  
    
     border-radius: 10rpx;
     background-color: #fff;
+    padding-bottom: 100rpx;
 }
 
 .header {
     height: 140rpx;
-    background-color: #f0f0f0;
+ font-size: 50rpx;
     border-radius: 10rpx 10rpx 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+.footer{
+      
+      width: 100%;
+ font-size: 30rpx;
+    border-radius: 10rpx 10rpx 0 0;
+    display: flex;
+    color: gray;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.refresh{
+  margin-top: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color:#2770e1;
+ 
+  
+}
+.refresh image{
+  width: 45rpx;
+  height: 45rpx;
+  margin-right: 10rpx;
 }
 
 .barcode {
@@ -64,6 +95,7 @@ page {
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
+ 
 }
 
 .qrcode > canvas {

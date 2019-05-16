@@ -2,10 +2,6 @@
 	width: 100vw;
 	height: 100vh;
 }
-.headBar{
-  width: 100vh;
-  height: 5vh;
-}
 
 @keyframes around {
   from {
@@ -131,11 +127,6 @@
 	display: flex;
 	margin-top: 0.5em;
 }
-.modal_text{
-  
-  display: flex;
-    color: gray;
-}
 .leftText,.rightText{
 	flex-grow: 0;
 }
@@ -146,50 +137,13 @@
 .color.text{
 	margin-right: 0.5em;
 }
-.modalContent{
-
-  width: 80%;
-  font-size: 26rpx;
-  margin-top: 30rpx;
-  margin-left: 10%;
-text-align: left;
-line-height: 50rpx;
-  white-space:pre-wrap;
-  
-padding-bottom: 20rpx;
-
-}
-.line{
-  margin-left: 10%;
-  width: 80%;
-  height: 1px;
-  background-color: gainsboro;
-  margin-bottom: 10rpx;
-}
 .text{
 	display: inline-block;
   color: gray;
 	/* padding-right: 0.5em; */
 }
-.text_title{
-  margin-left: 40rpx;
-  margin-top: 30rpx;
-  font-size: 37rpx;
-  margin-bottom: 10rpx;
- /* font-weight: bold; */
-   color: #2770e1;
-	/* padding-right: 0.5em; */
-}
-.text_blue{
-	display: inline-block;
-  color: #2770e1;
-	/* padding-right: 0.5em; */
-  margin-top: 10rpx;
-  margin-bottom: 20rpx;
-}
 .button .text{
 	vertical-align: top;
-  color: white;
 }
 
 .hr{
@@ -217,17 +171,13 @@ padding-bottom: 20rpx;
 }
 
 .p{
-	/* padding: 0.5em 0.4em; */
-
-
-  display: flex;
-  flex-direction: column;
+	padding: 0.5em 0.4em;
+	text-align: left;
 }
 .p .text{
 	white-space: pre-line;
-	/* line-height: 1.5; */
+	line-height: 1.5;
 	display: inline;
-  padding-bottom: 10rpx;
 }
 
 .tilte{

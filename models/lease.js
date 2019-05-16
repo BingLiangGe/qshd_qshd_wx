@@ -46,14 +46,13 @@ module.exports = extend({
     *offlineScan({ url }, { put }){
       const { app, lease: { fetchOrder } } = yield select(s => s);
       let user = app.user;
-      const mobile = user.mobile;
       if (!user) {
         wx.showLoading({ title: '正在登录...', mask: true });
         yield put({ type: 'app/login' });
         const ac = yield take('app/loginSuccess');
         user = ac.user;
       }
-      
+      const mobile = user.mobile;
       if (!mobile) {
         wx.navigateTo({ url: '../phoneNumber/phoneNumber?binding=true' });
         return;
@@ -76,15 +75,7 @@ module.exports = extend({
       // wx.navigateTo({ url: '../offline/offline?sno='+sno });
       try {
         const detail = yield call(appApi.getPinKey, sno);
-        if (detail){
-          wx.navigateTo({ url: '../offline/offline?Value=' + detail });
-        }else{
-          wx.showModal({
-            title: '',
-            content: '',
-          })
-        }
-        
+        wx.navigateTo({ url: '../offline/offline?Value=' + detail });
       } catch (error) {
 
         wx.hideLoading();
@@ -105,7 +96,7 @@ module.exports = extend({
 			const { app, lease: { fetchOrder } } = yield select(s => s);
 			if (!fetchOrder) {
 				wx.showLoading({ title: '同步订单...', mask: true });
-        setTimeout( () =>{
+        setTimeout(function () {
 
           wx.hideLoading()
         }, 15000);
@@ -147,7 +138,7 @@ module.exports = extend({
           data: sno,
         })
 				const detail = yield call(appApi.getDeviceDetail, sno);
-        console.log(detail);
+    
         const list = yield call(appApi.getPackage);
         yield put({ type: 'package/set', list });
         const { order } = yield select(s => s.lease); 
@@ -156,20 +147,16 @@ module.exports = extend({
 					wx.showModal({ title: '设备离线', content: '当前电池柜已离线，暂不能租用。' });
 					return;
 				}
-     
-        // if (!detail.borrowAvail) { // 没有可借电池
-        //   wx.hideLoading();
-        //   wx.showModal({ title: '空仓不足', content: '当前电池柜空仓不足，暂时不能租借。' });
-        
-        //   return;
-        // }
-				// if (order && !detail.exchangeAvail) { // 不够1空仓不能换电池
-				// 	wx.hideLoading();
-        
-        //   wx.showModal({ title: '电池不足', content: '当前电池柜电池不足，暂时不能租借。' });
-				// 	return;
-				// }
-			
+				if (order && !detail.exchangeAvail) { // 不够1空仓不能换电池
+					wx.hideLoading();
+					wx.showModal({ title: '空仓不足', content: '当前电池柜空仓不足1仓，暂时不能换电池。' });
+					return;
+				}
+				if (!detail.borrowAvail) { // 没有可借电池
+					wx.hideLoading();
+					wx.showModal({ title: '电池不足', content: '当前电池柜电池不足，暂时不能租借。' });
+					return;
+				}
 				yield put({ type: 'package/set', refundMoneyObj: detail.feeStandard });// 提前获取押金和月卡金额
 				yield put({ type: 'set', sno, paySuccess: false, deviceDetail: detail });
 				wx.hideLoading();
@@ -225,10 +212,7 @@ module.exports = extend({
 						});
 						return setTimeout(() => wx.navigateTo({ url: '../recharge/recharge' }), 2000);
 					}
-
 					yield call(appApi.walletPay, { orderNo: order.orderNo });
-
-
 					yield put({ type: 'app/getWallets' });
 				}
 				yield put({ type: 'paySuccess', order });
@@ -399,15 +383,8 @@ module.exports = extend({
 		*replace({ sno }, { put }) { // 换流程
 			const { order: oldOrder } = yield select(s => s.lease);
 			wx.showLoading({ title: '等待归还', mask: true });
-      try {
-      const order = yield call(appApi.changeBattery, sno);
-        console.log(order)
-     } catch (error) {
-        console.log("order");
-        console.log(error)
-        }
 			try {
-				// const order = yield call(appApi.changeBattery, sno);
+				const order = yield call(appApi.changeBattery, sno);
 				yield put({ type: 'set', changeBatteryOrder: order });
 				yield put({ type: 'showOrderLoading', orderNo: oldOrder.orderNo });
 			} catch (error) {

@@ -1,6 +1,7 @@
 <view class="container page">
   <view class="panel">
     <view class="header">
+    支持二维码换电
     </view>
     <!-- <view class="barcode">
       <!-- <view class="barnum">{{code}}</view> 
@@ -9,5 +10,12 @@
     <view class="qrcode">
       <canvas canvas-id="qrcode" />
     </view>
+
+     <view class="footer" bindtap='animationDa'>
+
+    <view class='refresh' >	<image src="{{imgs.refresh}}"   animation="{{animationData}}"/>刷新</view>
+ <view>每分钟自动更新请勿重复使用</view>
+    </view>
+       
   </view>
 </view>

@@ -13,10 +13,6 @@ const {
 const app = getApp();
 getStoreToPage({
     data: {
-      inviter:'',//邀请人
-      inviteType:'',//类型
-      showMod:false,
-      idInput:'',
       data: [],
       selectId: null,
       selectItem: {},
@@ -38,7 +34,6 @@ getStoreToPage({
       const {
         data, free
       } = this.data;
-      console.log(data);
       const selectId = e.currentTarget.dataset.id;
       const selectFee = e.currentTarget.dataset.fee;
       console.log(selectFee);
@@ -50,39 +45,8 @@ getStoreToPage({
       });
     },
   navDuction(){
-    const { province, city, selectFee}=this.data;
-    console.log(selectFee)
-    this.goTo(`../buyCard/deduction?city=${city}&province=${province}&selectFee=${selectFee}`);
-  },
-  hideModID(){
-    this.setData({ showMod: false })
-  },
-  idInput(e){
-    console.log(e.detail.value);
-    this.setData({ idInput:e.detail.value})
-  },
-  updateId(e) {
-    console.log(this.data.idInput);
-    const userId= this.data.idInput;
-    api.inviterInfo(userId).then(res => {
-  console.log(res);
-  if(res){
-    this.getUserOld();
-  }else{
-    app.alert('添加失败')
-  }
-     
-      this.setData({ showMod: false })
-
-    }).catch(err => {
-      console.log(err)
-      this.setData({ showMod: false })
-    });
-  
-  },
-  updateP(){
-
-    this.setData({ showMod: !this.data.showMod});
+    const { province, city}=this.data
+    this.goTo(`../buyCard/deduction?city=${city}&province=${province}`);
   },
     hideLowPower() {
       this.setData({
@@ -97,10 +61,8 @@ getStoreToPage({
       });
     },
   couponRtrunCount(userId, city, province) {   //获取当前可用优惠券
-    console.log(this.data.selectFee)
-    const free = this.data.selectFee;
+
     api.couponRtrunCount({
-      free,
       userId,
       city,
       province,
@@ -109,21 +71,6 @@ getStoreToPage({
         count: res
       })
      
-    }).catch(err => {
-      console.log(err)
-    });
-
-  },
-  getUserOld() {   
-
-    api.getOldUser({}).then(res => {
-      console.log('获取当前老用户')
-  console.log(res.name)
-      console.log(res.type)
-  if(res){
-    this.setData({ inviter: res.name, inviteType:res.type})
-  }
-
     }).catch(err => {
       console.log(err)
     });
@@ -177,6 +124,8 @@ getStoreToPage({
 
       buttonClicked(this);
 
+      console.log(buttonClicked(this))
+      console.log()
       // wx.showLoading({
       //   title: '正在支付',
       //   mask: true
@@ -282,7 +231,7 @@ getStoreToPage({
           num: p.num,
           fee: p.fee,
           // name: `${p.num}天免费无限次换电`,
-          name: `一个月内无限次换电`,
+          name: `一个月内免费无限次换电`,
           remark: '优惠套餐'
         })) :
         discountType === 2 && giveList && giveList.length ? giveList.map(g => ({
@@ -354,7 +303,6 @@ getStoreToPage({
  
       this.setData({ city, province});
       this.couponRtrunCount(userId, city, province);
-      this.getUserOld();
     }
   },
   'app.user',

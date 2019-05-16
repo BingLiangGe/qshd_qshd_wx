@@ -78,7 +78,6 @@ function getMarker(obj, selectId) {
 getStoreToPage({
 		data: {
 			markers: [],
-      optionId:'',//用户邀请码
 			location: null,
       showNotice:true,
 			showBattery: false,
@@ -87,7 +86,6 @@ getStoreToPage({
 			models,
 			longtimes: '', //清除定时任务
 			devices: [],
-      returnCouponID:'',
 			user: '',
       noticeList:[],//公告详情
 			coupon: false, //兑换劵
@@ -106,10 +104,15 @@ getStoreToPage({
 			customer_info: '',
 			customer_info_str: {
 				"cellphones": [
-					["", "**********"]
-				], 
+					["", "18600164484"]
+				], //数组 [[电话ID, 电话文本]]
 			},
-
+			note_info: JSON.stringify({
+				"title": "业务记录标题",
+				"custom_fields": {
+					"TextField_1": "普通文本内容",
+				}
+			})
 		},
 		refreshTime: 20 * 1000,
 		didUpdate(nextProps) {
@@ -195,9 +198,6 @@ getStoreToPage({
 				selectDevice: target
 			});
 		},
-  controltap(e){
-    console.log(e);
-  },
   heartReport(){
     if (!this.mType){
       setTimeout(() => { this.heartReport() }, 30000);
@@ -207,12 +207,12 @@ getStoreToPage({
     api.couponReturn({
       userId: id
     }).then(res => {
-      if (res == 2 || res == 3 ||res ==1){
-        this.setData({ coupon: !this.data.coupon, returnCouponID:res})
-      }
+      const coupon = res
       
       const longtimes = setTimeout(() => { this.heartReport() }, 30000);
-      
+      this.setData({ coupon :coupon,
+ 
+      })
     }); 
   },
 
@@ -232,12 +232,12 @@ getNotice() {
     total: 0
   };
   api.getNotice(data).then(res => {
-// console.log(res.records[0]);
+console.log(res.records[0]);
         if(res.records.length!==0&&res.records[0] !==null){
           const listR = res.records;
           let arr = []
           for (let i in listR) {
-            // console.log("?=" + i)
+            console.log("?=" + i)
             let o = {};
             o = listR[i];
             arr.push(o)
@@ -254,15 +254,10 @@ getNotice() {
 		},
 		calcelCoupon() {//美团返惠确认接口
 			const {		id		} = this.props.user;
-      const { returnCouponID } = this.data;
-
-      if (returnCouponID == 2 || returnCouponID == 3){
-        api.updateCouponReturn({ userId: id }).then(res => {
-          // console.log('返回')
-          // console.log(res)
-        });
-      }
-		
+			api.updateCouponReturn({	userId: id	}).then(res => {
+				console.log('返回')
+				console.log(res)
+			});
 			this.setData({
 				coupon: false
 			});
@@ -273,6 +268,18 @@ getNotice() {
 				showBattery: !this.data.showBattery
 			});
 		},
+  navigateErcode(){
+    const {order} = this.props;
+    if (order){
+  wx.navigateTo({
+    url: '../offline/getLocation',
+  })
+    }else{
+
+      app.alert('没有订单')
+    }
+    console.log(order)
+  },
 		showDetail() {
 			this.setData({
 				showDetail: !this.data.showDetail
@@ -296,7 +303,7 @@ getNotice() {
 				user,
 				dispatch
 			} = this.props;
-			// console.log(user)
+			console.log(user)
 			// if (!user || !user.mobile) {
 			// 	wx.showToast({
 			// 		title: '获取用户信息',
@@ -315,7 +322,7 @@ getNotice() {
     buttonClicked(this);
     wx.getSetting({
       success: (res) => {
-        // console.log(res.authSetting)
+        console.log(res.authSetting)
         if (res.authSetting["scope.userLocation"] == true){    }else{this.getLocationNull(); } }})
   },
 		offlineScan() { // 扫码逻辑
@@ -352,18 +359,15 @@ getNotice() {
 			this.goTo('../privacy/privacy');
 		},
 		mycoupon() {
-			const {	id	} = this.props.user;
-      const { returnCouponID } = this.data;
-      console.log(returnCouponID)
-      if (returnCouponID == 2 || returnCouponID == 3) {
-        api.updateCouponReturn({
-          userId: id
-        }).then(res => {
-          // console.log('返回')
-          // console.log(res)
-        });
-      }
-	
+			const {
+				id
+			} = this.props.user;
+			api.updateCouponReturn({
+				userId: id
+			}).then(res => {
+				console.log('返回')
+				console.log(res)
+			});
 			this.setData({
 				coupon: false
 			});
@@ -495,15 +499,8 @@ getNotice() {
 
 			});
 		},
-  navgatePdf(e) {
-    // console.log(e)
-    const id = -1;
-    // wx.setStorageSync('protocolInfo', xUrl);
-    this.goTo(`../agreePdf/agreePdf?id=${id}`);
-
-  },
 		clickcontrol(e) { 
-      // console.log(1);
+      console.log(1);
       this.getInformation();
 			const map = wx.createMapContext('map', this);
 			map.moveToLocation();
@@ -513,7 +510,7 @@ getNotice() {
 
 			if (e.type == 'end') {
 				this.regionchangeCount++;
-				// console.log(this.regionchangeCount)
+				console.log(this.regionchangeCount)
 				if (this.regionchangeCount % 2) return;
 				const eType = e.type;
 				const map = wx.createMapContext('map', this);
@@ -528,7 +525,7 @@ getNotice() {
 							location,
 							devices
 						} = this.data;
-						// console.log(location)
+						console.log(location)
 						  if (location==null){
 					
 
@@ -613,7 +610,7 @@ getNotice() {
 			const markers = devices.map(d => getMarker(d, id));
 			const self = this.findSelf();
 			if (self) markers.unshift(self);
-			// console.log(markers);
+			console.log(markers);
 			return markers;
 		},
 
@@ -690,39 +687,25 @@ getNotice() {
         const { user } = this.props;
         if (user) {
           const { avatar, mobile, id, city, } = user;
-          const {optionId}=this.data;
-          if (optionId){
-            api.inviterInfo(optionId).then(res => { });
-          }
-          const customer_info_str = JSON.stringify(this.data.customer_info_str)
-          this.data.customer_info_str.cellphones = [["", mobile]]
+          const customer_info_str = JSON.stringify(this.data.customer_info_str);
           let customer_info = JSON.stringify(this.data.customer_info_str);
-          console.log(customer_info)
           const nick_name = user.nickname;
-          this.setData({nick_name, avatar, customer_info });
+          this.data.customer_info_str.cellphones = [["", mobile]];
+          this.setData(nick_name, avatar, customer_info);
           this.heartReport();
           this.getNotice();
           clearInterval(curupons);
-         }
-       // else{
-
-        //   this.props.dispatch({
-        //     type: 'app/login'
-        //   });
-
-        //   setTimeout(() => clearInterval(curupons),30000)
-        // }
+        }
       }, 1000)
      
 		},
-		onLoad(options) {
-      this.regionchangeCount = 0;
-      this.couponReturnCount = 0;
-      const data = { showMap: false };
-      const privacy = wx.getStorageSync(config.keys.privacy);
-      console.log(options)
-      if (options.id){this.setData({  optionId: options.id, }) }
-
+		onLoad() {
+			this.regionchangeCount = 0;
+			this.couponReturnCount = 0;
+			const data = {
+				showMap: false
+			};
+			const privacy = wx.getStorageSync(config.keys.privacy);
 			if (privacy) this.getLocation();
 			else data.showPrivacy = true;
 
@@ -735,6 +718,16 @@ getNotice() {
 				showMap: true,
 				show: true
 			}), 1000);
+
+     
+
+    
+
+    
+  
+  
+ 
+
 
 		},
 		onShow() {

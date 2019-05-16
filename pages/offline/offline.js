@@ -14,7 +14,7 @@ getStoreToPage({
     data: {
       Length: 6, //输入框个数
       isFocus: true, //聚焦
-      Value:'******', //输入的内容
+      Value: '******', //输入的内容
       time: 90
     },
 
@@ -39,23 +39,25 @@ getStoreToPage({
         this.countTime();
       }, 1000);
     },
-  bindrect(){
-    wx.navigateBack()
+    bindrect() {
+      wx.navigateBack()
 
-  },
+    },
     onReady() {
 
 
     },
     onLoad(option) {
-      const { Value } = option;
+      const {
+        Value
+      } = option;
       var that = this;
       this.setData({
         Value
       });
       // api.getPinKey(sno).then((res) => {
       //     console.log(res);
-            
+
       //   })
       //   .catch(err => {
       //     app.alert(err.message)
@@ -64,7 +66,7 @@ getStoreToPage({
       //     // });
       //   });
 
- 
+
     },
     onShow() {},
 

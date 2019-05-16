@@ -21,8 +21,8 @@ page{
 }
 .card>image{
 	width: 3em;
-	height: 3.7em;
-	margin-right: 0.5em;
+	height: 3em;
+	margin-right: 1.5em;
 }
 .name{
 	font-size: 1.1em;

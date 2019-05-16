@@ -1,15 +1,14 @@
 // 充值
 const { getStoreToPage } = require('../../utils/pageUtil');
 const api = require('../../services/app');
-const app = getApp();
+
 getStoreToPage({
   data: {
     isRefund:false,
     couponList:'',
     couponkey:'',
     free:'',
-    name:'',
-    selectFee:''
+    name:''
   },
   valueChange({ detail }) {
     this.setData({ value: detail.value });
@@ -19,19 +18,12 @@ getStoreToPage({
     const free = e.currentTarget.dataset.free;
     const couponKey = e.currentTarget.dataset.couponkey;
     const name = e.currentTarget.dataset.name;
-    const selectFee = this.data.selectFee;
-    console.log(selectFee)
+    console.log(couponKey)
     console.log(free)
-    if (selectFee < free){
-      app.alert('不能使用这张优惠劵');
-      return;
-    }
-  
     this.setData({ isRefund: true, couponKey, free, name});
       },
   retreatTimePackage(){
     const { couponKey, free}=this.data;
-    console.log(couponKey)
     wx.setStorageSync('couponKey', couponKey);
      wx.setStorageSync('free', free);
     wx.navigateBack({
@@ -60,13 +52,11 @@ getStoreToPage({
     console.log(option)
     const city = option.city;
     const province = option.province;
-    const selectFee = option.selectFee;
-        const free   =option.selectFee;
+    console.log(province);
     const { user} = this.props;
    const userId =user.id;
-    this.setData({ selectFee});
    
-    api.couponReturnList({ free, userId, city, province}).then(res => {
+    api.couponReturnList({ userId, city, province}).then(res => {
 
       const couponList= res;
       this.setData({

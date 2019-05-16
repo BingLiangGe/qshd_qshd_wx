@@ -30,7 +30,6 @@ getStoreToPage({
     immediate(e) {
       console.log(e);
       const couponKey = e.currentTarget.dataset.text;
-      console.log()
       const {
         dispatch,
         refundMoneyObj
@@ -105,7 +104,7 @@ getStoreToPage({
         asc: false,
         orderByField: 'ctime',
         current: 1,
-        size: 30,
+        size: 10,
         query: {}
       }).then((res) => {
         wx.hideLoading();
