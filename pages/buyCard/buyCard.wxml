@@ -14,13 +14,14 @@
 	<view class="header" style="background-image: url({{imgs.myWalletImgTopUpBalance}})">
 		<view class="title">骑士换电·月卡</view>
 		<!-- <view class="des">有效期{{selectItem.num}}天</view> -->
-    <view class="des">有效期一个月</view>
+    <view class="des">有效期31天</view>
+
 	</view>
 	<view>
-		<view class="h1">
+		<!-- <view class="h1">
 			{{selectItem.name}}
 			<span wx:if="{{selectItem.remark}}">（{{selectItem.remark}}）</span>
-		</view>
+		</view> -->
 		<view 
 			wx:for="{{data}}" 
 			class="item {{selectId===item.id?'active':''}}" 
@@ -31,46 +32,82 @@
 			wx:key="{{item.id}}"
 		>{{item.fee}}<small>元</small></view>
 	</view>
+      <view  class='deduc'  hidden='{{inviteType!==1?false:true}}'>
+<text class='mycouponP' decode="{{true}}"   wx:if='{{inviteType!==1}}' >我的邀请人:&ensp;{{inviter?inviter:'无'}}</text>
+<text class='mycouponP' decode="{{true}}"    ></text>
+<view class='update' bindtap='updateP'  wx:if='{{inviteType!==1}}'>修改</view>
+<view class='update' bindtap='updateP'  wx:else></view>
+
+</view>  
+<!-- deduction -->
+
+ <!-- <view  class='discount' wx:else></view>  -->
+<!-- wx:if='{{inviter}}' -->
 	<view class="li">
-		无使用中的月卡，购买后将立刻激活使用,有使用中的月卡，当前月卡使用完毕后再自动激活新购买的月卡.
+	1.邀请的好友需从未使用过骑士换电服务的用户。
 	</view>
 	<view class="li">
-	被冻结过的月卡不能退款.
+2.邀请后3天内，好友没有进行购买月卡操作则取消邀请关系。
 	</view>
   	<view class="li">
-	购买月卡后，使用时间3天内退款按10元/天 计算；大于3天小于10天的，按12元/天退款，大于10天不能进行退款.
+3.邀请关系存续期内，若好友打开其他的邀请链接，则更新最新的邀请人。
+	</view>
+  	<view class="li">
+4.好友在购买月卡页面时，可更换邀请人；更换后，邀请奖励则返还到更换后的邀请人。
+	</view>
+  	<view class="li">
+5.好友购买且激活月卡后，该月卡服务超过10天即可获得奖励；若期间有退款行为则无法获得奖励。
 	</view>
 </view>
 
 <view class="content" wx:else>
 	<view>请选择购买金额</view>
+  <view style='display:flex;'>
 	<view wx:for="{{data}}" wx:key="{{item.id}}" class="cardItem {{selectId===item.id?'active':''}}" data-id="{{item.id}}"  	data-fee="{{item.fee}}" bindtap="select">
 
-
+ 
 		<view class="des">
 			{{item.name}}
 			<!-- <view wx:if="{{item.remark}}">{{item.remark}}</view> -->
 		</view>
 		<view class="price">{{item.fee}}</view>
 	</view>
+</view>
+      <view  class='deduc'  hidden='{{inviteType!==1?false:true}}'>
+<text class='mycouponP' decode="{{true}}"   wx:if='{{inviteType!==1}}' >我的邀请人:&ensp;{{inviter?inviter:'无'}}</text>
+<text class='mycouponP' decode="{{true}}"    ></text>
+<view class='update' bindtap='updateP'  wx:if='{{inviteType!==1}}'>修改</view>
+<view class='update' bindtap='updateP'  wx:else></view>
+
+</view> 
+
 
 	<view class="li">
-		无使用中的月卡，购买后将立刻激活使用,有使用中的月卡，当前月卡使用完毕后再自动激活新购买的月卡.
+	1.邀请的好友需从未使用过骑士换电服务的用户。
 	</view>
 	<view class="li">
-	被冻结过的月卡不能退款.
+2.邀请后3天内，好友没有进行购买月卡操作则取消邀请关系。
 	</view>
   	<view class="li">
-	购买月卡后，使用时间3天内退款按10元/天 计算；大于3天小于10天的，按12元/天退款，大于10天不能进行退款.
+3.邀请关系存续期内，若好友打开其他的邀请链接，则更新最新的邀请人。
 	</view>
+  	<view class="li">
+4.好友在购买月卡页面时，可更换邀请人；更换后，邀请奖励则返还到更换后的邀请人。
+	</view>
+  	<view class="li">
+5.好友购买且激活月卡后，该月卡服务超过10天即可获得奖励；若期间有退款行为则无法获得奖励。
+	</view>
+
+
 </view>
-
-
+ 
+<!-- <view  class='deductions' wx:if='{{inviter}}' >
+我的邀请人:{{inviter}}<view class='update' bindtap='updateP'>修改</view>
+</view> -->
 <view  class='deduction' bindtap="navDuction"  wx:if='{{count!==0}}'>
-<view style='flex:4'>优惠券</view>
-<view style='flex:1.5'>{{count}}张可用></view>
+<view  class='couponSty'>优惠券</view>
+<view style='flex:1.5;color:red;' >{{count}}张可用></view>
 </view>
- <view  class='discount' wx:else></view> 
 
 <view class='payMent' >
 <view  class='payMentV'>
@@ -81,9 +118,16 @@
  </view>
 <button bindtap="{{!buttonClicked?'pay':''}}" class="bomButton" disabled="{{time==0?false:true}}">{{time?time+'s':'支付'}}</button>
 </view>
+
 </view>
 
-
+<modal visible="{{showMod}}" bindcancel="hideModID" bindsubmit="updateId" submit="确认">
+	<view style="padding: 1.5em;">
+  <view style='margin-bottom:20rpx;'>请输入邀请人ID</view>
+  <input  placeholder='请输入邀请人ID' bindinput ="idInput" type='number' class='showInput' maxlength='7'> </input>
+	
+	</view>
+</modal>
 
   <!-- <view  class="{{isblocked==0?'freeze':'freeze-gary'}}"    bindtap='showModals'   hidden="{{flag}}">{{isblocked==0?'冻结月卡':'月卡解冻'}}</view> -->
 

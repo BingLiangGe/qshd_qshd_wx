@@ -4,10 +4,12 @@
 const config = require('../config');
 
 const imgs = {
-  refresh:'refresh.png',
+  inviIcon:'inviIcon.png',
+  proto_Icon:'proto_Icon.png',
   photo_blank:'photo_blank.png',
   photo_gray: 'photo_gray.png',
   photo_blue: 'photo_blue.png',
+  iviti_qs:'ivitiQs.png',
   horn_one:'horn_one.png',
   home_custom:'home_custom.png',
   home_phone:'home_phone.png',
@@ -73,6 +75,7 @@ const imgs = {
 	verifyImgMoney: 'verify_img_money.png',
 	verifyImgStatusBarNor: 'verify_img_status_bar_nor.png',
 	verifyImgStatusBarSel: 'verify_img_status_bar_sel.png',
+
 	STATICO1: 'STAT_ICO-1.png',
 	STATICO2: 'STAT_ICO-2.png',
 	STATICO3: 'STAT_ICO-3.png',

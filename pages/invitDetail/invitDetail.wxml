@@ -1,18 +1,46 @@
 <view class='topTabSwiper'>
-  <view class='tab  {{currentData == 0 ? "tabBorer" : ""}}' data-current="0" bindtap='checkCurrent'>已失效</view>
-  <view class='tab  {{currentData == 1 ? "tabBorer" : ""}}' data-current="1" bindtap='checkCurrent'>已邀请</view>
-  <view class='tab  {{currentData == 2 ? "tabBorer" : ""}}' data-current="2" bindtap='checkCurrent'>已缴费</view>
-  <view class='tab  {{currentData == 3 ? "tabBorer" : ""}}' data-current="3" bindtap='checkCurrent'>已返劵</view>
+  <view class='tab  {{currentData == 1? "tabBorer" : ""}}' data-current="1" bindtap='checkCurrent'>已邀请</view>
+  <view class='tab  {{currentData == 2? "tabBorer" : ""}}' data-current="2" bindtap='checkCurrent'>已缴费</view>
+  <view class='tab  {{currentData == 3? "tabBorer" : ""}}' data-current="3" bindtap='checkCurrent'>已返券</view>
+  <view class='tab  {{currentData == 4? "tabBorer" : ""}}' data-current="4" bindtap='checkCurrent'>已失效</view>
 
 </view>
-<swiper current="{{currentData}}" class='swiper' style="height:600px;" duration="300" bindchange="bindchange">
+<scroll-view scroll-x="true" class="topTabSwiper">
+        <block wx:for="{{list}}" wx-for-index="idnex">
+       <view class='textList'>
+          <view class='textID'>{{item.inviteeId}}</view>
+          <view class='textValue'>{{item.name}}</view>
+          <view class='textValue'>{{item.utime}}</view>
+        </view>
+        </block>
+      </scroll-view>
+
+
+<!-- <view class='title'>
+  <view class='titleL'>用户ID</view>
+  <view class='titleS'>用户名称</view>
+  <view class='titleS'>时间</view>
+</view> -->
+<!-- <swiper current="{{currentData}}" style='width:100%;height:1000rpx;' duration="300" bindchange="bindchange" >
   <swiper-item>
-    <view class='swiper_con'>welcome come to 推荐</view>
+ <view class='swiper_con' catchtouchmove="stopTouchMove">
+      <block wx:for="{{list}}">
+        <view class='textList'>
+          <view class='textID'>{{item.inviteeId}}</view>
+          <view class='textValue'>{{item.name}}</view>
+          <view class='textValue'>{{item.utime}}</view>
+        </view>
+      </block>
+    </view>
   </swiper-item>
-  <swiper-item>
-    <view class='swiper_con'>welcome come to 热点</view>
-  </swiper-item>
-  <swiper-item>
-    <view class='swiper_con'>welcome come to 关注</view>
-  </swiper-item>
-</swiper>
+
+</swiper> -->
+ <!-- <view class='swiper_con' catchtouchmove="stopTouchMove">
+      <block wx:for="{{list}}">
+        <view class='textList'>
+          <view class='textID'>{{item.inviteeId}}</view>
+          <view class='textValue'>{{item.name}}</view>
+          <view class='textValue'>{{item.utime}}</view>
+        </view>
+      </block>
+    </view> -->

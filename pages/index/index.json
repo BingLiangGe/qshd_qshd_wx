@@ -2,6 +2,7 @@
 	"backgroundColor": "#efefef",
 	"usingComponents": {
     "modal": "../../components/coverModal/coverModal",
-"modals": "../../components/coverModals/coverModals"
+"modals": "../../components/coverModals/coverModals",
+"modalx": "../../components/coverModalXy/coverModal"
   }
 }

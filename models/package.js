@@ -32,6 +32,7 @@ module.exports = extend({
 		*refreshPackage({ city, province }, { put }) { // 刷新月卡
 			wx.showLoading({ title: '正在刷新月卡', mask: true });
 			const { list } = yield select(s => s.package);
+      
 			const pkg = getPackage(list, city, province);
 			try {
 				yield put({ type: 'query' });

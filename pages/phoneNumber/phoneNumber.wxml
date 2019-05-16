@@ -9,4 +9,4 @@
 	<image src="{{imgs.verifyIconMicroLetterLogin}}"/>
 	授权获取手机号码
 </button>
-<view class="text colorText">点击登录，即表示已阅读并同意<span bindtap="navigate" data-url="../privacy/privacy" class="color">《服务条款》</span></view>
+<view class="text colorText">点击登录，即表示已阅读并同意<span bindtap="navigate" data-url="../privacy/aGreeMent" class="color">《服务条款》</span></view>

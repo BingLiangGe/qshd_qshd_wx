@@ -9,7 +9,7 @@
   
   <view class='' style='flex:2;margin-top:10rpx;'>
   	<view class="names color">ID：{{props.user?props.user.id:''}}</view>
-  	<button   class='contact'  open-type="contact" size="mini" session-from="udesk|{{nick_name}}|{{avatar}}|customer^{{customer_info}}">
+  	<button   class='contact' bindtap="showview">
 	<view>在线客服</view>
 
 	</button>
@@ -59,19 +59,19 @@
 		<span>我的优惠劵</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
+    <view class="item bbr" bindtap="navigate" data-url="../privacy/privacy">
+		<image src="{{imgs.inviIcon}}" class="icon"/>
+		<span>好友邀请</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
+   <view class="item bbr" bindtap="navigate" data-url="../privacy/aGreeMent">
+		<image src="{{imgs.proto_Icon}}" class="icon"/>
+		<span>用户协议</span>
+		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
+	</view>
 	<view class="item bbr" bindtap="navigate" data-url="../feedback/feedback">
 		<image src="{{imgs.infoIconFeedback}}" class="icon"/>
 		<span>问题反馈</span>
-		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view>
-  <view class="item bbr" bindtap="navigateErcode" >
-		<image src="{{imgs.infoIconFeedback}}" class="icon"/>
-		<span>二维码换电</span>
-		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view>
-  <view class="item bbr" bindtap="navigate" bindtap='offlineScan'>
-		<image src="{{imgs.infoIconFeedback}}" class="icon"/>
-		<span>pin码换电</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
 	</view>
   
@@ -82,11 +82,11 @@
 	</view> -->
 
   
-  <view class="item bbr" bindtap="showview">
+  <!-- <view class="item bbr" bindtap="showview">
 		<image src="{{imgs.infoIconTel}}" class="icon"/>
 		<span>联系客服</span>
 		<image src="{{imgs.iconArrowRight}}" class="icon-arrow"/>
-	</view> 
+	</view>  -->
 	<view class="item" bindtap="navigate" data-url="../about/about">
 		<image src="{{imgs.infoIconAbout}}" class="icon"/>
 		<span>关于我们</span>
