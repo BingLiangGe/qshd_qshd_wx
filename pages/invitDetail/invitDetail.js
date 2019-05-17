@@ -9,7 +9,21 @@ getStoreToPage({
     pageNum: 1, //第几页
     pages: 1,
     currentData: 2,
+    currentTab:1,
+    navbar: ['已邀请', '已缴费', '已返券', "已失效"],
+    TypeItem :''
   },
+  //响应点击导航栏
+  navbarTap(e) {
+    var that = this;
+    console.log(e.currentTarget.dataset.idx)
+    
+ 
+    that.setData({ currentTab: e.currentTarget.dataset.idx, pageNum: 1, list: [], }, () => {
+      this.getDetail();
+    });
+  },
+
   stopTouchMove(){
     return false;
   },
@@ -23,12 +37,17 @@ console.log(e)
   checkCurrent(e) {
     const that = this;
     console.log(e.currentTarget.dataset.current);
-    if (that.data.currentData === e.target.dataset.current || that.data.currentData === e.currentTarget.dataset.current) {
+    if (that.data.currentData == e.target.dataset.current ) {
       return false;
     } else {
-      that.setData({ currentData: e.target.dataset.current, pageNum: 1, list:[] })
-      this.getDetail();
-       }
+     
+      that.setData({ currentData: e.target.dataset.current, pageNum: 1, list: [] }, () => {
+        this.getDetail();
+      });
+    }
+
+     
+       
      
 
   },
@@ -39,7 +58,8 @@ console.log(e)
   },
 
   getDetail() {
-    const type = this.data.currentData;
+   let type = this.data.currentTab+1;
+   
     const pageNum = this.data.pageNum;
     const pages = this.data.pages;
     if (pageNum <= pages) {
@@ -48,7 +68,7 @@ console.log(e)
         asc: false,
         orderByField: "invitation_time",
         current: pageNum,
-        size: 10,
+        size: 15,
         query: type
       }).then(res => {
       
@@ -56,26 +76,32 @@ console.log(e)
         
         let list = this.data.list;
         let arr = []
+       
         let records = res.records;
-   
+      if(records){
         for (let i in records) {
           let o = {};
           o = records[i];
           arr.push(o)
-       
+
         }
-        console.log(res.pages)
         list = this.data.list.concat(arr);
-   console.log(list)
+
         this.setData({
           list: this.data.list.concat(arr),
           pageNum: this.data.pageNum + 1,
           pages: res.pages
         });
+      }
+       
 
       }).catch(err => { });
     } else {
-     
+      this.setData({
+        
+        pageNum:1,
+        pages:1
+      });
       wx.hideLoading();
   
     }
