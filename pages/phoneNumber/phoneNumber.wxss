@@ -1,37 +1,51 @@
-/* pages/phoneNumber/phoneNumber.wxss */
+page{
+  display: flex;
+
+  justify-content: center;
+}
+.container{
+  display: flex;
+  width: 100%;
+  height: 800rpx;
+  margin-top: 100rpx;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
 .logo{
-	width: 33vw;
-	height: 33vw;
-	display: block;
-	margin: auto;
-	margin-top: 16vw;
+  width: 400rpx;
+  height: 400rpx;
 }
-.name{
-	margin-top: 0.5em;
-	text-align: center;
-	font-size: 1.2em;
+.section{
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px dashed gray;
+ 
 }
-
-button{
-	background: #1aad19;
-	display: block;
-	width: 80%;
-	text-align: center;
-	border-radius: 6px;
-	line-height: 3.4;
-}
-.button-hover{
-	background: #138613;
-}
-button image{
-	width: 1.6em;
-	height: 1.6em;
-	vertical-align: middle;
+.input{
+padding-left: 10px;
+    height: 44px;
 }
 
-.text{
-	width: 100%;
-	position: fixed;
-	bottom: 10vw;
-	text-align: center;
+.no{
+  line-height: 100rpx;
+  display: flex;
+  justify-content: center;
+  width: 100rpx;
+}
+.pwd{
+  line-height: 100rpx;
+  display: flex;
+  justify-content: center;
+  width: 100rpx;
+
+}
+.btn-area button{
+
+  width: 600rpx;
+
+
 }

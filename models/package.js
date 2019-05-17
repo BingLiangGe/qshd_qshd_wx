@@ -32,7 +32,6 @@ module.exports = extend({
 		*refreshPackage({ city, province }, { put }) { // 刷新月卡
 			wx.showLoading({ title: '正在刷新月卡', mask: true });
 			const { list } = yield select(s => s.package);
-      
 			const pkg = getPackage(list, city, province);
 			try {
 				yield put({ type: 'query' });
@@ -49,12 +48,10 @@ module.exports = extend({
 					// 刷一次
 				}
 			} catch (error) {
-				wx.showToast({ title: '刷新月卡', duration: 2000 });
+				wx.showToast({ title: '刷新月卡出错', duration: 2000 });
 			}
 			wx.hideLoading();
-      wx.navigateBack({
-        delta: 2,
-      });
+			wx.navigateBack();
 		},
     *refreshcate({ city, province }, { put }) { // 刷新月卡
       // wx.showLoading({ title: '正在刷新月卡', mask: true });
@@ -81,7 +78,7 @@ module.exports = extend({
       
     },
 		*depositSuccess({ city, province }, { put }) { // 支付押金成功后，刷新套餐押金列表
-			wx.showLoading({ title: '正在刷新', mask: true });
+			wx.showLoading({ title: '正在刷新押金', mask: true });
 			try {
 				yield put({ type: 'query' });
 				// 刷一次
@@ -93,10 +90,10 @@ module.exports = extend({
 					// 刷一次
 				}
 			} catch (error) {
-				wx.showToast({ title: '刷新押金', duration: 2000 });
+				wx.showToast({ title: '刷新押金出错', duration: 2000 });
 			}
 			wx.hideLoading();
-      wx.navigateBack( );
+			wx.navigateBack();
 		}
 	},
 	reducers: {

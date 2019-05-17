@@ -4,16 +4,6 @@
 const config = require('../config');
 
 const imgs = {
-  inviIcon:'inviIcon.png',
-  proto_Icon:'proto_Icon.png',
-  photo_blank:'photo_blank.png',
-  photo_gray: 'photo_gray.png',
-  photo_blue: 'photo_blue.png',
-  iviti_qs:'ivitiQs.png',
-  horn_one:'horn_one.png',
-  home_custom:'home_custom.png',
-  home_phone:'home_phone.png',
-  homeIconkeyboard: 'home_icon_keyboard.png',
 	batteryLeaseBtnTypeNor: 'battery_lease_btn_type_nor.png',
 	batteryLeaseBtnTypeSel: 'battery_lease_btn_type_sel.png',
 	batteryLeaseIconBalance: 'battery_lease_icon_balance.png',
@@ -49,7 +39,6 @@ const imgs = {
 	myOrderIconLeaseOfTheOrder: 'my_order_icon_lease_of_the_order.png',
 	myWalletIconRecord: 'my_wallet_icon_record.png',
 	myWalletImgDepositRefund: 'my_wallet_img_deposit_refund.png',
-  myWalletImgOnTheCard: 'my_wallet_img_on_the_card.png',
 	myWalletImgTopUpBalance: 'my_wallet_img_top_up_balance.png',
 	payIconTime: 'pay_icon_time.png',
 	paySuccessImg: 'pay_success_img.png',
@@ -75,7 +64,6 @@ const imgs = {
 	verifyImgMoney: 'verify_img_money.png',
 	verifyImgStatusBarNor: 'verify_img_status_bar_nor.png',
 	verifyImgStatusBarSel: 'verify_img_status_bar_sel.png',
-
 	STATICO1: 'STAT_ICO-1.png',
 	STATICO2: 'STAT_ICO-2.png',
 	STATICO3: 'STAT_ICO-3.png',
@@ -95,26 +83,14 @@ const imgs = {
 	STATICO17: 'STAT_ICO-17.png',
 	STATICO18: 'STAT_ICO-18.png',
 	STATICO19: 'STAT_ICO-19.png',
-	STATICO20: 'STAT_ICO-20.png'
+	STATICO20: 'STAT_ICO-20.png',
+  my_wallet_img:'my_wallet_img.png'
 };
 
 const locImgs = {
-	homeTabImg: 'home_tab_img.png',
-	homeBtnScan: 'home_btn_scan.png',
-	homeIconModel: 'home_icon_model.png',
-  homeMyimg:'home_my_img.png',
-	homeIconMy: 'home_icon_my.png',
-	homeIconNavigation: 'home_icon_navigation.png',
-	homeIconInTheLease: 'home_icon_in_the_lease.png',
-	iconArrowRight: 'icon_arrow_right.png',
-  notice: 'zhuyi.png',
-  sale: 'sale.png',
-  myscal: 'myscal.png',
-  updatePhone:'updatePhone.png',
-  customer:'customer.png',
-  knight_Clock:'knight_Clock.png',
-  battery_cha:'battery_cha.png',
-  horn:'horn.png'
+	homeTabImg:'home_tab_img.png',
+  my_wallet_img:'my_wallet_img.png'
+
 };
 
 Object.keys(imgs).forEach(k => imgs[k] = `${config.imgUrl}${imgs[k]}`);

@@ -6,7 +6,6 @@
 }
 page{
 	border-top: 1rpx solid #eee;
-
 }
 
 button{

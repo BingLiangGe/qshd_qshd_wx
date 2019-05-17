@@ -7,6 +7,7 @@ const sage = require('../libs/redux-saga');
 const { isEqual, setData } = require('../utils/util');
 const { default: createSagaMiddleware, effects } = sage;
 const { put, takeEvery } = effects;
+
 const initialState = {};
 const modelReducers = {};
 const modelEffects = {};

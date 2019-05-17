@@ -30,19 +30,9 @@ const formatNumber = n => {
 	n = n.toString();
 	return n[1] ? n : `0${n}`;
 };
-function buttonClicked(self) {
-  self.setData({
-    buttonClicked: true
-  })
-  setTimeout(function () {
-    self.setData({
-      buttonClicked: false
-    })
-  }, 3000)
-}
 
 function request(url, opt) {
-	// console.log('请求：', url, opt.data);
+	console.log('请求：', url, opt.data);
 	 const timeout =  30* 1000;// 默认30秒超时
 	const p = new Promise((resolve, ret) => {
 		wx.request({
@@ -78,7 +68,6 @@ function parseJSON() {
 
 }
 
-
 /**
  * 从扫描出来的url里解析出sno
  * @param {String} url
@@ -87,6 +76,8 @@ function urlToSno(url) {
 	const search = url.split('?')[1];
 	if (!search) return '';
 	const arr = search.split('&');
+
+console.log(arr)
 	const params = {};
 	arr.forEach(p => {
 		const tem = p.split('=');
@@ -126,7 +117,16 @@ function timeToValue(time) {
 function toTwo(v) {
 	return v < 10 ? `0${v}` : v.toString();
 }
-
+function buttonClicked(self) {
+  self.setData({
+    buttonClicked: true
+  })
+  setTimeout(function () {
+    self.setData({
+      buttonClicked: false
+    })
+  }, 3000)
+}
 function timeToDateString(time) {
 	const d = new Date(time);
 	return `${d.getFullYear()}-${toTwo(d.getMonth() + 1)}-${toTwo(d.getDate())} ${toTwo(d.getHours())}:${toTwo(d.getMinutes())}:${toTwo(d.getSeconds())}`;
@@ -297,7 +297,6 @@ function getDeviceStateIconName(code) {
 		case 202: // 换电池过程中的借电池过程：等待取出电池
 			return 'STATICO17';
 		case 300:// 换电池过程中的退电池过程：开门锁中
-
 		case 301:
 			return 'STATICO4';
 		case 302:
@@ -311,12 +310,8 @@ function getDeviceStateIconName(code) {
 			return 'STATICO12';
 		case 6100:
 		case 6101: // 打开门失败
-    case 6104:
-      return 'STATICO13';
 		case 7100:
 		case 7101:
-    case 7103:
-      return 'STATICO13';
 		case 8100:
 		case 8101:
 		case 8200:
@@ -335,7 +330,6 @@ function getDeviceStateIconName(code) {
 		case 8302:
 			return 'STATICO14';
 		case 6104:
-      return 'STATICO13';
 		case 7103:
 		case 8104:
 		case 8203:

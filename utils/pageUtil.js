@@ -11,10 +11,10 @@ const basePage = {
 	},
 	navigate(e) {
 		const url = e.currentTarget.dataset.url;
-		wx.navigateTo({ url });
+		wx.navigateTo({url});
 	},
 	getPage(route) {
-		const pages = getCurrentPages();
+		const pages =getCurrentPages();
 		return pages.find(p => p.route === route);
 	},
 	goTo(url) {

@@ -1,3 +1,9 @@
 {
-  "navigationBarTitleText": "pin码换电"
+  "navigationBarTitleText": "我的电池",
+
+ "onReachBottomDistance": 50,
+    "usingComponents": {
+      "icon-input": "../../components/input/input",
+      "modal": "../../components/modal/modal"
+    }
 }

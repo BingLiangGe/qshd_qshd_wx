@@ -1,12 +1,18 @@
-<image src="{{imgs.iconLogo}}" class="logo"/>
-<view class="name color">{{name}}</view>
-<!-- <view class="colorText" style="text-align: center;font-size: 20px;margin: 0.5em;" bindtap="showModal">{{city}}</view> -->
-<button open-type="getUserInfo" lang="zh_CN" bindgetuserinfo="getUserInfo" disabled="{{props.user.nickname}}">
-	<image src="{{imgs.verifyIconMicroLetterLogin}}"/>
-	微信用户快速登录
-</button>
-<button open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber" disabled="{{!props.user.nickname||props.user.mobile}}">
-	<image src="{{imgs.verifyIconMicroLetterLogin}}"/>
-	授权获取手机号码
-</button>
-<view class="text colorText">点击登录，即表示已阅读并同意<span bindtap="navigate" data-url="../privacy/aGreeMent" class="color">《服务条款》</span></view>
+
+<view class='container'>  
+<image src="https://dms.qishilidian.com/static/pop_icon_logo.png" class="logo" mode="aspectFit"/>
+  <form bindsubmit="formSubmit" bindreset="formReset" focus="true" class='form_' >  
+  <view class="section">  
+    <view class="no">账号：</view>  
+    <input name="mobile" placeholder="请输入你的账号" />  
+  </view>  
+  <view class="section">  
+    <view class="pwd">密码：</view>  
+    <input name="password"  placeholder="请输入你的密码"/>  
+  </view>  
+  <view class="btn-area">  
+    <button formType="submit" class='submit' disabled='{{stopClicked}}' >登录</button>  
+    <button formType="reset" class='reset'>重置</button>  
+  </view>  
+</form>  
+</view> 

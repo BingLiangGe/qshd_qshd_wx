@@ -51,40 +51,14 @@ function makeApi(paths) {
 				if (checkCode(res)) return res.data;
 				else if (res.code === '505') {
 					getData('dispatch')({ type: 'app/login' });
-        } else if (res.code ==='1300009'){
-          // const city = wx.getStorageSync('city');
-          //   wx.showModal({
-          //     title: '您的月卡已到期，是否确认购买当前月卡:' + city,
-              
-          //     content: '',
-          //     success:(res)=>{
-          //       if(res.confirm){
-                 
-          //       }else if(res.cancel){
-
-          //       }
-          //     }
-          //   })
-          wx.navigateTo({
-            url: '../buyCard/buyCard',
-          })
-        } else if (res.code === '704') {
-
-          wx.showModal({
-            title: '支付金额不能小于0',
-            content: '',
-
-          })
-        } 
-      
-       
-        if (!needError) wx.showModal({ title: '', content: res.message, });
+          //  wx.navigateTo({ url: '../phoneNumber/phoneNumber' });
+				}
+				if (!needError) wx.showModal({ title: '', content: res.message });
 				throw new Error(`${res.message}`);
 			});
 		});
 	}
 	return obj;
 }
-
 
 module.exports = makeApi;

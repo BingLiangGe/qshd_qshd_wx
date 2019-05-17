@@ -1,5 +1,5 @@
 {
-	"navigationBarTitleText": "手机验证",
+	"navigationBarTitleText": "BD运营登陆",
 	"usingComponents": {
     "modal": "../../components/modal/modal"
 	}

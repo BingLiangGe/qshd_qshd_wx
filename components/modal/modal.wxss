@@ -37,7 +37,6 @@
 .modal-button{
 	flex-grow: 1;
 	line-height: 3;
- 
 }
 .modal-button.active{
 	color: #2770e1;

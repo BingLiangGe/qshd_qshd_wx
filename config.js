@@ -2,33 +2,22 @@
  * 所有配置
  */
 
-const config = { 
-	name: '骑士i换电',
-  version: 'v1.4.7',
-  appid: 'wxf65ae947f1271535', 
-  // apiRoot: 'http://192.168.1.90:8080',
-  // apiRoot:'https://prodtest.qishiyidian.com',
-  // apiRoot: 'https://uatapp.qishilidian.com',
-  // imgUrl: 'https://uatapp.qishilidian.com/static/',
-  // imgUrl: 'https://app.qishilidian.com/static/', 
-   apiRoot: 'https://app.qishilidian.com',
-   imgUrl:  'https://prodtest.qishiyidian.com/static/',
-  
-  // appid: 'wx57546500d859dc2b',
-  // apiRoot:'https://app.qishiyidian.com',
-  // imgUrl:'https://app.qishiyidian.com/static/', 
-
-  // imgUrl: 'https://apptest.dgqishihddz.com/static/',
-
-	apiVersion:'boliwei',
+const config = {
+	name: 'BD运营管理',
+	version: 'v1.0.5',
+  appid:'wxe88e6dd388e18b59',
+  imgUrl:'https://dms.qishilidian.com/static/',
+    // apiRoot: 'https://dms.qishiyidian.com', //正式环境
+  // apiRoot:'http://192.168.1.104:8086', 
+  apiRoot: 'https://dms.qishilidian.com', //测试环境
+	apiVersion: 'boliwei',
 	appKey: '123456',
 	keys: {
 		privacy: 'privacyKey',
 		batteryMode: 'batteryMode'
 	},
-  amapKey:'6a2740d7176f5a55562b69da005c0142',
+	amapKey: '596f902f1516a4b926c0ed091250f431',
 	singlePay: false // 是否开启按次收费
 };
 
 module.exports = config;
- 

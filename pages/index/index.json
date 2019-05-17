@@ -1,8 +1,7 @@
 {
 	"backgroundColor": "#efefef",
-	"usingComponents": {
-    "modal": "../../components/coverModal/coverModal",
-"modals": "../../components/coverModals/coverModals",
-"modalx": "../../components/coverModalXy/coverModal"
+  "usingComponents": {
+    "icon-input": "../../components/input/input",
+    "modal": "../../components/modal/modal"
   }
 }

@@ -1,12 +1,6 @@
 <cover-view class="backgroundMask" hidden="{{!visible}}">
-
 	<cover-view class="modal-box" style="{{!cancel&&!submit?'padding-bottom:0':''}}; margin-top: -1px;">
-		<cover-view class="modal-nav">
-   <cover-view  class='modalTitle'> {{title}}</cover-view>
-<cover-view class='title'>
-    <cover-image  src="https://app.qishilidian.com/static/logo_circle.png" class='imageLogo'></cover-image></cover-view>
-    </cover-view>
-    
+		<cover-view class="modal-nav">{{title}}</cover-view>
 		<cover-view class="modal-content" style="{{style}}">
 			<slot></slot>
 		</cover-view>
