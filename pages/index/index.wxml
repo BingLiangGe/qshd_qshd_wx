@@ -36,6 +36,15 @@
     <image src='https://dms.qishilidian.com/static/op_arrow.png' class='bscanningCode_image'></image>
   </button>
 
+  <button class='bscanningCode yellow' bindtap="getPassWord">
+    <view class='takeTitle'>
+      <view class='takeTitle_one' >获取柜子密码</view>
+      <view class='takeTitle_two'>获取柜子密码</view>
+      <view class='takeTitle_Three'>{{passWord}}</view>
+    </view>
+    <image src='https://dms.qishilidian.com/static/op_arrow.png' class='bscanningCode_image'></image>
+  </button>
+
   <!-- <button class='bscanningCode blue' bindtap="cabinetDoor" disabled='{{takecolBatterys}}'>
     <view class='takeTitle'>
       <view class='takeTitle_one' >柜门展示</view>

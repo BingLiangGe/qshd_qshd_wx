@@ -43,6 +43,14 @@ position: relative;
  left:10px;
  bottom: 30rpx;
 }
+.takeTitle_Three{
+    position: absolute;
+ 
+
+ font-weight:bold;
+ right:40px;
+ bottom: 30rpx;
+}
 .clearlogin{
  position: absolute; top: 30rpx;
 right: 20rpx; 

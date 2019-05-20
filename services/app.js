@@ -12,6 +12,7 @@ const api = {
   findCodeByNull:'/dms/app/dmsBattery/findCodeByNull',
   updatebarCode:'/dms/app/dmsBattery/updatebarCode', 
   myBattery:'/dms/app/dmsBattery/myBattery',
+  getCabinetLoginPassword:'/dms/app/dmsBattery/getCabinetLoginPassword',
   
 
  

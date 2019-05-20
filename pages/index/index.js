@@ -32,6 +32,7 @@ getStoreToPage({
       showClearStorge: false,
       barCode: '',
       door: '',
+      passWord:'',
       id: '', //上报电池的记录ID
       messageNull: false, //电池上报为空处理
       takeBatteryClicked: false, //禁止领电池
@@ -351,6 +352,29 @@ getStoreToPage({
         })
 
     },
+  getPassWord(){
+    wx.scanCode({
+      success: (res) => {
+        wx.hideLoading();
+        const sno = urlToSno(res.result)
+        if (!sno) {  wx.showModal({  title: '扫码错误',  content: '二维码不正确'});wx.hideLoading();return; }
+        api.getCabinetLoginPassword(
+          sno
+        ).then(res => {
+          console.log(res)
+          this.setData({
+            passWord:res,
+            
+          });
+        }).catch(err => {
+       
+        });
+      },
+      fail: (res) => {
+      
+     },
+    })
+  },
 
     colBatterys() {
       this.setData({
