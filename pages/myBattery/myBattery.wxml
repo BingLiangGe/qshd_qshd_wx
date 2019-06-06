@@ -1,0 +1,30 @@
+<view class='myTotal'>
+  <view class='mybat'> 我的电池：
+    <text decode='true'>{{total}}</text>
+  </view>
+</view>
+<view class='content'>
+<block  wx:for="{{list}}">
+  <view class='list'>
+    <view class='listTitle'>
+
+      <view class='mySno'>{{item.barCode}}</view>
+    </view>
+    <view class='listDetail'>
+      <view class='source'>{{item.remark}}</view>
+      <view class='time'>{{item.utimes}}
+      </view>
+    </view>
+  </view>
+</block>
+</view>
+<button class='collarBat' bindtap="{{!buttonClicked?'takeBattery':''}}">领电池</button>
+
+<modal title="BD运营管理" visible="{{barCode.length}}" bindcancel="hideModal" bindsubmit="{{!buttonClicked?'postBarcode':''}}" submit="确定">
+  <view style="padding: 1em">
+    <view style="color:gray; font-size:32rpx;">是否录入电池，条形码为</view>
+    <view>
+      <small style="color:red; font-size:32rpx;">{{barCode}}</small>
+    </view>
+  </view>
+</modal>

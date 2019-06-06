@@ -36,14 +36,14 @@
     <image src='https://dms.qishilidian.com/static/op_arrow.png' class='bscanningCode_image'></image>
   </button>
 
-  <button class='bscanningCode yellow' bindtap="getPassWord">
+  <!-- <button class='bscanningCode yellow' bindtap="getPassWord">
     <view class='takeTitle'>
       <view class='takeTitle_one' >获取柜子密码</view>
       <view class='takeTitle_two'>获取柜子密码</view>
       <view class='takeTitle_Three'>{{passWord}}</view>
     </view>
     <image src='https://dms.qishilidian.com/static/op_arrow.png' class='bscanningCode_image'></image>
-  </button>
+  </button> -->
 
   <!-- <button class='bscanningCode blue' bindtap="cabinetDoor" disabled='{{takecolBatterys}}'>
     <view class='takeTitle'>
@@ -115,6 +115,15 @@
   <view style="padding:1.5em 1em;">
     <!-- <cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>  -->
     <view style="white-space:normal;">{{message}}</view>
+  </view>
+</modal>
+
+<modal title="BD运营管理" visible="{{barCode.length}}" bindcancel="hideModal" bindsubmit="{{!buttonClicked?'postBarcode':''}}" submit="确定">
+  <view style="padding: 1em">
+    <view style="color:gray; font-size:32rpx;">是否录入电池，条形码为</view>
+    <view>
+      <small style="color:red; font-size:32rpx;">{{barCode}}</small>
+    </view>
   </view>
 </modal>
 

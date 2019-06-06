@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "柜门展示",
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "icon-input": "../../components/input/input",
+    "modal": "../../components/modal/modal"
+  }
+}

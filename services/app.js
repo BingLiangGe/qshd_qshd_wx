@@ -13,6 +13,10 @@ const api = {
   updatebarCode:'/dms/app/dmsBattery/updatebarCode', 
   myBattery:'/dms/app/dmsBattery/myBattery',
   getCabinetLoginPassword:'/dms/app/dmsBattery/getCabinetLoginPassword',
+  getWarningInfoList: '/dms/batteryWarning/getWarningInfoList',//获取用户当前预警通知列表
+  completeWarninghandle:'/dms/batteryWarning/completeWarninghandle',//完成预警处理
+  acceptWarninghandle:'/dms/batteryWarning/acceptWarninghandle',//接受预警处理
+  getWarningInfoDetail:'/dms/batteryWarning/getWarningInfoDetail'//获取单个预警详细
   
 
  

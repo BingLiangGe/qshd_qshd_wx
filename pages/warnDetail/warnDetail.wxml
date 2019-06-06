@@ -1,0 +1,132 @@
+<view class='content'>
+  <view class='title'>
+    <view class='right'>
+      <view class='level'>【{ {{level}} } [ {{warningType}} ]{ {{warningName}} }】</view>
+      <view class='time'>{{ctime}}</view>
+    </view>
+    <view class='left' wx:if='{{msgStatus ==0}}'>未处理</view>
+    <view class='left' wx:if='{{msgStatus ==1}}'>处理中</view>
+    <view class='left' wx:if='{{msgStatus ==2}}'>已处理</view>
+  </view>
+  <view class='list'>
+    <view class='listTitle'>设备信息</view>
+    <view class='listNum'>
+      <view style='margin-right:20rpx;'>{{sn}}</view>
+
+    </view>
+  </view>
+  <view class='list'>
+    <view class='listTitle'>位置信息</view>
+    <view class='listNum'>
+      <view style='margin-right:20rpx;'>{{city}}{{cabinetName}}{{cabinetIdx}}</view>
+
+    </view>
+  </view>
+  <view class='list'>
+    <view class='listTitle'>上报数据</view>
+    <view class='listNum'>
+      <view style='margin-right:20rpx;'>{{reportNumber}}</view>
+
+    </view>
+
+  </view>
+  <view class='listGray'>
+    <view class='listTitle'>
+      <view class='yj'>预警值</view>
+    </view>
+    <view class='listNum'>
+      <view style='margin-right:20rpx;'>{{warningNumber}}</view>
+
+    </view>
+  </view>
+
+  <view class='list'>
+    <view class='listTitle'>接受时间</view>
+    <view class='listNum' wx:if='{{msgStatus ==0}}'>
+      <view style='margin-right:20rpx;'>---</view>
+
+    </view>
+    <view class='listNum' wx:if='{{msgStatus ==1}}'>
+      <view style='margin-right:20rpx;'>{{confirmCtime}}</view>
+
+    </view>
+    <view class='listNum' wx:if='{{msgStatus ==2}}'>
+      <view style='margin-right:20rpx;'>{{confirmCtime}}</view>
+
+    </view>
+  </view>
+  <view class='list'>
+    <view class='listTitle'>预警解除时间</view>
+    <view class='listNum' wx:if='{{msgStatus ==0}}'>
+      <view style='margin-right:20rpx;'>---</view>
+
+    </view>
+    <view class='listNum' wx:if='{{msgStatus ==1}}'>
+      <view style='margin-right:20rpx;'>{{confirmEndtime}}</view>
+
+    </view>
+    <view class='listNum' wx:if='{{msgStatus ==2}}'>
+      <view style='margin-right:20rpx;'>{{confirmEndtime}}</view>
+
+    </view>
+  </view>
+
+</view>
+<view class='listGray'>
+  <view class='listTitle'>
+    <view class='yj'>处理时长</view>
+  </view>
+  <view class='listNum' wx:if='{{msgStatus ==0}}'>
+    <view style='margin-right:20rpx;'>---</view>
+
+  </view>
+  <view class='listNum' wx:if='{{msgStatus ==1}}'>
+    <view style='margin-right:20rpx;'>{{warningNumber}}</view>
+
+  </view>
+  <view class='listNum' wx:if='{{msgStatus ==2}}'>
+    <view style='margin-right:20rpx;'>{{warningNumber}}</view>
+
+  </view>
+</view>
+
+<view class='inputReason'>
+  <view class="reason">
+    <view class='reasonTitle'>
+      <view class='yjj'>原因</view>
+    </view>
+    <textarea class="detailTextarea" placeholder="" bindblur="getReason" wx:if='{{msgStatus ==1}}'>
+    </textarea>
+    <view wx:if='{{msgStatus ==2}}' class="detailText">{{causes}}</view>
+  </view>
+  <view class="reason">
+    <view class='reasonTitle'>
+      <view class='yjj'>处理结果</view>
+    </view>
+    <textarea class="detailTextarea" placeholder="" bindblur="getDataBindTap" wx:if='{{msgStatus ==1}}'>
+    </textarea>
+    <view wx:if='{{msgStatus ==2}}' class="detailText">{{result}}</view>
+  </view>
+  <view class="reason">
+    <view class='reasonTitle'>
+      <view class='yjj'>改善建议</view>
+    </view>
+    <textarea class="detailTextareas" placeholder="" bindblur="getJiany" value="{{details}}" wx:if='{{msgStatus ==1}}'>
+
+    </textarea>
+    <view wx:if='{{msgStatus ==2}}' class="detailText">{{proposal}}</view>
+  </view>
+
+</view>
+
+
+
+<button class='accpt' wx:if='{{msgStatus ==0}}' bindtap='ShowStatus'>接受预警</button>
+<button class='accpt' wx:if='{{msgStatus ==1}}' bindtap='ShowStatus'>处理完成</button>
+
+<modal title="{{msgStatus==1?'是否确认处理完成':'接受预警'}}" visible="{{acceptYj}}" bindcancel="shoWModal" bindsubmit="handle" cancel="取消" submit="确定">
+  <view style="padding:1.5em 1em;">
+    <view style="white-space:normal;">{{city}}{{cabinetName}}{{cabinetIdx}}</view>
+  </view>
+
+</modal>

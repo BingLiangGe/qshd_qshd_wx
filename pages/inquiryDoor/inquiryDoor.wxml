@@ -1,0 +1,27 @@
+<view class='content'>
+  <scroll-view scroll-y="true" style="height:60vh">
+ 
+    <radio-group bindchange="chargingdoor" >
+     <view class="listTotal">
+        <label wx:for="{{list}}" wx:for-item="item"  bindtap='xxx' data-sn='{{item.sn}}' >
+          <view class="{{selectNum==item.index?'list_pro':'list_fpr'}}" style="background-color:{{item.sn?'': '#DEDEDE' }}">
+            <radio hidden="true"   value="{{item.index}}" checked="{{item.index}}"></radio>
+           
+            <view  >{{item.index}}</view>
+            <view  style='font-size:22rpx;'>{{item.sn}}</view>
+            <!-- <view style=''>{{item.energy_left}}</view> -->
+          </view>
+        </label>
+     </view>
+    </radio-group>
+ 
+  </scroll-view>
+</view>
+<button class='btn' bindtap='openDoor'>开启</button>
+
+<modal title="当前进度" visible="{{message.length}}" cancel="" submit="">
+  <view style="padding:1.5em 1em;">
+    <!-- <cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>  -->
+    <view style="white-space:normal;">{{message}}</view>
+  </view>
+</modal>

@@ -1,0 +1,31 @@
+
+
+<block wx:for="{{list}}"   >
+  <view class="items" data-id="{{item.id}}" data-status="{{item.msgStatus}}" bindtap='navgate'>
+    <view class="left">
+
+      <view class='Info'>
+        <view class='redCicle' wx:if='{{item.msgStatus ==1}}'></view>
+        <view class='noCicle' wx:else></view>
+        <view class="time">【{{item.warningType}}】</view>
+        <view class="msg">{{item.warningName}}</view>
+      </view>
+      <view class='utime'>
+
+        {{item.utimes}}
+      </view>
+    </view>
+
+
+    <view class="right">
+      <view wx:if='{{item.msgStatus ==0}}' style='color:red;'>未处理</view>
+      <view wx:if='{{item.msgStatus ==1}}' style='color:red;'>处理中</view>
+      <view wx:if='{{item.msgStatus ==2}}'>已处理</view>
+      <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+
+    </view>
+  </view>
+</block>
+
+
+

@@ -482,6 +482,7 @@ getStoreToPage({
       wx.scanCode({
         success: (res) => {
           wx.hideLoading();
+          console.log(res);
           const barCode = res.result;
           console.log(barCode.length)
           if (barCode.length < 16 && barCode.length > 20) {

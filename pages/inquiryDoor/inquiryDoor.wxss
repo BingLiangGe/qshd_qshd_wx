@@ -1,0 +1,60 @@
+
+.content{
+  width: 100vw;
+  min-height: 75vh;
+  border-bottom: 1px solid  gray;
+
+}
+.listTotal{
+   /* columns: 4;
+  display: block;
+   letter-spacing: 5px;
+   line-height: 40px; */
+display: flex;
+width: 100%;
+flex-direction: row ;
+flex-wrap: wrap; 
+}
+.list_pro{
+    width: 228rpx;
+ height: 138rpx;
+ margin-left: 15rpx;
+  border-radius: 15rpx;
+    margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+ background-color: #00ff62;
+ border: 1px solid gray;
+  color: white;
+}
+
+.list_fpr{
+   width: 230rpx;
+ height: 140rpx;
+  margin-left: 15rpx;
+  flex-direction: column;
+  margin-top: 20rpx;
+  border-radius: 15rpx;
+  background-color: #00ff62;
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.btn{
+  position: fixed;
+  bottom: 100rpx;
+  border-radius: 0;
+  right: 10vw;
+  width: 80vw;
+height: 87rpx;
+  /* background-color:greenyellow; */
+  font-size: 45rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -19,6 +19,7 @@ page{
   height: 400rpx;
 }
 .section{
+  width: 80vw;
   height: 100rpx;
   display: flex;
   align-items: center;
@@ -31,16 +32,17 @@ padding-left: 10px;
 }
 
 .no{
+  
   line-height: 100rpx;
   display: flex;
   justify-content: center;
-  width: 100rpx;
+  width: 21vw;
 }
 .pwd{
   line-height: 100rpx;
   display: flex;
   justify-content: center;
-  width: 100rpx;
+  width: 21vw;
 
 }
 .btn-area button{

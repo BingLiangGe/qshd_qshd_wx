@@ -1,0 +1,168 @@
+page{
+  background-color:rgb(242,242,242);
+}
+.userInfo{
+  height: 20vh;
+  position: relative;
+  background-color: white;
+  width: 100vw;
+  display: flex;
+
+  align-items: center;
+  
+
+}
+.clearlogin{
+  width: 120rpx;
+  right: 30rpx;
+ top:20rpx;
+  font-size: 28rpx;
+ color: #2770e1;
+  position: absolute;
+}
+.myPhoto{
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+flex-direction: column;
+}
+.avatar{
+  border-radius: 50%;
+  
+  width: 130rpx;
+  height: 130rpx;
+  border: 3px solid rgb(242,242,242);
+}
+.icon-arrow{
+ 
+ position: absolute;
+right: 40rpx;
+ width: 20rpx;
+ height: 30rpx;
+}
+.liTitle{
+  margin-left: 10vw;
+}
+.num{
+  background-color: red;
+
+  border-radius: 50%;
+  width: 40rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 10rpx;
+  height: 40rpx;
+color: white;
+font-size: 24rpx;
+}
+
+.bdInfo{
+
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 32rpx;
+
+}
+.li{
+  margin-top:20rpx;
+  position: relative;
+  background-color: white;
+  font-size: 32rpx;
+  height: 100rpx;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.modal-mask {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #000;
+  opacity: 0.5;
+  overflow: hidden;
+  z-index: 9000;
+  color: #fff;
+}
+
+.modal-dialog {
+  width: 700rpx;
+  overflow: hidden;
+  position: fixed;
+  top: 30%;
+  left: 20rpx;
+  z-index: 9999;
+  background: #f9f9f9;
+
+
+}
+
+.modal-title {
+  padding-top: 50rpx;
+  font-size: 36rpx;
+  color: #030303;
+  text-align: center;
+}
+.contents{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  padding: 50rpx 32rpx;
+}
+
+.modal-input {
+  display: flex;
+  background: #fff;
+  border: 2rpx solid #ddd;
+  border-radius: 4rpx;
+  font-size: 28rpx;
+}
+
+
+.input {
+  width: 100%;
+  height: 82rpx;
+  font-size: 28rpx;
+  line-height: 28rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  color: #333;
+}
+
+input-holder {
+  color: #666;
+  font-size: 28rpx;
+}
+
+.modal-footer {
+  display: flex;
+  flex-direction: row;
+  height: 86rpx;
+  border-top: 1px solid #dedede;
+  font-size: 34rpx;
+  line-height: 86rpx;
+}
+
+.btn-cancel {
+  width: 50%;
+  color: #666;
+  text-align: center;
+  border-right: 1px solid #dedede;
+}
+
+.btn-confirm {
+  width: 50%;
+  color: #ec5300;
+  text-align: center;
+}
+

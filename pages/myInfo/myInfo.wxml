@@ -1,0 +1,81 @@
+<view>
+
+  <view class='userInfo'>
+
+    <view bindtap='isLogin' class='clearlogin' hidden='{{showClearStorge}}'>[注销]</view>
+
+    <view class='myPhoto'>
+    
+      <image src="{{imgs.via}}"  class="avatar" />
+    </view>
+    <view style='flex:2' class='bdInfo'>
+      <view class='name'>{{username}}</view>
+      <view class='mobile'>{{mobile}}</view>
+      <view class='workAdd'>站点:{{cabinetName}}</view>
+
+    </view>
+  </view>
+
+
+  <view class='list'>
+    <view class='li' bindtap="navigate" data-url="../warnNotic/warnNotic">
+      <view class='liTitle'>预警通知</view>
+      <view class='num'>99</view>
+      <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+    </view>
+    <view class='li'>
+      <view class='liTitle' bindtap="navigate" data-url="../myBattery/myBattery">我的电池</view>
+
+    </view>
+    <view class='li'>
+      <view class='liTitle' bindtap="{{!buttonClicked?'colBattery':''}}">换电柜换电</view>
+    </view>
+    <view class='li'>
+      <view class='liTitle'  bindtap="{{!buttonClicked?'colBatterys':''}}"  >开电柜空仓</view>
+    </view>
+  </view>
+
+
+</view>
+<view class="modal-mask" bindtap="hideModal" catchtouchmove="preventTouchMove" wx:if="{{showModal}}"></view>
+<view class="modal-dialog" wx:if="{{showModal}}">
+  <view class="modal-title">总共{{door.length}}个舱门</view>
+  <view class="modal-content">
+    <view class="modal-input">
+      <input placeholder-class="input-holder" type="number" maxlength="2" bindinput="inputChange" class="input" placeholder="请输入开启的数字"></input>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <view class="btn-cancel" bindtap="onCancel" data-status="cancel">取消</view>
+    <view class="btn-confirm" bindtap="onConfirm" data-status="confirm">确定</view>
+  </view>
+</view>
+
+
+<view class="modal-mask" bindtap="hideModal" catchtouchmove="preventTouchMove" wx:if="{{showModalNull}}"></view>
+<view class="modal-dialog" wx:if="{{showModalNull}}">
+  <view class="modal-title">总共{{door.length}}个舱门开空仓</view>
+  <view class="modal-content">
+    <view class="modal-input">
+      <input placeholder-class="input-holder" type="number" maxlength="2" bindinput="inputChange" class="input" placeholder="请输入开启的数字"></input>
+    </view>
+  </view>
+  <view class="modal-footer">
+    <view class="btn-cancel" bindtap="onCancelOne" data-status="cancel">取消</view>
+    <view class="btn-confirm" bindtap="{{!buttonClicked?'onConfirmOne':''}}" data-status=" onConfirmOne">确定</view>
+  </view>
+</view>
+
+
+<modal title="当前进度" visible="{{message.length}}" cancel="" submit="">
+  <view style="padding:1.5em 1em;">
+    <!-- <cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>  -->
+    <view style="white-space:normal;">{{message}}</view>
+  </view>
+</modal>
+
+<modal title="当前进度" visible="{{isLogin}}" bindcancel="bindcancel" bindsubmit="clearStorage"  cancel="取消" submit="确认" >
+  <view style="padding:1.5em 1em;">
+<view>是否确认退出登录</view>
+  </view>
+</modal>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "预警通知",
+  "usingComponents": {
+    "modal": "../../components/modal/modal"
+  }
+
+}

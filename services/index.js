@@ -50,8 +50,8 @@ function makeApi(paths) {
 			return request(url, opt).then(res => {
 				if (checkCode(res)) return res.data;
 				else if (res.code === '505') {
-					getData('dispatch')({ type: 'app/login' });
-          //  wx.navigateTo({ url: '../phoneNumber/phoneNumber' });
+					// getData('dispatch')({ type: 'app/login' });
+           wx.navigateTo({ url: '../phoneNumber/phoneNumber' });
 				}
 				if (!needError) wx.showModal({ title: '', content: res.message });
 				throw new Error(`${res.message}`);

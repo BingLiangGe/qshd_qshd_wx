@@ -84,12 +84,15 @@ const imgs = {
 	STATICO18: 'STAT_ICO-18.png',
 	STATICO19: 'STAT_ICO-19.png',
 	STATICO20: 'STAT_ICO-20.png',
-  my_wallet_img:'my_wallet_img.png'
+  my_wallet_img:'my_wallet_img.png',
+
 };
 
 const locImgs = {
 	homeTabImg:'home_tab_img.png',
-  my_wallet_img:'my_wallet_img.png'
+  iconArrowRight: 'icon_arrow_right.png',
+  my_wallet_img:'my_wallet_img.png',
+  via:'via.png'
 
 };
 

@@ -18,19 +18,23 @@ getStoreToPage({
     }
     this.setData({ stopClicked: true});
     api.login({ password, mobile  }).then(res => {
-      console.log(res.jwtAuthenticationDto.token)
+      wx.reLaunch({
+        url: '../myInfo/myInfo',
+      })
       setData('token', res.jwtAuthenticationDto.token);
-      wx.setStorageSync('uid', res.uid);
+      wx.setStorageSync('username', res.dmsUser.username);
+      wx.setStorageSync('uid', res.dmsUser.id);
       wx.setStorageSync('token', res.jwtAuthenticationDto.token);
-      wx.setStorageSync('mobile', mobile);
-      
+      wx.setStorageSync('mobile', res.dmsUser.mobile);
+      wx.setStorageSync('cabinetName', res.list[0].cabinetName);
  
       wx.setStorageSync('password', password);
-      setTimeout(() =>{ this.setData({ stopClicked: false });}, 5000)
-      wx.navigateBack({
-     delta:1
-      })
-      setTimeout
+      setTimeout(() =>{ this.setData({ stopClicked: false });}, 3000)
+    //   wx.navigateBack({
+    //  delta:1
+    //   })
+ 
+    
     }).catch(err => {
       this.setData({ stopClicked: false});
     });
