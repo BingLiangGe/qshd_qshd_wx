@@ -76,6 +76,16 @@ font-size: 24rpx;
   display: flex;
   align-items: center;
 }
+.lis{
+  margin-top:20rpx;
+  position: relative;
+  background-color: white;
+  font-size: 32rpx;
+  height: 200rpx;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
 
 .modal-mask {
   width: 100%;

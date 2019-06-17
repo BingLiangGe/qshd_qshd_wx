@@ -77,7 +77,7 @@ App({
 	},
 	alert(text, opt) {
 		wx.showModal({
-			title: config.name,
+			title:'温馨提示:',
 			content: text,
 			cancelColor: '#2770e1',
 			confirmColor: '#2770e1',

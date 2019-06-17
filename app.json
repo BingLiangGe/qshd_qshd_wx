@@ -1,6 +1,5 @@
 {
   "pages": [
-    
         "pages/myInfo/myInfo",
         "pages/myBattery/myBattery",
         "pages/warnNotic/warnNotic",

@@ -1,7 +1,11 @@
 <view class='content'>
   <view class='title'>
     <view class='right'>
-      <view class='level'>【{ {{level}} } [ {{warningType}} ]{ {{warningName}} }】</view>
+      <view class='level'>
+        <text wx:if='{{level ==1}}'>【常规</text>
+        <text wx:if='{{level ==2}}'>【低风险</text>
+        <text wx:if='{{level ==3}}'>【高风险</text>
+        <text wx:if='{{level ==4}}'>【事故</text> {{warningType==1?'硬件故障':'软件故障'}} 】【 {{warningName}} 】</view>
       <view class='time'>{{ctime}}</view>
     </view>
     <view class='left' wx:if='{{msgStatus ==0}}'>未处理</view>
@@ -16,11 +20,20 @@
     </view>
   </view>
   <view class='list'>
-    <view class='listTitle'>位置信息</view>
+    <view class='listTitle'>位置</view>
     <view class='listNum'>
-      <view style='margin-right:20rpx;'>{{city}}{{cabinetName}}{{cabinetIdx}}</view>
+      <view style='margin-right:20rpx;'>{{city?city:'--'}}</view>
 
     </view>
+
+  </view>
+  <view class='list'>
+    <view class='listTitle'>站点舱门号</view>
+    <view class='listNum'>
+      <view style='margin-right:20rpx;' wx:if="{{cabinetName}}">{{cabinetName}}{{cabinetIdx}}</view>
+<view style='margin-right:20rpx;' wx:if="{{!cabinetName}}">--</view>
+    </view>
+
   </view>
   <view class='list'>
     <view class='listTitle'>上报数据</view>
@@ -43,7 +56,7 @@
   <view class='list'>
     <view class='listTitle'>接受时间</view>
     <view class='listNum' wx:if='{{msgStatus ==0}}'>
-      <view style='margin-right:20rpx;'>---</view>
+      <view style='margin-right:20rpx;'>--</view>
 
     </view>
     <view class='listNum' wx:if='{{msgStatus ==1}}'>
@@ -58,11 +71,11 @@
   <view class='list'>
     <view class='listTitle'>预警解除时间</view>
     <view class='listNum' wx:if='{{msgStatus ==0}}'>
-      <view style='margin-right:20rpx;'>---</view>
+      <view style='margin-right:20rpx;'>--</view>
 
     </view>
     <view class='listNum' wx:if='{{msgStatus ==1}}'>
-      <view style='margin-right:20rpx;'>{{confirmEndtime}}</view>
+      <view style='margin-right:20rpx;'>--</view>
 
     </view>
     <view class='listNum' wx:if='{{msgStatus ==2}}'>
@@ -77,15 +90,15 @@
     <view class='yj'>处理时长</view>
   </view>
   <view class='listNum' wx:if='{{msgStatus ==0}}'>
-    <view style='margin-right:20rpx;'>---</view>
+    <view style='margin-right:20rpx;'>--</view>
 
   </view>
   <view class='listNum' wx:if='{{msgStatus ==1}}'>
-    <view style='margin-right:20rpx;'>{{warningNumber}}</view>
+    <view style='margin-right:20rpx;'>--</view>
 
   </view>
   <view class='listNum' wx:if='{{msgStatus ==2}}'>
-    <view style='margin-right:20rpx;'>{{warningNumber}}</view>
+    <view style='margin-right:20rpx;'>{{msgDuration}}</view>
 
   </view>
 </view>
@@ -95,7 +108,7 @@
     <view class='reasonTitle'>
       <view class='yjj'>原因</view>
     </view>
-    <textarea class="detailTextarea" placeholder="" bindblur="getReason" wx:if='{{msgStatus ==1}}'>
+    <textarea class="detailTextarea" placeholder=""  cursor-spacing="140" bindblur="getReason" wx:if='{{msgStatus ==1}}'>
     </textarea>
     <view wx:if='{{msgStatus ==2}}' class="detailText">{{causes}}</view>
   </view>
@@ -103,7 +116,7 @@
     <view class='reasonTitle'>
       <view class='yjj'>处理结果</view>
     </view>
-    <textarea class="detailTextarea" placeholder="" bindblur="getDataBindTap" wx:if='{{msgStatus ==1}}'>
+    <textarea class="detailTextarea" placeholder=""  cursor-spacing="140" bindblur="getDataBindTap" wx:if='{{msgStatus ==1}}'>
     </textarea>
     <view wx:if='{{msgStatus ==2}}' class="detailText">{{result}}</view>
   </view>
@@ -111,7 +124,7 @@
     <view class='reasonTitle'>
       <view class='yjj'>改善建议</view>
     </view>
-    <textarea class="detailTextareas" placeholder="" bindblur="getJiany" value="{{details}}" wx:if='{{msgStatus ==1}}'>
+    <textarea class="detailTextareas"    rows="20" cols="80" placeholder="" cursor-spacing="140" bindblur="getJiany" value="{{details}}" wx:if='{{msgStatus ==1}}'>
 
     </textarea>
     <view wx:if='{{msgStatus ==2}}' class="detailText">{{proposal}}</view>
@@ -122,11 +135,11 @@
 
 
 <button class='accpt' wx:if='{{msgStatus ==0}}' bindtap='ShowStatus'>接受预警</button>
-<button class='accpt' wx:if='{{msgStatus ==1}}' bindtap='ShowStatus'>处理完成</button>
+<button class='accpt' wx:if='{{msgStatus ==1}}' bindtap='handle'>处理完成</button>
 
 <modal title="{{msgStatus==1?'是否确认处理完成':'接受预警'}}" visible="{{acceptYj}}" bindcancel="shoWModal" bindsubmit="handle" cancel="取消" submit="确定">
   <view style="padding:1.5em 1em;">
-    <view style="white-space:normal;">{{city}}{{cabinetName}}{{cabinetIdx}}</view>
+    <view style="white-space:normal; " class='modalTitle'>请接受预警，并尽快处理。谢谢！</view>
   </view>
 
 </modal>

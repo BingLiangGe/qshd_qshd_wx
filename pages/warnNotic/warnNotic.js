@@ -24,6 +24,7 @@ function formatDate(nows) {
 getStoreToPage({
   data: {
     list: [],
+    lists: [],
     pageNum: 1, //第几页/或者从第几条数据开始(根据后台接口的条件，我这里是第二种)
     pages: 1
 

@@ -57,7 +57,7 @@ module.exports = extend({
         console.log(res);
         setData('token', res.jwtAuthenticationDto.token);
       }else{
-        wx.navigateTo({ url: '../phoneNumber/phoneNumber' });
+        wx.reLaunch({ url: '../phoneNumber/phoneNumber' });
         return;
       }
    

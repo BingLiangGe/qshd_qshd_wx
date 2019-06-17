@@ -1,13 +1,16 @@
 
 
 <block wx:for="{{list}}"   >
-  <view class="items" data-id="{{item.id}}" data-status="{{item.msgStatus}}" bindtap='navgate'>
+  <view class="items" data-id="{{item.id}}" data-status="{{item.msgStatus}}" bindtap='navgate'  >
     <view class="left">
 
       <view class='Info'>
         <view class='redCicle' wx:if='{{item.msgStatus ==1}}'></view>
         <view class='noCicle' wx:else></view>
-        <view class="time">【{{item.warningType}}】</view>
+        <view class="time" wx:if='{{item.level ==1}}'>【常规】</view>
+        <view class="time" wx:if='{{item.level ==2}}'>【低风险】</view>
+        <view class="time" wx:if='{{item.level ==3}}'>【高风险】</view>
+        <view class="time" wx:if='{{item.level ==4}}'>【事故】</view>
         <view class="msg">{{item.warningName}}</view>
       </view>
       <view class='utime'>
@@ -27,5 +30,6 @@
   </view>
 </block>
 
+<view  wx:if='{{!list}}' class='content'>暂时没有预警信息</view>
 
 

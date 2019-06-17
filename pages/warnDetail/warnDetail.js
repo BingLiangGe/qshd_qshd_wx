@@ -28,7 +28,7 @@ function formatDate(nows) {
 getStoreToPage({
   data: {
     id:'',
-     
+    msgDuration:'',//处理时长
     ctime:'',//创建时间预警时间
     utime: '', //
     proposal:'',//建议
@@ -94,7 +94,7 @@ getStoreToPage({
     })
     api.getWarningInfoDetail(id).then(res => {
       wx.hideLoading();
-      const { level, warningType, warningName, reportNumber, warningNumber, sn, msgStatus, city, cabinetName, cabinetIdx, result, causes, proposal}=res;
+      const { level, warningType, warningName, reportNumber, warningNumber, sn, msgStatus, city, cabinetName, cabinetIdx, result, causes, proposal,msgDuration}=res;
       const ctime = formatDate(res.ctime);
       const utime = formatDate(res.utime);
       const confirmCtime = formatDate(res.confirmCtime);
@@ -103,7 +103,7 @@ getStoreToPage({
       console.log(ctime);
       console.log(msgTime);
     this.setData({
-      ctime, utime, confirmCtime, confirmEndtime, msgTime, level, warningType, msgStatus, warningName, warningNumber, sn, city, cabinetName, cabinetIdx, reportNumber, result,causes, proposal
+      ctime, utime, confirmCtime, confirmEndtime, msgTime, level, warningType, msgStatus, warningName, warningNumber, sn, city, cabinetName, cabinetIdx, reportNumber, result, causes, proposal, msgDuration
     })
       
     }).catch(err => {

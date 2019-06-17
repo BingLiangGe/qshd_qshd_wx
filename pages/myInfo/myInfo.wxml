@@ -20,18 +20,18 @@
   <view class='list'>
     <view class='li' bindtap="navigate" data-url="../warnNotic/warnNotic">
       <view class='liTitle'>预警通知</view>
-      <view class='num'>99</view>
+      <view class='num'  wx:if="{{total}}">{{total}}</view>
       <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
     </view>
-    <view class='li'>
-      <view class='liTitle' bindtap="navigate" data-url="../myBattery/myBattery">我的电池</view>
-
+    <view class='li' bindtap="navigate" data-url="../myBattery/myBattery">
+      <view class='liTitle' >我的电池</view>
+  <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
     </view>
-    <view class='li'>
-      <view class='liTitle' bindtap="{{!buttonClicked?'colBattery':''}}">换电柜换电</view>
+    <view class='lis'  bindtap="{{!buttonClicked?'colBattery':''}}">
+      <view class='liTitle'>换电柜换电</view>
     </view>
-    <view class='li'>
-      <view class='liTitle'  bindtap="{{!buttonClicked?'colBatterys':''}}"  >开电柜空仓</view>
+    <view class='lis' bindtap="{{!buttonClicked?'colBatterys':''}}">
+      <view class='liTitle'   >开电柜空仓</view>
     </view>
   </view>
 
@@ -47,7 +47,7 @@
   </view>
   <view class="modal-footer">
     <view class="btn-cancel" bindtap="onCancel" data-status="cancel">取消</view>
-    <view class="btn-confirm" bindtap="onConfirm" data-status="confirm">确定</view>
+    <view class="btn-confirm" bindtap="{{!buttonClicked?'onConfirm':''}}"data-status="confirm">确定</view>
   </view>
 </view>
 

@@ -33,6 +33,7 @@ getStoreToPage({
     isLogin:false,//确认退出
     buttonClicked: false, //禁止重复点击
     list: '',
+    showModalNull:'',
     showModal:'',
     door:'',
     message: '',
@@ -41,6 +42,7 @@ getStoreToPage({
     mobile:'',
     cabinetName:'',
     username:'',
+    total:'',
     inputValue:'',
 
 
@@ -71,6 +73,18 @@ this.setData({
       inputValue: inputValue
     });
   },
+  getListCount(){
+    const userId = wx.getStorageSync('uid');
+    api.getWarningInfoList({
+      asc: true, orderByField: 'ctime', current: 1, size: 10, query: { userId }
+    }).then(res => {
+      console.log(res.total)
+    this.setData({
+      total:res.total
+    })
+    }).catch(err => { });
+  },
+  
   onConfirmOne() {//开空仓
     const door = this.data.inputValue;
     const sno = this.data.sno;
@@ -217,6 +231,18 @@ this.setData({
      
     });
   },
+  onCancelOne(){
+    this.setData({
+      showModalNull: false,
+
+    });
+  },
+  hideModalNull(){
+    this.setData({
+      showModalNull: false,
+
+    });
+  },
   ctrlState(ctrlNumber) {
     this.count++;
     console.log(this.count)
@@ -279,9 +305,11 @@ this.setData({
   },
   onLoad(opt) {
     this.count = 0;
-    const username = wx.getStorageSync('username')
-    const mobile = wx.getStorageSync('mobile')
-    const cabinetName = wx.getStorageSync('cabinetName')
+    const username = wx.getStorageSync('username') ||'--'
+    
+    const mobile = wx.getStorageSync('mobile') || '--'
+    const cabinetName = wx.getStorageSync('cabinetName') || '--'
+    this.getListCount();
   this.setData({
     mobile, username, cabinetName
   })
