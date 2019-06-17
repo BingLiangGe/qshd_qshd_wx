@@ -1,7 +1,0 @@
-<image src="{{imgs.iconLogo}}" class="logo" mode="aspectFit"/>
-<view class="name color">{{name}}</view>
-<view class="version colorText">{{version}}</view>
-<view class="text colorText">
-	<span class="color">骑士i换电</span>
-	是深圳易电新动力有限公司旗下的共享锂电池安全换电站运营品牌，致力于改变人们的出行模式，打造无限续航的能源共享平台。骑士换电采用智能硬件+APP+云平台+GPS构建的移动互联模式，改变了传统的消费习惯，以租代购；平台运用分布式新能源标准化运营管理模式，改变了电动车分散充电的方式。我们采用共享电池模式，把个人充电变成了换电。骑士换电智能共享锂电池平台，充、换电一体化，完美解决骑士电池充电安全、充电不方便和电池续航的问题，开启了高效的换电模式和无限续航时代。
-</view>
