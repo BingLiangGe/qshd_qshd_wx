@@ -68,7 +68,7 @@ getStoreToPage({
      }).catch(err => { });
    } else {
 
-console.log('2');
+
      wx.hideLoading();
 
    }

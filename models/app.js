@@ -47,19 +47,19 @@ module.exports = extend({
 			// 	appId: config.appid
 			// });
       
-       const myMobile = wx.getStorageSync('mobile');
-       const myPassword = wx.getStorageSync('password');
-      if (myMobile && myPassword){
-        const res = yield call(appApi.login, {
-          mobile: myMobile,
-          password: myPassword
-        });
-        console.log(res);
-        setData('token', res.jwtAuthenticationDto.token);
-      }else{
-        wx.reLaunch({ url: '../phoneNumber/phoneNumber' });
-        return;
-      }
+      //  const myMobile = wx.getStorageSync('mobile');
+      //  const myPassword = wx.getStorageSync('password');
+      // if (myMobile && myPassword){
+      //   const res = yield call(appApi.login, {
+      //     mobile: myMobile,
+      //     password: myPassword
+      //   });
+      //   console.log(res);
+      //   setData('token', res.jwtAuthenticationDto.token);
+      // }else{
+      //   wx.reLaunch({ url: '../phoneNumber/phoneNumber' });
+      //   return;
+      // }
    
 			// setData('openid', res.openid);
    

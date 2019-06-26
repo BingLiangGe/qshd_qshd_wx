@@ -43,10 +43,8 @@ getStoreToPage({
     cabinetName:'',
     username:'',
     total:'',
+    id:'',
     inputValue:'',
-
-
-
 
   },
   isLogin(){
@@ -237,11 +235,49 @@ this.setData({
 
     });
   },
-  hideModalNull(){
+  hideNullModal() { //处理电池
     this.setData({
-      showModalNull: false,
+      messageNull: false
+    })
+  },
+  postBarcodes() { //补录空电池
+ 
+    wx.scanCode({
+      success: (res) => {
+        const barCode = res.result;
+        const id = this.data.id;
+        if (barCode.length < 16 && barCode.length > 20) {
+         
+          wx.showModal({
+            title: '扫描二维码不正确',
+            content: '',
+          });
+          this.setData({
+            messageNull: false
+          });
+          return;
+        }
+        api.updatebarCode({
+          barCode,
+          id
+        }).then(res => {
+          console.log(barCode);
+          app.alert("录入成功")
+          this.setData({ messageNull: false });
+        }).catch(err => {
+          this.setData({ messageNull: false });
+        });
 
-    });
+   
+
+
+      },
+      fail: (res) => {
+        wx.hideLoading();
+       
+      }
+
+    })
   },
   ctrlState(ctrlNumber) {
     this.count++;

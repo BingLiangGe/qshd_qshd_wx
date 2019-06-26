@@ -73,6 +73,12 @@
     <view style="white-space:normal;">{{message}}</view>
   </view>
 </modal>
+<modal title="上报电池为空是否录入电池条码" visible="{{messageNull}}"  bindcancel="hideNullModal" bindsubmit="postBarcodes" cancel="取消" submit="确定">
+  <view style="padding:1.5em 1em;">
+    <!-- <cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>  -->
+    <view style="white-space:normal;">{{message}}</view>
+  </view>
+</modal>
 
 <modal title="当前进度" visible="{{isLogin}}" bindcancel="bindcancel" bindsubmit="clearStorage"  cancel="取消" submit="确认" >
   <view style="padding:1.5em 1em;">

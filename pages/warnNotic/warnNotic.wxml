@@ -30,6 +30,6 @@
   </view>
 </block>
 
-<view  wx:if='{{!list}}' class='content'>暂时没有预警信息</view>
+<view  wx:if="{{list.length == 0}}" class='content'>暂时没有预警信息</view>
 
 

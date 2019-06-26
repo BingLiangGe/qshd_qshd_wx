@@ -1,13 +1,12 @@
 {
   "pages": [
-        "pages/myInfo/myInfo",
-        "pages/myBattery/myBattery",
-        "pages/warnNotic/warnNotic",
-        "pages/warnDetail/warnDetail",
+    "pages/myInfo/myInfo",
+    "pages/myBattery/myBattery",
+    "pages/warnNotic/warnNotic",
+    "pages/warnDetail/warnDetail",
     "pages/phoneNumber/phoneNumber",
-     "pages/offline/offline",
-        "pages/index/index"
-        
+    "pages/offline/offline",
+    "pages/index/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
