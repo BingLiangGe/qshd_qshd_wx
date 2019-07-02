@@ -16,7 +16,8 @@ const api = {
   getWarningInfoList: '/dms/batteryWarning/getWarningInfoList',//获取用户当前预警通知列表
   completeWarninghandle:'/dms/batteryWarning/completeWarninghandle',//完成预警处理
   acceptWarninghandle:'/dms/batteryWarning/acceptWarninghandle',//接受预警处理
-  getWarningInfoDetail:'/dms/batteryWarning/getWarningInfoDetail'//获取单个预警详细
+  getWarningInfoDetail:'/dms/batteryWarning/getWarningInfoDetail',//获取单个预警详细
+  updateNullBarCode: '/dms/app/dmsBattery/updateNullBarCode'
   
 
  

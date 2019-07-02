@@ -31,6 +31,8 @@ getStoreToPage({
     data: {
       total: '',
       barCode: '',
+      newbarCode:'',
+      newSno:'',
       list: [],
       pages: 1,
       pageNum: 1,
@@ -48,49 +50,70 @@ getStoreToPage({
         takeBatteryClicked: false,
       });
     }, //隐藏录入框
-    postBarcodes() { //补录空电池
+getNullMessage(e){
+  console.log(e)
+  const sno = e.currentTarget.dataset.sno;
+  console.log(sno);
+  buttonClicked(this);
+  
+  wx.showLoading({
+    title: '扫描条形码',
+  })
+  setTimeout(() => {
+    wx.hideLoading()
+  }, 5000)
+  wx.scanCode({
+    success: (res) => {
+      wx.hideLoading();
+      console.log(res);
+      const barCode = res.result;
+      console.log(barCode.length)
+      if (barCode.length < 16 && barCode.length > 20) {
+        this.setData({
+          messageNull:false,
+          newbarCode: barCode,
+          newSno:sno ,
+        });
+        wx.showModal({
+          title: '扫描二维码不正确',
+          content: '',
+        });
+        return;
+      }
       this.setData({
-        takeBatteryClicked: true
+        messageNull: true,
+        newbarCode: barCode,
+        newSno: sno,
+
       });
-      wx.scanCode({
-        success: (res) => {
-          const barCode = res.result;
-          const id = this.data.id;
-          if (barCode.length < 16 && barCode.length > 20) {
-            this.setData({
-              takeBatteryClicked: false
-            });
-            wx.showModal({
-              title: '扫描二维码不正确',
-              content: '',
-            });
-            this.setData({
-              messageNull: false
-            });
-            return;
-          }
-          api.updatebarCode({
-            barCode,
-            id
-          }).then(res => {
-            console.log(barCode);
-            app.alert("录入成功")
-            this.setData({
-              messageNull: false
-            });
-          }).catch(err => {});
-          this.setData({
-            takeBatteryClicked: false
-          });
-        },
-        fail: (res) => {
-          wx.hideLoading(),
-            this.setData({
-              takeBatteryClicked: false
-            });
+    },
+    fail: (res) => {
+      wx.hideLoading()
+    }
+  })
+
+},
+  postBarcodes() { //补录空电池
+    const barCode = this.data.newbarCode;
+    const sno = this.data.newSno;
+    api.updateNullBarCode({
+      barCode,
+      sno
+    }).then(res => {
+      console.log(barCode);
+      app.alert("录入成功" ,{
+        success: () => {
+          wx.reLaunch({
+            url: '../myInfo/myInfo',
+          })
         }
       })
-    },
+      this.setData({ messageNull: false });
+    
+    }).catch(err => {
+      this.setData({ messageNull: false });
+    });
+  },
     hideNullModal() { //处理电池
       this.setData({
         messageNull: false
@@ -151,6 +174,7 @@ getStoreToPage({
         });
       });
     },
+
     myBattery() {
       wx.showLoading({
         mask: true

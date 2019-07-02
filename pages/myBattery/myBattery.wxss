@@ -9,6 +9,11 @@
   width: 100%;
   border-radius: 0;
 }
+.batteryNull{
+
+  font-size: 24rpx;
+  border-radius: 0;
+}
 .myTotal{
   width: 100%;
   height: 10vh;
@@ -42,6 +47,7 @@
   height: 6vh;
   display: flex;
   align-items: center;
+  position: relative;
 }
 .listDetail{
   display: flex;

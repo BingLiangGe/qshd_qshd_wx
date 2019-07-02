@@ -28,10 +28,10 @@
   <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
     </view>
     <view class='lis'  bindtap="{{!buttonClicked?'colBattery':''}}">
-      <view class='liTitle'>换电柜换电</view>
+      <view class='liTitle'>运营取电池</view>
     </view>
     <view class='lis' bindtap="{{!buttonClicked?'colBatterys':''}}">
-      <view class='liTitle'   >开电柜空仓</view>
+      <view class='liTitle'   >运营开空仓</view>
     </view>
   </view>
 

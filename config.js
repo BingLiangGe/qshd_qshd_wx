@@ -9,7 +9,7 @@ const config = {
   imgUrl:'https://dms.qishilidian.com/static/',
     // apiRoot: 'https://dms.qishiyidian.com', //正式环境
   // apiRoot:'http://192.168.1.84:8086',
-  // apiRoot: 'http://192.168.1.104:8086',
+  //  apiRoot: 'http://192.168.1.115:8086',
   apiRoot: 'https://dms.qishilidian.com', //测试环境
 	apiVersion: 'boliwei',
 	appKey: '123456',

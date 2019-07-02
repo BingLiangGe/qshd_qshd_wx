@@ -4,19 +4,34 @@
   </view>
 </view>
 <view class='content'>
-<block  wx:for="{{list}}">
-  <view class='list'>
-    <view class='listTitle'>
+  <block wx:for="{{list}}">
+    <view class='list'  >
+      <view class='listTitle'>
 
-      <view class='mySno'>{{item.barCode}}</view>
-    </view>
-    <view class='listDetail'>
-      <view class='source'>{{item.remark}}</view>
-      <view class='time'>{{item.utimes}}
+        <view class='mySno'>{{item.barCode}}</view>
+
+        <button class='batteryNull'  data-barcode='{{item.barCode}}' data-sno='{{item.sno}}' bindtap='getNullMessage'  hidden='{{item.barCode=="null"?false:true}}'>补录空电池</button>
+      </view>
+      <view class='listDetail'>
+        <view class='source' wx:if='{{item.status==0}}'>入库</view>
+        <view class='source' wx:if='{{item.status ==1}}'>出库</view>
+        <view class='source' wx:if='{{item.status ==2}}'>服务中-换电柜中</view>
+        <view class='source' wx:if='{{item.status ==3}}'>服务中-订单中</view>
+        <view class='source' wx:if='{{item.status ==4}}'>服务中-运营结束</view>
+        <view class='source' wx:if='{{item.status ==5}}'>报修</view>
+        <view class='source' wx:if='{{item.status ==6}}'>运营人员手中</view>
+        <view class='source' wx:if='{{item.status ==7}}'>已返厂</view>
+        <view class='source' wx:if='{{item.status ==8}}'>丢失</view>
+        <view class='source' wx:if='{{item.status ==9}}'>未知</view>
+        <view class='source' wx:if='{{item.status ==10}}'>可疑</view>
+        <view class='source' wx:if='{{item.status ==11}}'>退货</view>
+
+     
+        <view class='time'>{{item.utimes}}
+        </view>
       </view>
     </view>
-  </view>
-</block>
+  </block>
 </view>
 <button class='collarBat' bindtap="{{!buttonClicked?'takeBattery':''}}">领电池</button>
 
@@ -26,5 +41,11 @@
     <view>
       <small style="color:red; font-size:32rpx;">{{barCode}}</small>
     </view>
+  </view>
+</modal>
+<modal title="上报电池为空是否录入电池条码" visible="{{messageNull}}"  bindcancel="hideNullModal" bindsubmit="{{!buttonClicked?'postBarcodes':''}}" cancel="取消" submit="确定">
+  <view style="padding:1.5em 1em;">
+    <!-- <cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>  -->
+    <view style="white-space:normal;">{{newbarCode}}</view>
   </view>
 </modal>

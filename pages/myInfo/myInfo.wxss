@@ -45,6 +45,8 @@ right: 40rpx;
 }
 .liTitle{
   margin-left: 10vw;
+  font-size: 35rpx;
+  font-weight: bold;
 }
 .num{
   background-color: red;
