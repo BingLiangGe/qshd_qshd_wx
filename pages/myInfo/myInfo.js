@@ -246,7 +246,7 @@ this.setData({
       success: (res) => {
         const barCode = res.result;
         const id = this.data.id;
-        if (barCode.length < 16 && barCode.length > 20) {
+        if (barCode.length < 15 || barCode.length > 20) {
          
           wx.showModal({
             title: '扫描二维码不正确',

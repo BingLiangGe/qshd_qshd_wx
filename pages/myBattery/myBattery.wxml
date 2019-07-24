@@ -10,7 +10,7 @@
 
         <view class='mySno'>{{item.barCode}}</view>
 
-        <button class='batteryNull'  data-barcode='{{item.barCode}}' data-sno='{{item.sno}}' bindtap='getNullMessage'  hidden='{{item.barCode=="null"?false:true}}'>补录空电池</button>
+        <!-- <button class='batteryNull'  data-barcode='{{item.barCode}}' data-sno='{{item.sno}}' bindtap='getNullMessage'  hidden='{{item.barCode=="null"?false:true}}'>补录空电池</button> -->
       </view>
       <view class='listDetail'>
         <view class='source' wx:if='{{item.status==0}}'>入库</view>

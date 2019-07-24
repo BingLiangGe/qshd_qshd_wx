@@ -140,7 +140,7 @@ getStoreToPage({
         success: (res) => {
           const barCode = res.result;
           const id = this.data.id;
-          if (barCode.length < 16 && barCode.length > 20) {
+          if (barCode.length <= 16 && barCode.length > 20) {
             this.setData({
               takeBatteryClicked: false
             });
