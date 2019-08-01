@@ -55,7 +55,7 @@ App({
    
     const { query } = option;
     const dispatch = getData('dispatch');
-    
+    // getData('dispatch')({ type: 'app/loginCtrl' });
     // if (dispatch) dispatch({ type: 'lease/refreshOrder', init: true });
     // if (query.q) {
     //   if (this.scancodeTime === query.scancode_time) return;

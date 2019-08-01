@@ -27,6 +27,49 @@ module.exports = extend({
       const myPassword = wx.getStorageSync(password);
       console.log(myPassword)
     },
+    *loginCtrl(action, { put }) {
+      const loginRes = yield call(callWxApi, 'login');
+      const code = loginRes.code;
+      const res = yield call(appApi.auto,
+        code
+      );
+      console.log(res)
+       if (res.type == 3) {
+        //  wx.setStorageSync('openid', res.openid);
+        wx.reLaunch({
+           url: '../phoneNumber/phoneNumber',
+         })
+       }
+      if (res.type == 1) {
+        setData('token', res.jwtAuthenticationDto.token);
+        wx.setStorageSync('username', res.dmsUser.username);
+        wx.setStorageSync('uid', res.dmsUser.id);
+        wx.setStorageSync('token', res.jwtAuthenticationDto.token);
+        wx.setStorageSync('mobile', res.dmsUser.mobile);
+        // wx.setStorageSync('cabinetName', res.list[0].cabinetName);
+        //  wx.setStorageSync('openid', res.openid);
+        // wx.reLaunch({
+        //   url: '../phoneNumber/phoneNumber',
+        // })
+        wx.reLaunch({
+          url: '../myInfo/myInfo',
+        })
+      }
+      // } else if (res.type == 1) {
+      //   if (res.jwtAuthenticationDto.token) {
+      //     setData('token', res.jwtAuthenticationDto.token);
+      //     const { uid, name, token, url } = res;
+      //     wx.setStorageSync('uid', res.uid);
+      //     wx.setStorageSync('name', res.name);
+      //     wx.setStorageSync('openid', res.openid);
+      //     wx.setStorageSync('token', res.jwtAuthenticationDto.token);
+      //     wx.setStorageSync('url', res.url);
+      //   }
+      // }
+      // setData('token', res.token.jwtAuthenticationDto.token);
+      // setData('openid', res.openid);
+      // const userRes = yield call(appApi.userInfo);
+    },
 		*login(action, { put }) {
       const setting = yield call(callWxApi, 'getSetting');
       if (setting.authSetting['scope.userInfo'] === false) { // 已拒绝过授权

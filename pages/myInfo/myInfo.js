@@ -339,16 +339,93 @@ this.setData({
 
 
   },
+  auto(code) {
+    api.auto(
+     code
+    ).then(res => {
+      console.log(res)
+      this.setData({
+        mobile:res.dmsUser.mobile,
+        username:res.dmsUser.username,
+        cabinetName:res.list[0].cabinetName || '--'
+       })
+       
+      setData('token', res.jwtAuthenticationDto.token);
+      wx.setStorageSync('username', res.dmsUser.username);
+      wx.setStorageSync('uid', res.dmsUser.id);
+      wx.setStorageSync('token', res.jwtAuthenticationDto.token);
+      wx.setStorageSync('mobile', res.dmsUser.mobile);
+
+    }).catch(err => {
+     
+    });
+
+    // api.auto({
+    //   uid
+    // }).then((res) => {
+    //   console.log(res)
+    // });
+  },
   onLoad(opt) {
     this.count = 0;
-    const username = wx.getStorageSync('username') ||'--'
+
+    // this.getListCount();
+    const token = wx.getStorageSync('token');
+    if (!token){
+      wx.login({
+        success: res => {
+          var code = res.code;
+          if (code) {
+            wx.setStorageSync('code', code)
+            api.auto(
+              code
+            ).then(res => {
+              if (res.type == 3) {
+                //  wx.setStorageSync('openid', res.openid);
+                wx.reLaunch({
+                  url: '../phoneNumber/phoneNumber',
+                })
+              }
+              if (res.type == 1) {
+                //  wx.setStorageSync('openid', res.openid);
+                console.log(res.dmsUser.mobile)
+                const { mobile, username, cabinetName } = res.dmsUser
+                this.setData({
+
+                  mobile,
+                  username,
+                  cabinetName
+
+
+                })
+                wx.setStorageSync('username', res.dmsUser.username);
+                wx.setStorageSync('uid', res.dmsUser.id);
+                wx.setStorageSync('token', res.jwtAuthenticationDto.token);
+                wx.setStorageSync('mobile', res.dmsUser.mobile);
+              }
+
+            }).catch(err => {
+
+            });
+          } else {
+            console.log('获取用户登录失败：' + res.errMsg);
+          }
+        }
+      })
+    }else{
+      const cabinetName = wx.getStorageSync('cabinetName')||'无';
+      const username = wx.getStorageSync('username');
+      const mobile = wx.getStorageSync('mobile');
+      this.setData({
+        cabinetName,
+        username,
     
-    const mobile = wx.getStorageSync('mobile') || '--'
-    const cabinetName = wx.getStorageSync('cabinetName') || '--'
-    this.getListCount();
-  this.setData({
-    mobile, username, cabinetName
-  })
+        mobile,
+      })
+
+    }
+   
+
   },
   onShow() { },
 

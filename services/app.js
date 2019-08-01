@@ -3,7 +3,7 @@ const makeApi = require('./index');
 const { request } = require('../utils/util');
 
 const api = {
-  
+  auto:'/dms/app/user/login/auto',
   login:'/dms/app/user/login',
   getBat:'/dms/app/dmsBattery/getBat',
   openCabinet:'/dms/app/dmsBattery/openCabinet',
