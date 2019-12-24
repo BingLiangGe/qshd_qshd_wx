@@ -72,6 +72,10 @@ App({
   
 
 	},
+  globalData: {
+  
+    isLogin:false,
+  },
 	data: {
 
 	},

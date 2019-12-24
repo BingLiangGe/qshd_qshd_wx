@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "站点详情",
+  "usingComponents": {
+      "modal": "../../components/modal/modal"
+  }
+  
+}

@@ -1,3 +1,5 @@
+
+<view class="isLogin" bindtap='navgateLogin' hidden="{{isChekinLog}}">您暂时还未登陆，请登录后再进行操作</view>
 <view>
 
   <view class='userInfo'>
@@ -5,13 +7,13 @@
     <view bindtap='isLogin' class='clearlogin' hidden='{{showClearStorge}}'>[注销]</view>
 
     <view class='myPhoto'>
-    
-      <image src="{{imgs.via}}"  class="avatar" />
+
+      <image src="{{imgs.via}}" class="avatar" />
     </view>
     <view style='flex:2' class='bdInfo'>
       <view class='name'>{{username}}</view>
       <view class='mobile'>{{mobile}}</view>
-      <view class='workAdd'>站点:{{cabinetName}}</view>
+    
 
     </view>
   </view>
@@ -20,20 +22,43 @@
   <view class='list'>
     <view class='li' bindtap="navigate" data-url="../warnNotic/warnNotic">
       <view class='liTitle'>预警通知</view>
-      <view class='num'  wx:if="{{total}}">{{total}}</view>
+      <view class='num' wx:if="{{total}}">{{total}}</view>
+      <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+    </view>
+      <view class='li' bindtap="navigate" data-url="../mySite/mySite">
+      <view class='liTitle'>我的站点</view>
+      <view class="li_negative">总共{{cabinetCount}}个站点</view>
       <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
     </view>
     <view class='li' bindtap="navigate" data-url="../myBattery/myBattery">
-      <view class='liTitle' >我的电池</view>
-  <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+      <view class='liTitle'>我的电池</view>
+      <view class="li_negative">{{batteryCount}}块电池</view>
+      <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
     </view>
-    <view class='lis'  bindtap="{{!buttonClicked?'colBattery':''}}">
+    <!-- <view class='lis' bindtap="{{!buttonClicked?'colBattery':''}}">
       <view class='liTitle'>运营取电池</view>
     </view>
-    <view class='lis' bindtap="{{!buttonClicked?'colBatterys':''}}">
-      <view class='liTitle'   >运营开空仓</view>
+    -->
+    <!-- <view class='lis' bindtap="{{!buttonClicked?'colBatterys':''}}">
+      <view class='liTitle'>运营开空仓</view>
+    </view>  -->
+  </view>
+<view class="info_operation flex  align_items "><text class="padding_left_5vw">我的操作</text></view>
+
+
+  <view class="weui-grids">
+    <view class="weui-grid" wx:for="{{routers}}" wx:key="name">
+    
+        <view class='weui-grid__bg' data-code="{{item.code}}" bindtap="jumpDirection">
+          <view class="weui-grid__icon">
+            <image src=" {{item.icon}}" mode="scaleToFill" />
+          </view>
+          <text class="weui-grid__label">{{item.name}}</text>
+        </view>
+   
     </view>
   </view>
+
 
 
 </view>
@@ -47,7 +72,7 @@
   </view>
   <view class="modal-footer">
     <view class="btn-cancel" bindtap="onCancel" data-status="cancel">取消</view>
-    <view class="btn-confirm" bindtap="{{!buttonClicked?'onConfirm':''}}"data-status="confirm">确定</view>
+    <view class="btn-confirm" bindtap="{{!buttonClicked?'onConfirm':''}}" data-status="confirm">确定</view>
   </view>
 </view>
 
@@ -73,15 +98,17 @@
     <view style="white-space:normal;">{{message}}</view>
   </view>
 </modal>
-<modal title="上报电池为空是否录入电池条码" visible="{{messageNull}}"  bindcancel="hideNullModal" bindsubmit="postBarcodes" cancel="取消" submit="确定">
+<modal title="上报电池为空是否录入电池条码" visible="{{messageNull}}" bindcancel="hideNullModal" bindsubmit="postBarcodes" cancel="取消" submit="确定">
   <view style="padding:1.5em 1em;">
     <!-- <cover-image src="{{imgs[icon]}}" style="width:4em;height:4em;display:block;margin:auto;margin-bottom:1em;"/>  -->
     <view style="white-space:normal;">{{message}}</view>
   </view>
 </modal>
 
-<modal title="当前进度" visible="{{isLogin}}" bindcancel="bindcancel" bindsubmit="clearStorage"  cancel="取消" submit="确认" >
+<modal title="当前进度" visible="{{isLogin}}" bindcancel="bindcancel" bindsubmit="clearStorage" cancel="取消" submit="确认">
   <view style="padding:1.5em 1em;">
-<view>是否确认退出登录</view>
+    <view>是否确认退出登录</view>
   </view>
 </modal>
+
+

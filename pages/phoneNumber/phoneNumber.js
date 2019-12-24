@@ -12,6 +12,7 @@ getStoreToPage({
   formSubmit(e){
     console.log('form发生了submit事件，携带数据为：', e.detail.value);
     const { mobile, password,  } = e.detail.value;
+    const islogin=true;
     if (!mobile || !password) {
      app.alert("账号或密码不能为空")
       return;
@@ -22,16 +23,18 @@ getStoreToPage({
        const code = res.code;
         api.login({ password, mobile, code }).then(res => {
           wx.reLaunch({
-            url: '../myInfo/myInfo',
+            url: '../myInfo/myInfo?islogin='+islogin,
           })
+      
           setData('token', res.jwtAuthenticationDto.token);
           wx.setStorageSync('username', res.dmsUser.username);
           wx.setStorageSync('uid', res.dmsUser.id);
           wx.setStorageSync('token', res.jwtAuthenticationDto.token);
           wx.setStorageSync('mobile', res.dmsUser.mobile);
-          wx.setStorageSync('cabinetName', res.list[0].cabinetName);
-
-          wx.setStorageSync('password', password);
+          wx.setStorageSync('batteryCount', res.batteryCount);
+          wx.setStorageSync('cabinetCount', res.cabinetCount);
+          
+        
           setTimeout(() => { this.setData({ stopClicked: false }); }, 3000)
           //   wx.navigateBack({
           //  delta:1

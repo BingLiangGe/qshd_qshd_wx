@@ -4,6 +4,12 @@
 const config = require('../config');
 
 const imgs = {
+  openEmpty:'openEmpty.png',
+  takeOut:'takeOut.png',
+  key:'key.png',
+  battry:'battry.png',
+  Qcode:'Qcode.png',
+  stat:'stat.png',
 	batteryLeaseBtnTypeNor: 'battery_lease_btn_type_nor.png',
 	batteryLeaseBtnTypeSel: 'battery_lease_btn_type_sel.png',
 	batteryLeaseIconBalance: 'battery_lease_icon_balance.png',

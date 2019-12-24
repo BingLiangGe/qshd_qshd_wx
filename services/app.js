@@ -3,6 +3,10 @@ const makeApi = require('./index');
 const { request } = require('../utils/util');
 
 const api = {
+  myCabinet:'/dms/app/cabinet/myCabinet',//站点列表
+
+ 
+  doors:'/dms/app/cabinet/doors',
   auto:'/dms/app/user/login/auto',
   login:'/dms/app/user/login',
   getBat:'/dms/app/dmsBattery/getBat',
@@ -17,10 +21,8 @@ const api = {
   completeWarninghandle:'/dms/batteryWarning/completeWarninghandle',//完成预警处理
   acceptWarninghandle:'/dms/batteryWarning/acceptWarninghandle',//接受预警处理
   getWarningInfoDetail:'/dms/batteryWarning/getWarningInfoDetail',//获取单个预警详细
-  updateNullBarCode: '/dms/app/dmsBattery/updateNullBarCode'
-  
+  updateNullBarCode: '/dms/app/dmsBattery/updateNullBarCode',
 
- 
 };
 
 const services = makeApi(api);

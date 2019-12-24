@@ -3,6 +3,7 @@ const {
   getStore
 } = require('../../utils/getStore');
 const api = require('../../services/app');
+const imgs = require('../../assets/imgs');
 const {
   wait,
   getBalance,
@@ -30,9 +31,13 @@ function formatDate(nows) {
 }
 getStoreToPage({
   data: {
+    isChekinLog:true,
     isLogin:false,//确认退出
     buttonClicked: false, //禁止重复点击
     list: '',
+    batteryCount:"",//拥有电池数
+    cabinetCount:"",//拥有设备数
+    slectCode:'',    
     showModalNull:'',
     showModal:'',
     door:'',
@@ -45,12 +50,53 @@ getStoreToPage({
     total:'',
     id:'',
     inputValue:'',
+    routers: [
+      {
+        name: '取电池',
+        url: '/pages/Course/course',
+        icon: imgs.takeOut,
+        code: '1'
+      },
+      {
+        name: '开空仓',
+        url: '/pages/Course/course',
+        icon: imgs.openEmpty,
+        code: '2'
+      },
+      {
+        name: '领取电池',
+        url: '/pages/Course/course',
+        icon: imgs.Qcode,
+        code: '3'
+      },
+      {
+        name: '申请密码',
+        icon: imgs.key,
+        code: '4'
+      },
+      {
+        name: '巡检',
+        icon:imgs.battry,
+        code: '5'
+      },
+      {
+        name: '邀请有奖',
+        icon: '/image/python_ico.png',
+        code: '6'
+      },
+    ]
+   
 
   },
   isLogin(){
 this.setData({
   isLogin:true
 })
+  },
+  navgateLogin(){
+    wx.reLaunch({
+      url: '../phoneNumber/phoneNumber',
+    })
   },
   bindcancel(){
     this.setData({
@@ -183,10 +229,7 @@ this.setData({
   },
 
   onConfirm() {
-    this.setData({
-      showModalNull: false
-    });
-
+    this.setData({  showModalNull: false});
     const door = this.data.inputValue;
     if (!door) {
       wx.showModal({ title: '', content: '请输入舱门', })
@@ -196,8 +239,24 @@ this.setData({
     const sno = this.data.sno;
     const ctrlType = 2;
     this.openCabinet(sno, door, ctrlType)
-    console.log(sno)
+   
   }, //提交开仓
+  //站点列表
+  myCabinet(){
+    const userId = wx.getStorageSync("uid")
+      let data={
+        asc: false, orderByField: 'ctime',
+        current: 1, size: 13,
+        query: {userId} }
+
+    api.myCabinet(
+      data
+    ).then(res => {
+      console.log(res)
+    }).catch(err => {
+ 
+    });
+  },
   openCabinet(sno, door, ctrlType) { //小程序开仓取电池 开空仓 ，2:去电池 1：开空仓
     api.openCabinet({
       sno,
@@ -311,13 +370,13 @@ this.setData({
       })
       if (desc.length !== 0) {
         this.count = 0;
-        if (res.code == 9007) {
-          this.setData({
-            messageNull: true,
-            id: res.id
+        // if (res.code == 9007) {
+        //   this.setData({
+        //     messageNull: true,
+        //     id: res.id
 
-          })
-        }
+        //   })
+        // }
 
         clearTimeout(curupons);
         const curupon = setTimeout(() => {
@@ -355,6 +414,8 @@ this.setData({
       wx.setStorageSync('uid', res.dmsUser.id);
       wx.setStorageSync('token', res.jwtAuthenticationDto.token);
       wx.setStorageSync('mobile', res.dmsUser.mobile);
+      wx.setStorageSync('batteryCount', res.batteryCount);
+      wx.setStorageSync('cabinetCount', res.cabinetCount);
 
     }).catch(err => {
      
@@ -366,68 +427,141 @@ this.setData({
     //   console.log(res)
     // });
   },
-  onLoad(opt) {
-    this.count = 0;
-
-    // this.getListCount();
-    const token = wx.getStorageSync('token');
-    if (!token){
-      wx.login({
-        success: res => {
-          var code = res.code;
-          if (code) {
-            wx.setStorageSync('code', code)
-            api.auto(
-              code
-            ).then(res => {
-              if (res.type == 3) {
-                //  wx.setStorageSync('openid', res.openid);
-                wx.reLaunch({
-                  url: '../phoneNumber/phoneNumber',
-                })
-              }
-              if (res.type == 1) {
-                //  wx.setStorageSync('openid', res.openid);
-                console.log(res.dmsUser.mobile)
-                const { mobile, username, cabinetName } = res.dmsUser
-                this.setData({
-
-                  mobile,
-                  username,
-                  cabinetName
-
-
-                })
-                wx.setStorageSync('username', res.dmsUser.username);
-                wx.setStorageSync('uid', res.dmsUser.id);
-                wx.setStorageSync('token', res.jwtAuthenticationDto.token);
-                wx.setStorageSync('mobile', res.dmsUser.mobile);
-              }
-
-            }).catch(err => {
-
-            });
-          } else {
-            console.log('获取用户登录失败：' + res.errMsg);
-          }
+  jumpDirection(e){
+    var that=this;
+    console.log(e.currentTarget.dataset.code)
+    const code = e.currentTarget.dataset.code
+    this.setData({
+      slectCode: code
+    })
+    if(code==1||code==2){
+      that.scanPlay();
+    }
+  },
+  //code 1  取电池
+  scanPlay(){
+    const slectCode = this.data.slectCode;
+    console.log(slectCode)
+    wx.scanCode({
+      success(res) {
+        const result=res.result
+        var pos = res.result.indexOf('=');
+        
+        const sno = result.substr(pos + 1)
+        console.log(result.substr(pos+1))
+    
+       
+       
+        if (sno.length > 19 && !isNaN(sno)){
+          console.log(!isNaN(sno))
+          console.log(sno.length)
+            wx.navigateTo({
+              url: '../siteDetail/siteDetail?sno=' + sno + '&slectCode=' + slectCode,
+            })
+        }else{
+          console.log(!isNaN(sno))
+          console.log(sno.length)
         }
-      })
-    }else{
-      const cabinetName = wx.getStorageSync('cabinetName')||'无';
+      }
+    })
+
+  },
+  //登陆
+  autoPlay(){
+    var that=this;
+    wx.login({
+      success: res => {
+        var code = res.code;
+        if (code || batteryCount) {
+          wx.setStorageSync('code', code)
+          api.auto(
+            code
+          ).then(res => {
+            console.log(res)
+            if (res.type == 3) {
+              //  wx.setStorageSync('openid', res.openid);
+            this.setData({
+              isChekinLog: false,
+            })
+              
+           }
+            if (res.type == 1) {
+              const {mobile, username } = res.dmsUser;
+              const { batteryCount, cabinetCount}=res;
+              that.setData({
+              
+                username,
+                cabinetCount,
+                batteryCount,
+                mobile,
+              })
+              wx.setStorageSync('username', res.dmsUser.username);
+              wx.setStorageSync('uid', res.dmsUser.id);
+              wx.setStorageSync('token', res.jwtAuthenticationDto.token);
+              wx.setStorageSync('mobile', res.dmsUser.mobile);
+              wx.setStorageSync('batteryCount', res.cabinetCount);
+              wx.setStorageSync('batteryCount', res.batteryCount);
+            }
+
+          }).catch(err => {
+
+          });
+        } else {
+          console.log('获取用户登录失败：' + res.errMsg);
+        }
+      }
+    })
+  },
+  onLoad(opt) {
+   console.log(opt)
+    this.count = 0;
+    const token = wx.getStorageSync('token');
+    if (token){
+      const cabinetName = wx.getStorageSync('cabinetName') || '无';
       const username = wx.getStorageSync('username');
       const mobile = wx.getStorageSync('mobile');
+      const batteryCount= wx.getStorageSync('batteryCount');
+      const cabinetCount= wx.getStorageSync('cabinetCount');
       this.setData({
         cabinetName,
         username,
-    
+        cabinetCount,
+        batteryCount,       
         mobile,
       })
-
+  return;
+    }else{
+      this.autoPlay();
     }
+  //   console.log(opt)
+  //   const isLogin=opt.isLogin;
+  //   const token = wx.getStorageSync('token');
+  //   console.log(app.globalData.isLogin)
+  //   if (isLogin){
+  //      const cabinetName = wx.getStorageSync('cabinetName')||'无';
+  //     const username = wx.getStorageSync('username');
+  //     const mobile = wx.getStorageSync('mobile');
+  //     const batteryCount= wx.getStorageSync('batteryCount');
+  //     const cabinetCount= wx.getStorageSync('cabinetCount');
+  //     this.setData({
+  //       cabinetName,
+  //       username,
+  //       cabinetCount,
+  //       batteryCount,       
+  //       mobile,
+  //     })
+  // return;
+      
+  //   }else {
+  //     this.autoPlay();
+  //   }
    
 
   },
-  onShow() { },
+  onShow() {
+   console.log(23123);
+
+   },
 
 },
 

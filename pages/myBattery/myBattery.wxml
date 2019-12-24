@@ -3,7 +3,7 @@
     <text decode='true'>{{total}}</text>
   </view>
 </view>
-<view class='content'>
+<view class='content' wx:if='{{list.length}}'>
   <block wx:for="{{list}}">
     <view class='list'  >
       <view class='listTitle'>
@@ -33,6 +33,9 @@
     </view>
   </block>
 </view>
+
+<view class="noList" wx:else>暂时没有数据</view>
+
 <button class='collarBat' bindtap="{{!buttonClicked?'takeBattery':''}}">领电池</button>
 
 <modal title="BD运营管理" visible="{{barCode.length}}" bindcancel="hideModal" bindsubmit="{{!buttonClicked?'postBarcode':''}}" submit="确定">

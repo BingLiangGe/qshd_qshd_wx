@@ -192,6 +192,7 @@ getNullMessage(e){
           current: pageNum,
           size: 13,
           query: {
+            batteryStatus:'',
             userId
           }
         }).then(res => {

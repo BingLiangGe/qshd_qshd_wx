@@ -538,17 +538,7 @@ getStoreToPage({
     onLoad() {
       this.count = 0;
       console.log('首页提示')
-      //  wx.getStorage({
-      //   key: 'token',
-      //   success: function(res) {
-      // //     return;
-      // //   },
-      // //   fail: function (res) {
-      // //    wx.reLaunch({
-      // //      url: '../phoneNumber/phoneNumber',
-      // //    });
-      // //   }
-      // // })
+     
       const token = wx.getStorageInfoSync().keys;
       if (!token) {
         this.setData({

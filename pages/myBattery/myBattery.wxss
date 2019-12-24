@@ -9,6 +9,15 @@
   width: 100%;
   border-radius: 0;
 }
+.noList{
+  height: 70vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 45rpx;
+  font-weight: bold;
+}
 .batteryNull{
 
   font-size: 24rpx;
