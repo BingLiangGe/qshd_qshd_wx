@@ -5,7 +5,7 @@ const { request } = require('../utils/util');
 const api = {
   myCabinet:'/dms/app/cabinet/myCabinet',//站点列表
 
- 
+
   doors:'/dms/app/cabinet/doors',
   auto:'/dms/app/user/login/auto',
   login:'/dms/app/user/login',
@@ -22,7 +22,8 @@ const api = {
   acceptWarninghandle:'/dms/batteryWarning/acceptWarninghandle',//接受预警处理
   getWarningInfoDetail:'/dms/batteryWarning/getWarningInfoDetail',//获取单个预警详细
   updateNullBarCode: '/dms/app/dmsBattery/updateNullBarCode',
-
+  getCabinetLoginPassword: '/dms/device/cabinet/getCabinetLoginPassword',//申请密码
+    getCabinetLoginPasswordFinish:'/dms/device/cabinet/getCabinetLoginPasswordFinish'//巡检完成
 };
 
 const services = makeApi(api);

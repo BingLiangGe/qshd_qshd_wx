@@ -1,22 +1,11 @@
 // 选择型号，支付页面
-const {
-  getStore
-} = require('../../utils/getStore');
+const { getStoreToPage
+} = require('../../utils/pageUtil');
+const { wait, getBalance, urlToSno } = require('../../utils/util');
+const config = require('../../config');
+const app = getApp();
 const api = require('../../services/app');
 const imgs = require('../../assets/imgs');
-const {
-  wait,
-  getBalance,
-  urlToSno,
-  buttonClicked
-} = require('../../utils/util');
-const {
-  extendsPage,
-  getStoreToPage
-} = require('../../utils/pageUtil');
-const config = require('../../config');
-const getProps = getStore('app.user', 'app.wallets');
-const app = getApp();
 const paytype = 1;
 
 function formatDate(nows) {
@@ -71,6 +60,7 @@ getStoreToPage({
       },
       {
         name: '申请密码',
+        url: '/pages/nextPassWord/nextPassWord',
         icon: imgs.key,
         code: '4'
       },
@@ -436,8 +426,34 @@ this.setData({
     })
     if(code==1||code==2){
       that.scanPlay();
+      return;
     }
-  },
+    if(code==4){
+      // wx.navigateTo({
+      //   url: '../nextPassWord/nextPassWord',
+      // })
+      this.props.dispatch({
+        type: 'lease/nextPassWord',
+        callback: (response) => {
+          console.log(response)
+          if (response) {
+            wx.reLaunch({
+              url: '../nextPassWord/nextPassWord',
+            })
+          } else {
+            console.log('支付失败')
+          }
+        }
+      });
+      return;
+    }
+      },
+      //code 4
+    nextPassWord(){
+    this.getProps
+      
+
+    } , 
   //code 1  取电池
   scanPlay(){
     const slectCode = this.data.slectCode;
@@ -559,10 +575,12 @@ this.setData({
 
   },
   onShow() {
+   console.log(this)
    console.log(23123);
 
    },
 
 },
 
+ 'app.user',
 );

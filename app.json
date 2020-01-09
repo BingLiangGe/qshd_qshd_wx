@@ -1,7 +1,10 @@
 {
   "pages": [
-      "pages/myInfo/myInfo",
+    "pages/myInfo/myInfo",
+      "pages/nextPassWord/nextPassWord",
+      
       "pages/siteDetail/siteDetail",
+    
  
     "pages/myBattery/myBattery",
     "pages/warnNotic/warnNotic",

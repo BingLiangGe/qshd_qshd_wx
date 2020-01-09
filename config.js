@@ -4,7 +4,7 @@
 
 const config = {
 	name: 'BD运营管理',
-	version: 'v1.1.7',
+	version: 'v1.2.1',
   appid:'wxe88e6dd388e18b59',
   // imgUrl:'https://dms.qishilidian.com/static/',
   imgUrl: 'https://dms.qishiyidian.com/static/',

@@ -33,7 +33,9 @@ module.exports = extend({
 		paySuccess: false,
 		order: void 0,
 		deviceDetail: null,
-	
+    nextpassword:'',//下发的密码
+    operationRecordId:'',//返回的ID
+    getDetailSno:'',
 		message: '',
 		code: 0
 	},
@@ -114,6 +116,39 @@ module.exports = extend({
 				wx.hideLoading();
 			}
 		},
+    *nextPassWord({ url,callback }, { put }){
+      if (!url) {
+        try {
+          url = yield call(sdk.scanQRCode);
+        } catch (error) {
+          wx.hideLoading();
+          return;
+        }
+      }
+      const sno = urlToSno(url);
+      console.log(sno)
+      const nextPassword = yield call(appApi.getCabinetLoginPassword,  sno );
+      console.log(nextPassword)
+      yield put({ type: 'set', getDetailSno: sno });
+     
+      yield put({ type: 'set', nextpassword: nextPassword.password });
+      yield put({ type: 'set', operationRecordId: nextPassword.operationRecordId });
+      callback(111)
+
+    },
+    *queryCompleted({ init},{put}){
+      const { app, lease: { getDetailSno, operationRecordId } } = yield select(s => s);
+      
+     
+      try {
+        const getFinish = yield call(appApi.getCabinetLoginPasswordFinish, {sno: getDetailSno, operationRecordId: operationRecordId});
+        console.log(getFinish)
+        wx.reLaunch({
+          url: '../myInfo/myInfo',
+        })
+      } catch (error) {
+      }
+    },
       
     *colBattery({ url }, { put }){
       if (!url) {
@@ -265,8 +300,9 @@ module.exports = extend({
       yield call(wait, 3000);
 
       if (count > 20) {
+        yield put({ type: 'set', message: '超时结束', code: null });
+        yield call(wait, 3000);
         yield put({ type: 'set', message: null, code: null });
-        wx.showModal({   title: '超时结束',  content: '',  })
         count = 0;
         return;
       }
