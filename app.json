@@ -1,9 +1,15 @@
 {
   "pages": [
     "pages/myInfo/myInfo",
+    "pages/jobDetail/jobDetail",
+   
+    "pages/workWarn/workWarn",
       "pages/nextPassWord/nextPassWord",
+      "pages/selectPeople/selectPeople",
+      "pages/comment/comment",
       
       "pages/siteDetail/siteDetail",
+     
     
  
     "pages/myBattery/myBattery",

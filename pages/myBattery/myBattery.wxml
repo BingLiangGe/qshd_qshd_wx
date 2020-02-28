@@ -3,6 +3,15 @@
     <text decode='true'>{{total}}</text>
   </view>
 </view>
+
+
+
+<view class='topTabSwiper'>
+    <view class='tab  {{batteryStatus == 1 ? "tabBorer" : ""}}'  data-current = "1" bindtap='checkCurrent'>补充电池{{repairNumber}}</view>
+    <view class='tab  {{batteryStatus == 2 ? "tabBorer" : ""}}'  data-current = "2" bindtap='checkCurrent'>返修电池{{receiveNumber}}</view>
+
+</view>
+
 <view class='content' wx:if='{{list.length}}'>
   <block wx:for="{{list}}">
     <view class='list'  >

@@ -1,0 +1,90 @@
+
+.tab{float: left; width:25%;margin-left:30rpx;text-align: center;padding: 25rpx 10rpx;border: 1px solid #ccc;background-color: #ccc }
+.topTabSwiper{ zoom: 1;margin-top: 10rpx;}
+.topTabSwiper:after{content: ""; clear: both;display: block;}
+.tabBorer{border: 1px solid #ccc; color:red;background-color: black}
+.content{
+margin-top: 30rpx;
+display: flex;
+align-items: center;
+
+flex-direction: column;
+}
+.list{
+  
+
+  width: 91vw;
+  min-height: 300rpx;
+  border: 1px solid #ccc;
+
+}
+.list_title{
+  font-weight: bold;
+  font-size: 32rpx;
+  margin-top: 15rpx;
+  margin-bottom:15rpx;
+}
+.list_content{
+  word-wrap:break-word;
+  text-indent:50rpx;
+}
+.list_detail{
+  margin-left: 30rpx;
+  margin-bottom: 15rpx;
+}
+.list_detail_name{
+  padding-right: 15rpx;
+  
+}
+.list_detail_date{
+padding-right: 100rpx;
+}
+.list_equipment{
+  padding-left: 20rpx;
+  padding-top: 10rpx;
+  padding-bottom: 20rpx;
+}
+.weui-search-bar {
+  position: relative;
+  padding: 8px 10px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  box-sizing: border-box;
+  background-color: #EFEFF4;
+  border-top: 1rpx solid #D7D6DC;
+  border-bottom: 1rpx solid #D7D6DC;
+}
+.weui-icon-search_in-box {
+  position: absolute;
+  left: 10px;
+  top: 7px;
+}
+.weui-search-bar__form {
+  position: relative;
+  -webkit-box-flex: 1;
+  -webkit-flex: auto;
+          flex: auto;
+  border-radius: 5px;
+  background: #FFFFFF;
+  border: 1rpx solid #E6E6EA;
+}
+.weui-search-bar__box {
+  position: relative;
+  padding-left: 30px;
+  padding-right: 30px;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1;
+}
+.weui-search-bar__input {
+  height: 28px;
+  line-height: 28px;
+  font-size: 14px;
+}
+.weui-search-bar__cancel-btn {
+  margin-left: 10px;
+  line-height: 28px;
+  color: #09BB07;
+  white-space: nowrap;
+}

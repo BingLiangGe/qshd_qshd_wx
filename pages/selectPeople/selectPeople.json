@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "选择接收人",
+  "usingComponents": {
+    "modal": "../../components/modal/modal"
+  }
+}

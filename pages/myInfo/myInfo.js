@@ -577,7 +577,7 @@ this.setData({
   onShow() {
    console.log(this)
    console.log(23123);
-
+    this.autoPlay();
    },
 
 },

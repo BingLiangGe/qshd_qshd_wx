@@ -23,7 +23,8 @@ const api = {
   getWarningInfoDetail:'/dms/batteryWarning/getWarningInfoDetail',//获取单个预警详细
   updateNullBarCode: '/dms/app/dmsBattery/updateNullBarCode',
   getCabinetLoginPassword: '/dms/device/cabinet/getCabinetLoginPassword',//申请密码
-    getCabinetLoginPasswordFinish:'/dms/device/cabinet/getCabinetLoginPasswordFinish'//巡检完成
+    getCabinetLoginPasswordFinish:'/dms/device/cabinet/getCabinetLoginPasswordFinish',//巡检完成
+   myallbattery:'/dms/app/dmsBattery/myallbattery' ,
 };
 
 const services = makeApi(api);

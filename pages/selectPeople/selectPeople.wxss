@@ -1,0 +1,9 @@
+/* pages/selectPeople/selectPeople.wxss */
+.radio-group{
+  display: flex;
+  flex-direction: column;
+}
+.radio{
+  padding-left: 30rpx;
+  padding-top:50rpx;
+}

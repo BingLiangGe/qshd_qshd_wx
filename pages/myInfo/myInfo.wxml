@@ -20,6 +20,11 @@
 
 
   <view class='list'>
+      <view class='li' bindtap="navigate" data-url="../workWarn/workWarn">
+      <view class='liTitle'>工单预警</view>
+      <view class='num' wx:if="{{total}}">{{total}}</view>
+      <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
+    </view>
     <view class='li' bindtap="navigate" data-url="../warnNotic/warnNotic">
       <view class='liTitle'>预警通知</view>
       <view class='num' wx:if="{{total}}">{{total}}</view>

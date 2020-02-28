@@ -1,0 +1,86 @@
+<view class="content">
+  <view class="job_number">
+    {工单编号}
+    <view class="job_changeOrder" bindtap="navigate" data-url="../selectPeople/selectPeople">转单</view>
+
+  </view>
+
+  <view class="job_title">
+    <view style="flex:1" class="job_title_degree">{紧急}</view>
+    <view style="flex:4;">换电柜长时间离线需要更换wifi-模块</view>
+    <view class="color_red" style="flex:1">解决中</view>
+  </view>
+  <view>
+    <text class="job_founder">周拉拉</text>
+    <text class="job_date">创建于2020-02-10 21:00:01</text>
+    <text>期望：12小时</text>
+  </view>
+  <view class="job_detail">这是一个备注评论这是一个备注评论这是一个备注评论这是一个备注评论这是一个备注评论</view>
+  <view class="job_other">
+    <view class="job_other_title">关联设备</view>
+    <view class="job_other_info">{设备sn码}</view>
+  </view>
+  <view class="job_other">
+    <view class="job_other_title">位置信息</view>
+    <view class="job_other_info">{所在城市}{站名}{单元仓编号}</view>
+  </view>
+  <view class="job_other">
+    <view class="job_other_title">工单类型</view>
+    <view class="job_other_info">换电柜售后</view>
+  </view>
+  <view class="job_others">
+    <view class="job_other_title">工单评分</view>
+    <view class="job_other_info">4</view>
+  </view>
+  <view class="job_other">
+    <view class="job_other_title">接受时间</view>
+    <view class="job_other_info">{date}</view>
+  </view>
+  <view class="job_other">
+    <view class="job_other_title">工单解决时间</view>
+    <view class="job_other_info">这是个列子信息</view>
+  </view>
+  <view class="job_others">
+    <view class="job_other_title">处理时长</view>
+    <view class="job_other_info">这是个列子信息</view>
+  </view>
+   <view class="job_others"  bindtap="navigate" data-url="../comment/comment">
+    <view class="job_other_title">备注评论<view class="circle"></view></view>
+    <view class="job_other_info">4</view>
+  </view>
+
+  <view class="job_other" wx:if="{{reason}}">
+    <view class="job_other_title">原因</view>
+    <view class="job_other_info">这是个列子信息</view>
+  </view>
+   <view class="job_other_reason" wx:if="{{!reason}}">
+    <view class="job_other_title">原因</view>
+    <textarea bindblur="bindTextAreaBlur" auto-height placeholder="" />
+  </view>
+     <view class="job_other_reason" wx:if="{{!reason}}">
+    <view class="job_other_title">处理结果</view>
+    <textarea bindblur="bindTextAreaBlur" auto-height placeholder="" />
+  </view>
+     <view class="job_other_reason" wx:if="{{!reason}}">
+    <view class="job_other_title">改善建议</view>
+    <textarea bindblur="bindTextAreaBlur" auto-height placeholder="" />
+  </view>
+  <view class="job_other">
+    <view class="job_other_title">处理结果</view>
+    <view class="job_other_info">这是个列子信息</view>
+  </view>
+  <view class="job_other">
+    <view class="job_other_title">改善建议</view>
+    <view class="job_other_info">这是个列子信息</view>
+  </view>
+  <view class="job_other">
+    <view class="job_other_title">备注评论</view>
+    <view class="job_other_info">这是个列子信息</view>
+  </view>
+  <view>
+    <view class="job_other_Enclosure">附件</view>
+    <view class="uploadImage"></view>
+  </view>
+
+
+</view>

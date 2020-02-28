@@ -1,0 +1,61 @@
+<wxs module="m">
+  module.exports.getImg = function(drawImg, imgs) {
+    if (drawImg === 1) {
+      return imgs.cj_oppo_icon;
+    } else if (drawImg === 2) {
+      return imgs.cj_vehicle_icon;
+    } else if (drawImg === 3) {
+      return imgs.cj_icon_headset;
+    } else if (drawImg == 4) {
+      return imgs.cj_battery_icon;
+    } else if (drawImg == 5) {
+      return imgs.cj_yy_icon;
+    } else {
+      return imgs.cj_battery_icon;
+    }
+  }
+</wxs>
+
+<view>
+   <view>
+        <view class="weui-search-bar">
+          <view class="weui-search-bar__form">
+            <!-- 搜索框 -->
+            <view class="weui-search-bar__box">
+              <icon class="weui-icon-search_in-box" type="search" size="14"></icon>
+              <input type="text" class="weui-search-bar__input" placeholder="请输入搜索内容" />
+            </view>
+          </view>
+          <!-- 搜索按钮,调用搜索查询方法 -->
+          <view class="weui-search-bar__cancel-btn" bindtap='方法名a'>搜索</view>
+        </view>
+      </view>
+  <view class='topTabSwiper'>
+    <view class='tab  {{batteryStatus == 1 ? "tabBorer" : ""}}' data-current="1" bindtap='checkCurrent'>解决中</view>
+    <view class='tab  {{batteryStatus == 2 ? "tabBorer" : ""}}' data-current="2" bindtap='checkCurrent'>已解决</view>
+    <view class='tab  {{batteryStatus == 3 ? "tabBorer" : ""}}' data-current="3" bindtap='checkCurrent'>返修电池{{receiveNumber}}</view>
+
+  </view>
+  <view class='content'>
+    <view>
+
+    </view>
+
+
+    <view class='list' bindtap="navigate" data-url="../jobDetail/jobDetail">
+
+      <view class="list_title">【紧急】这是一个工单标题</view>
+      <view class="list_detail">
+        <text class="list_detail_name">周拉拉</text>
+        <text class="list_detail_date">2020-10-10 9:34:56</text>
+        <text class="list_detail_jobtype">换电柜售后</text>
+      </view>
+      <view class="list_content">11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111</view>
+      <view class="list_equipment">{关联设备}</view>
+    </view>
+
+
+
+  </view>
+
+</view>
