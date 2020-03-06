@@ -1,0 +1,32 @@
+/* pages/getWarningInfoList/getWarningInfoList.wxss */
+.list{
+  width: 100vw;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid gray;
+}
+.list_Title{
+  padding-left: 20rpx;
+}
+.circle{
+  border-radius: 50%;
+  width: 50rpx;
+  height: 50rpx;
+  background-color: red;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24rpx;
+}
+.list_right{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.right_icon{
+  padding-left: 30rpx;
+  width: 32rpx;
+  height: 32rpx;
+}

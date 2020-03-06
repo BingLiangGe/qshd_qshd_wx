@@ -7,6 +7,15 @@
   border-radius: 50%;
   margin-right: 10rpx;
 }
+.textareaIcon{
+  height: 200rpx;
+  width: 100vw;
+}
+.submit{
+  border-radius: 0;
+  width: 100vw;
+  line-height: 100rpx;
+}
 .content{
   width: 100vw;
   padding-bottom: 250rpx;

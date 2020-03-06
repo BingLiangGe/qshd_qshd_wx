@@ -1,7 +1,12 @@
 {
   "pages": [
     "pages/myInfo/myInfo",
+    "pages/getWarningInfoList/getWarningInfoList",
+    "pages/workSubmit/workSubmit",
+    
     "pages/jobDetail/jobDetail",
+    "pages/commentSuccess/commentSuccess",
+   
    
     "pages/workWarn/workWarn",
       "pages/nextPassWord/nextPassWord",

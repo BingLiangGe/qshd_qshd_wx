@@ -20,16 +20,16 @@
 
 
   <view class='list'>
-      <view class='li' bindtap="navigate" data-url="../workWarn/workWarn">
+      <view class='li' bindtap="navigate" data-url="../getWarningInfoList/getWarningInfoList">
       <view class='liTitle'>工单预警</view>
       <view class='num' wx:if="{{total}}">{{total}}</view>
       <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
     </view>
-    <view class='li' bindtap="navigate" data-url="../warnNotic/warnNotic">
+    <!-- <view class='li' bindtap="navigate" data-url="../warnNotic/warnNotic">
       <view class='liTitle'>预警通知</view>
       <view class='num' wx:if="{{total}}">{{total}}</view>
       <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
-    </view>
+    </view> -->
       <view class='li' bindtap="navigate" data-url="../mySite/mySite">
       <view class='liTitle'>我的站点</view>
       <view class="li_negative">总共{{cabinetCount}}个站点</view>

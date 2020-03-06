@@ -5,6 +5,9 @@ const { request, paramsControl, cloneDeep, getData } = require('../utils/util');
 function checkCode(res) {
 	return res.code === '200';
 }
+function checkCodes(res) {
+  return res.code === '10000';
+}
 
 /**
  * 传入{key:url}结构的对象，构造一个service，替代原本的大量重复代码
@@ -49,6 +52,7 @@ function makeApi(paths) {
 			}
 			return request(url, opt).then(res => {
 				if (checkCode(res)) return res.data;
+        else if (checkCodes(res)) return res.data;
 				else if (res.code === '505') {
           getData('dispatch')({ type: 'app/loginCtrl' });
        

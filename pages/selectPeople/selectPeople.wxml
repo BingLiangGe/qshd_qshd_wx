@@ -1,4 +1,14 @@
 <radio-group class="radio-group" bindchange="radioChange">
   <label class="radio" wx:for="{{items}}">
-    <radio value="{{item.name}}" checked="{{item.checked}}" />{{item.value}} </label>
-</radio-group>：
+    <radio value="{{item.sysUserid}}" data-name="{{item.name}}" checked="{{item.checked}}" />{{item.name}} </label>
+</radio-group>
+<button class="selectPeo" bindtap="submitSelect">选择接收人</button>
+
+<modal title="BD运营管理" visible="{{isSelect}}" bindcancel="hideModal" bindsubmit="{{!buttonClicked?'dbocChange':''}}" submit="确定">
+  <view style="padding: 1em">
+    <view style="color:gray; font-size:32rpx;">请确认是否转单给{{selectId}}</view>
+    <!-- <view>
+      <small style="color:red; font-size:32rpx;">{{barCode}}</small>
+    </view> -->
+  </view>
+</modal>

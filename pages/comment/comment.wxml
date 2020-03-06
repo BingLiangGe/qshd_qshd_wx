@@ -1,29 +1,19 @@
 <view class="content">
+<block wx:for="{{list}}">
   <view class="comment_artcle">
     <view class="comment">
       <view class="circle"></view>
-      <view>{郑韬}-{2020.2.24 10:30:14}</view>
+      <view>{{item.remarkPeople}}---{{item.utime}}</view>
     </view>
-    <view class="c_artcle">Hooray! It's snowing! It's time to make a snowman.James runs out. He makes a big pile of snow. He puts a big snowball on top. He adds a scarf and a hat. He adds an orange for the nose. He adds coal for the eyes and buttons.In the evening, James opens
-      the door. What does he see? The snowman is moving! James invites him in. The snowman has never been inside a house. He says hello to the cat. He plays with paper towels.A moment later, the snowman takes James's hand and goes out.They go up, up,
-      up into the air! They are flying! What a wonderful night!The next morning, James jumps out of bed. He runs to the door.He wants to thank the snowman. But he's gone.</view>
+    <view class="c_artcle"> {{item.content}}</view>
 
   </view>
-  <view class="comment_artcle">
-    <view class="comment">
-      <view class="circle"></view>
-      <view>{郑韬}-{2020.2.24 10:30:14}</view>
-    </view>
-    <view class="c_artcle">Hooray! It's snowing! It's time to make a snowman.James runs out. He makes a big pile of snow. He puts a big snowball on top. He adds a scarf and a hat. He adds an orange for the nose. He adds coal for the eyes and buttons.In the evening, James opens
-      the door. What does he see? The snowman is moving! James invites him in. The snowman has never been inside a house. He says hello to the cat. He plays with paper towels.A moment later, the snowman takes James's hand and goes out.They go up, up,
-      up into the air! They are flying! What a wonderful night!The next morning, James jumps out of bed. He runs to the door.He wants to thank the snowman. But he's gone.</view>
-
-  </view>
-
+ 
+</block>
 
 </view>
 <view class="input_comment">
-  <textarea placeholder="请输入评论" type="text" fixed="true"></textarea>
-  <button>提交</button>
+  <textarea placeholder="请输入评论" type="text" fixed="true" bindblur="bindRemark"  class="textareaIcon"></textarea>
+  <button class="submit"  bindtap="adddocremark">提交</button>
 
 </view>

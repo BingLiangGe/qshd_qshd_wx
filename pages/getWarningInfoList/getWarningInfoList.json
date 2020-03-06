@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "工单预警",
+  "usingComponents": {
+    "modal": "../../components/modal/modal"
+  }
+}

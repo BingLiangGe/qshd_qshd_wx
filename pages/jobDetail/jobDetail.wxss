@@ -1,7 +1,19 @@
 /* pages/jobDetail/jobDetail.wxss */
 .content{
   padding-top:5rpx;
+  padding-bottom: 100rpx;
+  width: 95vw;
+  margin-left: 2.5vw;
+display: flex;
+flex-direction: column;
+justify-content: center;
+
+}
+.image_frame{
+  width: 150rpx;
   padding-left: 20rpx;
+  height: 150rpx;
+  padding-bottom: 30rpx;
 }
 page{
   background-color: white;
@@ -13,6 +25,10 @@ page{
   margin-bottom: 10rpx;
 align-items: center;
   
+}
+.job_expect{
+  width: 95vw;
+  padding-left: 10rpx;
 }
 .job_detail{
   padding-top: 10rpx;
@@ -49,7 +65,9 @@ align-items: center;
   padding-bottom: 20rpx;
 }
 .job_date{
+  width: 70vw;
   padding-right: 20rpx;
+  
 }
 .color_red{
   font-size:26rpx;
@@ -57,11 +75,23 @@ align-items: center;
   padding-left: 15rpx;
   color: red;
 }
+.color_green{
+    font-size:26rpx;
+  font-weight: normal;
+  padding-left: 15rpx;
+  color:green;
+}
+.color_green{
+    font-size:26rpx;
+  font-weight: normal;
+  padding-left: 15rpx;
+  color:gray;
+}
 .job_other{
   width: 95vw;
   display: flex;
   border-top: 1px solid #F2F2F2;
-  line-height: 100rpx;
+  line-height: 80rpx;
   border-bottom: 1px solid #F2F2F2;
 }
 .circle{
@@ -97,10 +127,12 @@ width: 95vw;
 }
 .job_other_info{
     width: 450rpx;
+    height: 100%;
     display: flex;
+    color: gray;
     justify-content: flex-end;
- 
-
+overflow: hidden;
+word-break:break-all;
 }
 .uploadImage{
   height: 100rpx;
@@ -112,4 +144,111 @@ width: 95vw;
   font-weight: bold;
   margin-top: 30rpx;
 
+}
+/* pages/upload/upload.wxss */
+.img{
+  display: inline-block;
+}
+ 
+.pic {
+float:left;
+position:relative;
+margin-right:9px;
+margin-bottom:9px;
+}
+.weui-uploader__img{
+  width:100rpx;
+height: 100rpx;
+}
+ 
+.delete-btn{
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+ 
+.weui-uploader{
+  
+  width: 95vw;
+ height: 130rpx;
+ 
+  display: flex;
+}
+ 
+ 
+.lineHeight {
+  width: 100%;
+  line-height: 80rpx;
+  border-bottom: 1px solid #ccc;
+  font-size: 30rpx;
+}
+.container {
+  padding: 0;
+  align-items: left;
+  padding-left: 15rpx;
+}
+.numberInfo {
+  font-size: 24rpx;
+  text-indent: 15rpx;
+  border-bottom: 1px solid #ccc;
+}
+ 
+/* .input {
+  display: inline-block;
+  border: 1px solid #ccc;
+  line-height: 80rpx;
+  vertical-align: middle;
+  margin-left: 11%;
+  width: 75%;
+} */
+.input,
+.input-7 ,
+.input-15{
+  margin-left: 7%;
+  display: inline-block;
+  /* border: 1px solid #ccc; */
+  line-height: 80rpx;
+  vertical-align: middle;
+  width: 75%;
+}
+.input{
+  margin-left: 11%;
+}
+ 
+button {
+  width: 100%;
+  margin-top: 30rpx;
+}
+.select{
+  margin-left: 7%;
+  color: #666;
+}
+ 
+.input-15{
+  margin-left:15%;
+}
+.upload-img{
+  width: 100rpx;
+  height: 100rpx;
+  margin-left: 15rpx;
+
+display: flex;
+justify-content: center;
+align-items: center;
+  border: 1px  solid gainsboro;
+}
+
+.upload-imgs{
+  width: 100rpx;
+  height: 100rpx;
+  margin-left: 15rpx;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+}
+.submit{
+  line-height: 100rpx;
+  background-color:#169CD5; 
 }

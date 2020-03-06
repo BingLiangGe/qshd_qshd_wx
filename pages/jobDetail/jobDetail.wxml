@@ -1,86 +1,152 @@
+<wxs module="m">
+  module.exports.getStatus = function(status) {
+    if (status == 0) {
+      return '解决中'
+    } else if (status == 1) {
+      return '已完成'
+    } else if (status == 2) {
+      return '已关闭'
+    }
+  }
+    module.exports.getStatusIcon = function(status) {
+    if (status == 0) {
+      return '解决中'
+    } else if (status == 1) {
+      return '已完成'
+    } else if (status == 2) {
+      return '已关闭'
+    }
+  }
+  module.exports.workType = function(status) {
+    if (status == 1) {
+      return '柜子'
+    } else if (status == 2) {
+      return '电池'
+    } else if (status == 3) {
+      return '订单'
+    }
+  }
+</wxs>
+
+
 <view class="content">
   <view class="job_number">
-    {工单编号}
-    <view class="job_changeOrder" bindtap="navigate" data-url="../selectPeople/selectPeople">转单</view>
+    工单编号:{{list.id}}
+    <view class="job_changeOrder" bindtap="navgateSlectPeo" wx:if="{{list.status==0}}" >转单</view>
 
   </view>
 
   <view class="job_title">
     <view style="flex:1" class="job_title_degree">{紧急}</view>
-    <view style="flex:4;">换电柜长时间离线需要更换wifi-模块</view>
-    <view class="color_red" style="flex:1">解决中</view>
+    <view style="flex:4; overflow: hidden;">{{list.title}}</view>
+    <view class="color_red" style="flex:1" wx:if="{{list.status==0}}">{{m.getStatus(list.status)}}</view>
+    <view class="color_green" style="flex:1" wx:if="{{list.status==1}}">{{m.getStatus(list.status)}}</view>
+    <view class="color_gray" style="flex:1" wx:if="{{list.status==2}}">{{m.getStatus(list.status)}}</view>
   </view>
-  <view>
-    <text class="job_founder">周拉拉</text>
-    <text class="job_date">创建于2020-02-10 21:00:01</text>
-    <text>期望：12小时</text>
+  <view class="job_expect">
+    <text class="job_founder">{{list.createPeopleName}}</text>
+    <text class="job_date">创建于{{list.ctime}}</text>
+    <view style="padding-left: 20rpx;">期望：{{list.expectedTime}}小时</view>
   </view>
-  <view class="job_detail">这是一个备注评论这是一个备注评论这是一个备注评论这是一个备注评论这是一个备注评论</view>
+  <view class="job_detail">{{list.docDescribe}}</view>
   <view class="job_other">
     <view class="job_other_title">关联设备</view>
-    <view class="job_other_info">{设备sn码}</view>
+    <view class="job_other_info">{{typeList.name}}{{typeList.sno}}</view>
   </view>
+
   <view class="job_other">
     <view class="job_other_title">位置信息</view>
-    <view class="job_other_info">{所在城市}{站名}{单元仓编号}</view>
+    <view class="job_other_info">{{typeList.city}}{{typeList.area}}</view>
   </view>
   <view class="job_other">
     <view class="job_other_title">工单类型</view>
-    <view class="job_other_info">换电柜售后</view>
+    <view class="job_other_info">{{m.workType(productType)}}</view>
   </view>
-  <view class="job_others">
+   <view class="job_other" wx:if="{{productType==2}}">
+    <view class="job_other_title">电池位置</view>
+    <view class="job_other_info">{{typeList.name}}{{typeList.sno}}{{typeList.door}}号门</view>
+  </view>
+ <view class="job_others"  wx:if="{{list.status==1}}">
     <view class="job_other_title">工单评分</view>
     <view class="job_other_info">4</view>
-  </view>
+  </view> 
   <view class="job_other">
     <view class="job_other_title">接受时间</view>
-    <view class="job_other_info">{date}</view>
+    <view class="job_other_info">{{typeList.ctime}}</view>
   </view>
-  <view class="job_other">
+  <view class="job_other" wx:if="{{list.status !==0}}" >
     <view class="job_other_title">工单解决时间</view>
-    <view class="job_other_info">这是个列子信息</view>
+    <view class="job_other_info">{{list.settlingTime}}</view>
   </view>
   <view class="job_others">
     <view class="job_other_title">处理时长</view>
-    <view class="job_other_info">这是个列子信息</view>
+    <view class="job_other_info">{{typeList.timeConsum?typeList.timeConsum:null}}</view>
   </view>
-   <view class="job_others"  bindtap="navigate" data-url="../comment/comment">
-    <view class="job_other_title">备注评论<view class="circle"></view></view>
-    <view class="job_other_info">4</view>
+  <view class="job_others" bindtap="navigateComment">
+    <view class="job_other_title">备注评论
+      <view class="circle"></view>
+    </view>
+    <view class="job_other_info">{{notLookCount}}</view>
   </view>
 
-  <view class="job_other" wx:if="{{reason}}">
+  <view class="job_other" wx:if="{{list.status==0}}">
     <view class="job_other_title">原因</view>
-    <view class="job_other_info">这是个列子信息</view>
+    <!-- <view class="job_other_info">{{list.reason}}</view> -->
+     <textarea bindblur="bindReason" auto-height placeholder="" />
   </view>
-   <view class="job_other_reason" wx:if="{{!reason}}">
-    <view class="job_other_title">原因</view>
-    <textarea bindblur="bindTextAreaBlur" auto-height placeholder="" />
-  </view>
-     <view class="job_other_reason" wx:if="{{!reason}}">
+ 
+  <view class="job_other_reason" wx:if="{{list.status==0}}">
     <view class="job_other_title">处理结果</view>
-    <textarea bindblur="bindTextAreaBlur" auto-height placeholder="" />
+   <textarea bindblur="bindResult" auto-height placeholder="" />
   </view>
-     <view class="job_other_reason" wx:if="{{!reason}}">
+  <view class="job_other_reason" wx:if="{{list.status==0}}">
     <view class="job_other_title">改善建议</view>
+     <!-- <view class="job_other_info"><text>{{list.opinion}}11111111111111111111111111111111111111111111111</text></view> -->
     <textarea bindblur="bindTextAreaBlur" auto-height placeholder="" />
   </view>
-  <view class="job_other">
+
+  <view class="job_other" wx:if="{{list.status==1}}">
     <view class="job_other_title">处理结果</view>
-    <view class="job_other_info">这是个列子信息</view>
+    <view class="job_other_info">{{list.procesResult}}</view>
   </view>
-  <view class="job_other">
+  <view class="job_other" wx:if="{{list.status==1}}">
     <view class="job_other_title">改善建议</view>
-    <view class="job_other_info">这是个列子信息</view>
+    <view class="job_other_info"><text>{{list.opinion}}11111111111111111111111111111111111111111111111</text></view>
   </view>
-  <view class="job_other">
+  <view class="job_other" wx:if="{{list.status==1}}">
     <view class="job_other_title">备注评论</view>
     <view class="job_other_info">这是个列子信息</view>
   </view>
-  <view>
+  <view   wx:if="{{list.status!==0}}">
     <view class="job_other_Enclosure">附件</view>
-    <view class="uploadImage"></view>
+    <view class="uploadImage">
+    <block wx:for="{{images}}">
+    
+        <image class="image_frame" src="{{item.imgUrl}}" mode="aspectFill">  
+</image> 
+    </block>
+    
+    </view> 
+  </view>
+  <!--用户上传图片 -->
+
+  <view class="weui-uploader" wx:if="{{list.status!==1&&list.status!==2}}">
+    <view class="img-v weui-uploader__bd">
+      <view class='pic' wx:for="{{images}}" wx:for-item="item" wx:key="*this">
+        <image class='weui-uploader__img' src="{{item}}" data-index="{{index}}" mode="aspectFill">
+
+          <icon type='cancel' class="delete-btn" data-index="{{index}}" catchtap="deleteImg"></icon>
+        </image>
+      </view>
+
+
+      <view class="weui-uploader__input-box pic" bindtap="chooseImg"> </view>
+    </view>
+    <view class="upload-img" bindtap="chooseImg" type='primary'>拍照 </view>
+     <!-- <view class="upload-img"  bindtap="upload" type='primary'>上传</view> -->
+     <image  class="upload-imgs" src="{{imgs.upload}}" bindtap="uploadPhoto"></image>
   </view>
 
+  <button  class="submit" bindtap="proComplete" wx:if="{{list.status==0}}" >处理完成</button>
 
 </view>

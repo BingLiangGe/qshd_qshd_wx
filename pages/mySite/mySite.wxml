@@ -15,7 +15,7 @@
 
 
 
-  <scroll-view style="height:70vh" wx:if="{{siteList.length}}">
+  <scroll-view  wx:if="{{siteList.length}}">
   <block wx:for="{{siteList}}" wx:key="ss" >
     <view class="site_info flex flex_direction " >
       <view class="flex  margin_top_12 margin_bottom_12 margin_left_12 ">

@@ -95,10 +95,16 @@ const imgs = {
 };
 
 const locImgs = {
+  right_icon:'right_icon.png',
 	homeTabImg:'home_tab_img.png',
   iconArrowRight: 'icon_arrow_right.png',
   my_wallet_img:'my_wallet_img.png',
-  via:'via.png'
+  via:'via.png',
+  medium_risk:'medium_risk.png',
+  low_risk:'low_risk.png',
+  big_high_icon:'big_high_icon.png',
+  high_risk: 'high_risk.png',
+  upload:'upload.png'
 
 };
 

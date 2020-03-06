@@ -7,3 +7,8 @@
   padding-left: 30rpx;
   padding-top:50rpx;
 }
+.selectPeo{
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}

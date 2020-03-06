@@ -4,8 +4,15 @@ const { request } = require('../utils/util');
 
 const api = {
   myCabinet:'/dms/app/cabinet/myCabinet',//站点列表
-
-
+  userlist:'/dbdoc/userlist', 
+  page:'/dbdoc/page',  //工单分页 
+  adddocremark: '/dbdoc/adddocremark',//工单评论
+  notlook:'/dbdoc/notlook',//工单目录
+  workDetail:'/dbdoc/detail', //工单详情
+  workEnd: '/dbdoc/end',//工单完成
+  workRemark:'/dbdoc/remark', //工单备注
+  dbocChange:'/dbdoc/change',//转单
+  workUpload:"/dbdoc/upload",//上传
   doors:'/dms/app/cabinet/doors',
   auto:'/dms/app/user/login/auto',
   login:'/dms/app/user/login',
@@ -26,7 +33,11 @@ const api = {
     getCabinetLoginPasswordFinish:'/dms/device/cabinet/getCabinetLoginPasswordFinish',//巡检完成
    myallbattery:'/dms/app/dmsBattery/myallbattery' ,
 };
+const apiWork={
+
+}
 
 const services = makeApi(api);
+
 
 module.exports = services;
