@@ -6,7 +6,7 @@ const config = require('../../config');
 const app = getApp();
 const api = require('../../services/app');
 const imgs = require('../../assets/imgs');
-
+const WxParse = require('../../wxParse/wxParse.js');
 
 getStoreToPage({
   data: {
@@ -189,6 +189,9 @@ getStoreToPage({
         
         })
       }
+      const article = res.doc.docDescribe;
+      console.log(article)
+      WxParse.wxParse('article', 'html', article, that, 5);
      
       that.setData({
         list:res.doc,

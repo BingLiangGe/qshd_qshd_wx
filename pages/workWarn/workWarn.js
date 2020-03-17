@@ -33,7 +33,7 @@ getStoreToPage({
       const mobile = wx.getStorageSync('mobile');
       const pageNum = this.data.pageNum;
       const pages = this.data.pages;
-      const status =this.data.batteryStatus;
+      const status = Number(this.data.batteryStatus);
       const data = {
         current: pageNum,
         query: {
