@@ -30,7 +30,9 @@ getStoreToPage({
     api.adddocremark({ id, remark,remarkPeople,remarkUserId}).then(res => {
       console.log(res);
       app.alert('评论成功')
-    
+    wx.reLaunch({
+      url: '../workWarn/workWarn',
+    })
 
     
     }).catch(

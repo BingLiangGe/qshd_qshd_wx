@@ -5,7 +5,7 @@
       <text class="list_Title">设备预警 </text>
     </view>
     <view style="flex:1" class="list_right">
-      <view class="circle">{{notLookWarningCount}}</view>
+      <view class="circle" wx:if="{{notLookWarningCount>0}}">{{notLookWarningCount}}</view>
       <image src="{{imgs.right_icon}}" class="right_icon" />
     </view>
   </view>
@@ -14,7 +14,7 @@
       <text class="list_Title">我的工单 </text>
     </view>
     <view style="flex:1" class="list_right">
-      <view class="circle">{{notLookUnsolvedDocCount}}</view>
+      <view class="circle" wx:if="{{notLookUnsolvedDocCount>0}}">{{notLookUnsolvedDocCount}}</view>
       <image src="{{imgs.right_icon}}" class="right_icon" />
     </view>
   </view>

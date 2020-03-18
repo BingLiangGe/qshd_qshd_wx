@@ -80,7 +80,7 @@
   </view>  -->
   <view class="job_other">
     <view class="job_other_title">接受时间</view>
-    <view class="job_other_info">{{typeList.ctime}}</view>
+    <view class="job_other_info">{{list.ctime}}</view>
   </view>
   <view class="job_other" wx:if="{{list.status !==0}}" >
     <view class="job_other_title">工单解决时间</view>
