@@ -149,8 +149,8 @@ getStoreToPage({
       // })
     })
 
+    console.log(fileName.constructor === Array)
     console.log(fileName)
-
     
   
     api.workUpload({ docId, fileName}).then(res => {
@@ -172,23 +172,37 @@ getStoreToPage({
   },
   workDetail(detailId){
     var that=this;
-    /** 产品类型 1 柜子 2  电池   3  订单   （1,2对应detail；3对应docOrderDetail） private Integer productType;*/
+    /** 产品类型 0 柜子 1 电池   2  订单   （1,2对应detail；3对应docOrderDetail） private Integer productType;*/
 
     api.workDetail( detailId ).then(res => {
       const {productType}=res;
       console.log(res.productType)
-      if (productType==1||productType==2){
+      console.log(res.detail)
+      if (!res.detail){
         that.setData({
-          typeList: res.detail,
-       
+          typeList: res.docOrderDetail,
+
+
         })
       }else{
         that.setData({
-          typeList: res.docOrderDetail,
-         
-        
+          typeList: res.detail,
+
+
         })
       }
+      // if (productType == 1  || productType == 0){
+      //   that.setData({
+      //     typeList: res.detail,
+       
+      //   })
+      // }else{
+      //   that.setData({
+      //     typeList: res.docOrderDetail,
+         
+        
+      //   })
+      // }
       const article = res.doc.docDescribe;
       console.log(article)
       WxParse.wxParse('article', 'html', article, that, 5);

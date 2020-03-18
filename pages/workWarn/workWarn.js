@@ -10,11 +10,13 @@ const config = require('../../config');
 const app = getApp();
 const api = require('../../services/app');
 const imgs = require('../../assets/imgs');
-
+const WxParse = require('../../wxParse/wxParse.js');
 
 getStoreToPage({
     data: {
       batteryStatus: 0,
+      notLookProcessedDocCount:'',
+      notLookUnsolvedDocCount:'',
       list: [],
       pages: 1,
       pageNum: 1,
@@ -51,6 +53,10 @@ getStoreToPage({
           for (let i in records) {
             let o = {};
             o = records[i];
+            console.log(records[i].docDescribe);
+            const article = records[i].docDescribe;
+            console.log(article)
+            WxParse.wxParse('article', 'html', article, this, 5);
             arr.push(o)
           }
           list = this.data.list.concat(arr)
@@ -76,6 +82,21 @@ getStoreToPage({
     this.workPage();
 
   },
+  notlook() {
+
+    const mobile = wx.getStorageSync('mobile');
+    api.notlook(mobile).then(res => {
+      console.log(res)
+      this.setData({
+        notLookProcessedDocCount: res.notLookProcessedDocCount ?res.notLookProcessedDocCount:0,
+        notLookUnsolvedDocCount: res.notLookUnsolvedDocCount
+      })
+
+
+    }).catch(err => {
+
+    });
+  },
     checkCurrent(e) {
 
       const that = this;
@@ -98,6 +119,9 @@ getStoreToPage({
         )
 
       }
+    },
+    onShow(){
+      this.notlook();
     },
 
 

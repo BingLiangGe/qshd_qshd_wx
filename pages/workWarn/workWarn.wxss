@@ -1,23 +1,62 @@
-
-.tab{float: left; width:25%;color:black;margin-left:30rpx;text-align: center;padding: 25rpx 10rpx;border: 1px solid #ccc;background-color: #F8F8FF }
-.topTabSwiper{ zoom: 1;margin-top: 10rpx;}
-.topTabSwiper:after{content: ""; clear: both;display: block;}
-.tabBorer{border: 1px solid #ccc; color:red;background-color: white}
-.content{
-margin-top: 30rpx;
-display: flex;
-align-items: center;
-color: gray;
-
-flex-direction: column;
+.tab {
+  float: left;
+  width: 25%;
+  color: black;
+  margin-left: 30rpx;
+  text-align: center;
+  padding: 25rpx 10rpx;
+  border: 1px solid #ccc;
+  background-color: #f8f8ff;
+  display: flex;
+  justify-content: center;
 }
-.list_image{
+
+.topTabSwiper {
+  zoom: 1;
+  margin-top: 10rpx;
+}
+
+.topTabSwiper:after {
+  content: "";
+  clear: both;
+  display: block;
+}
+
+.tabBorer {
+  border: 1px solid #ccc;
+  color: red;
+  background-color: white;
+}
+
+.content {
+  margin-top: 30rpx;
+  display: flex;
+  align-items: center;
+  color: gray;
+  flex-direction: column;
+}
+
+.circle {
+  margin-left: 4rpx;
+  margin-top: 10rpx;
+  border-radius: 50%;
+  background-color: red;
+  color: white;
+  display: flex;
+  width: 20rpx;
+  height: 20rpx;
+  justify-content: center;
+  align-items: center;
+}
+
+.list_image {
   width: 60rpx;
   margin-left: 20rpx;
   margin-right: 10rpx;
   height: 60rpx;
 }
-.contentNull{
+
+.contentNull {
   height: 70vw;
   width: 100vw;
   display: flex;
@@ -26,52 +65,69 @@ flex-direction: column;
   font-weight: bold;
   font-size: 45rpx;
 }
-.list{
-  
 
+.list {
   width: 91vw;
   min-height: 300rpx;
   border: 1px solid #ccc;
   margin-bottom: 30rpx;
-
 }
-.list_title{
+
+.list_title {
   font-weight: bold;
   font-size: 32rpx;
   margin-top: 15rpx;
-  margin-bottom:15rpx;
+  margin-bottom: 15rpx;
   display: flex;
- align-items: center;
+  align-items: center;
 }
-.list_content{
-  word-wrap:break-word;
-  text-indent:50rpx;
+
+.list_content {
+  word-wrap: break-word;
+  text-indent: 50rpx;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
-.list_detail{
-  color:gray;
+
+.list_detail {
+  color: gray;
   margin-left: 30rpx;
   margin-bottom: 15rpx;
+  display: flex;
+  align-items: center;
+ 
+  
 }
-.list_detail_name{
+.list_detail_jobtype{
+  margin-right: 30rpx;
+  margin-left: 10rpx;
+}
+.list_detail_title{
+  margin-right: 10rpx;
+}
+
+.list_detail_name {
   margin-right: 15rpx;
   display: inline-block;
   border: 1px solid green;
-  color:red;
+  color: red;
   font-size: 24rpx;
   padding-left: 20rpx;
   padding-bottom: 10rpx;
   padding-top: 10rpx;
   padding-right: 20rpx;
-  
 }
-.list_detail_date{
-padding-right: 100rpx;
+
+.list_detail_date {
+  padding-right: 100rpx;
 }
-.list_equipment{
+
+.list_equipment {
   padding-left: 48rpx;
   padding-top: 10rpx;
   padding-bottom: 20rpx;
 }
+
 .weui-search-bar {
   position: relative;
   padding: 8px 10px;
@@ -79,24 +135,27 @@ padding-right: 100rpx;
   display: -webkit-flex;
   display: flex;
   box-sizing: border-box;
-  background-color: #EFEFF4;
-  border-top: 1rpx solid #D7D6DC;
-  border-bottom: 1rpx solid #D7D6DC;
+  background-color: #efeff4;
+  border-top: 1rpx solid #d7d6dc;
+  border-bottom: 1rpx solid #d7d6dc;
 }
+
 .weui-icon-search_in-box {
   position: absolute;
   left: 10px;
   top: 7px;
 }
+
 .weui-search-bar__form {
   position: relative;
   -webkit-box-flex: 1;
   -webkit-flex: auto;
-          flex: auto;
+  flex: auto;
   border-radius: 5px;
-  background: #FFFFFF;
-  border: 1rpx solid #E6E6EA;
+  background: #fff;
+  border: 1rpx solid #e6e6ea;
 }
+
 .weui-search-bar__box {
   position: relative;
   padding-left: 30px;
@@ -105,14 +164,16 @@ padding-right: 100rpx;
   box-sizing: border-box;
   z-index: 1;
 }
+
 .weui-search-bar__input {
   height: 28px;
   line-height: 28px;
   font-size: 14px;
 }
+
 .weui-search-bar__cancel-btn {
   margin-left: 10px;
   line-height: 28px;
-  color: #09BB07;
+  color: #09bb07;
   white-space: nowrap;
 }

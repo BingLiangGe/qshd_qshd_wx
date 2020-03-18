@@ -20,12 +20,15 @@
     }
   }
   module.exports.workType = function(status) {
-    if (status == 1) {
+    if (status == 0) {
       return '柜子'
-    } else if (status == 2) {
+    } else if (status == 1) {
       return '电池'
-    } else if (status == 3) {
+    } else if (status == 2) {
       return '订单'
+    }else{
+ return '其他'
+
     }
   }
 </wxs>
@@ -59,9 +62,9 @@
     <view class="job_other_info">{{typeList.name}}{{typeList.sno}}</view>
   </view>
 
-  <view class="job_other">
+  <view class="job_other" wx:if="{{typeList.name}}">
     <view class="job_other_title">位置信息</view>
-    <view class="job_other_info">{{typeList.city}}{{typeList.area}}</view>
+    <view class="job_other_info">{{typeList.city}}{{typeList.area}}{{typeList.name}}</view>
   </view>
   <view class="job_other">
     <view class="job_other_title">工单类型</view>
@@ -71,10 +74,10 @@
     <view class="job_other_title">电池位置</view>
     <view class="job_other_info">{{typeList.name}}{{typeList.sno}}{{typeList.door}}号门</view>
   </view>
- <view class="job_others"  wx:if="{{list.status==1}}">
+ <!-- <view class="job_others"  wx:if="{{list.status==1}}">
     <view class="job_other_title">工单评分</view>
     <view class="job_other_info">4</view>
-  </view> 
+  </view>  -->
   <view class="job_other">
     <view class="job_other_title">接受时间</view>
     <view class="job_other_info">{{typeList.ctime}}</view>
@@ -85,7 +88,7 @@
   </view>
   <view class="job_others">
     <view class="job_other_title">处理时长</view>
-    <view class="job_other_info">{{typeList.timeConsum?typeList.timeConsum:null}}</view>
+    <view class="job_other_info">{{list.timeConsum?list.timeConsum:'无处理时间'}}</view>
   </view>
   <view class="job_others" bindtap="navigateComment">
     <view class="job_other_title">备注评论
@@ -118,10 +121,10 @@
     <view class="job_other_title">改善建议</view>
     <view class="job_other_info"><text>{{list.opinion}}11111111111111111111111111111111111111111111111</text></view>
   </view>
-  <view class="job_other" wx:if="{{list.status==1}}">
+  <!-- <view class="job_other" wx:if="{{list.status==1}}">
     <view class="job_other_title">备注评论</view>
     <view class="job_other_info">这是个列子信息</view>
-  </view>
+  </view> -->
   <view   wx:if="{{list.status!==0}}">
     <view class="job_other_Enclosure">附件</view>
     <view class="uploadImage">

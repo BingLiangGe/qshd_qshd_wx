@@ -24,7 +24,7 @@
 </wxs>
 
 <view>
-   <!--<view>
+  <!--<view>
     <view class="weui-search-bar">
       <view class="weui-search-bar__form">
      
@@ -38,8 +38,12 @@
     </view>
   </view> -->
   <view class='topTabSwiper'>
-    <view class='tab  {{batteryStatus == 0 ? "tabBorer" : ""}}' data-current="0" bindtap='checkCurrent'>解决中</view>
-    <view class='tab  {{batteryStatus == 1 ? "tabBorer" : ""}}' data-current="1" bindtap='checkCurrent'>已解决</view>
+    <view class='tab  {{batteryStatus == 0 ? "tabBorer" : ""}}' data-current="0" bindtap='checkCurrent'>解决中
+      <div class='circle' wx:if="{{notLookUnsolvedDocCount>0}}"></div>
+    </view>
+    <view class='tab  {{batteryStatus == 1 ? "tabBorer" : ""}}' data-current="1" bindtap='checkCurrent'>已解决
+      <div class='circle' wx:if="{{notLookProcessedDocCount>0}}"></div>
+    </view>
     <view class='tab  {{batteryStatus == 2 ? "tabBorer" : ""}}' data-current="2" bindtap='checkCurrent'>未解决</view>
 
   </view>
@@ -60,12 +64,21 @@
           <text style="color:#F03E00" wx:if="{{item.priority==3}}">{{item.title}}</text>
         </view>
         <view class="list_detail">
-          <text class="list_detail_name">{{item.createPeopleName}}</text>
-          <text class="list_detail_date">{{item.ctime}}</text>
-          <text class="list_detail_jobtype">{{item.docType}}</text>
-          <text>工单ID:{{item.id}}</text>
+          <view class="circle" wx:if="{{item.look==0}}"></view>
+          <view class="list_detail_title">{{item.title}}</view>
+          <!-- <view class="list_detail_name">{{item.createPeopleName}}</view> -->
+          <view class="list_detail_date">{{item.ctime}}</view>
+
         </view>
-        <view class="list_content">{{item.docDescribe}}</view>
+        <view class="list_detail">
+           <view class="list_detail_name">创建人：{{item.createPeopleName}}</view> 
+          <view class="list_detail_jobtype">{{item.docType}}</view>
+          <view>工单ID:{{item.id}}</view>
+        </view>
+        <view class="wxParse">
+          <template is="wxParse" data="{{wxParseData:article.nodes}}" />
+        </view>
+        <!-- <view class="list_content">{{item.docDescribe}}</view> -->
         <view class="list_equipment">{{item.name}}</view>
       </view>
 
