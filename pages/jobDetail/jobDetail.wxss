@@ -9,6 +9,11 @@ flex-direction: column;
 justify-content: center;
 
 }
+.star{
+  width: 32rpx;
+  height: 32rpx;
+
+}
 .image_frame{
   width: 150rpx;
   padding-left: 20rpx;
@@ -90,6 +95,7 @@ align-items: center;
 .job_other{
   width: 95vw;
   display: flex;
+  align-items: center;
   border-top: 1px solid #F2F2F2;
   line-height: 80rpx;
   border-bottom: 1px solid #F2F2F2;
@@ -117,6 +123,14 @@ width: 95vw;
   line-height: 100rpx;
   border-bottom: 8px solid #F2F2F2;
 }
+.job_others_star{
+  width: 95vw;
+  display: flex;
+  border-top: 1px solid #F2F2F2;
+  line-height: 100rpx;
+  border-bottom: 8px solid #F2F2F2;
+  align-items: center;
+}
 .job_other_title{
   margin-left: 30rpx;
   width: 200rpx;
@@ -124,6 +138,9 @@ width: 95vw;
   display: flex;
   align-items: center;
   font-weight: bold;
+}
+.wxParse{
+
 }
 .job_other_info{
     width: 450rpx;
@@ -168,12 +185,18 @@ height: 100rpx;
 }
  
 .weui-uploader{
-  
+  margin-top:20rpx;
   width: 95vw;
  height: 130rpx;
  
   display: flex;
+  align-items: center;
 }
+.weui-uploader text{
+  color: red;
+  font-size: 24rpx;
+}
+
  
  
 .lineHeight {

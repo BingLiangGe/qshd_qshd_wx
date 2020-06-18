@@ -11,8 +11,12 @@ const WxParse = require('../../wxParse/wxParse.js');
 getStoreToPage({
   data: {
     images: [],
+    num:'',//星级评分
+    num_gray:'',
     nextPassWord: '12323123',
+    detailType:'',
     productType:'',
+    showText:true,//提示信息是否显示
     notLookCount:'',
     detailId:'',
     list:[],
@@ -71,10 +75,27 @@ getStoreToPage({
         }
         console.log(images);
         that.setData({
-          images: images
+          images: images,
+          showText:false
         });
       }
     });
+  },
+  textParse(){
+    wx.showToast({
+      title: '复制成功',
+    })
+    wx.setClipboardData({
+      data: '点击复制的内容',
+      success: function (res) {
+        wx.getClipboardData({
+         
+          success: (res)=> {
+            console.log(res.data) // data
+          }
+        })
+      }
+    })
   },
   bindTextAreaBlur(e){
     //改善建议
@@ -204,11 +225,14 @@ getStoreToPage({
       //   })
       // }
       const article = res.doc.docDescribe;
+      const evaluate_yellow = 5 - res.doc.evaluate;
       console.log(article)
       WxParse.wxParse('article', 'html', article, that, 5);
      
       that.setData({
         list:res.doc,
+        num_gray: evaluate_yellow,
+        num: res.doc.evaluate,
         images:res.imgs,
         notLookCount: res.notLookCount,//评论未读数
        productType: res.productType
@@ -221,8 +245,11 @@ getStoreToPage({
 
   onLoad(option) {
     const detailId = option.detailId;
+    const detailType = option.detailType;
+    console.log(option.detailType)
     this.setData({
-      detailId: detailId
+      detailId: detailId,
+      detailType: detailType
     })
     this.workDetail(detailId);
 

@@ -24,8 +24,10 @@ getStoreToPage({
     navgateDetail(e) {
       console.log(e.currentTarget.dataset.id)
       const detailId = e.currentTarget.dataset.id
+      const detailType = e.currentTarget.dataset.type
+      console.log(detailType)
       wx.navigateTo({
-        url: '../jobDetail/jobDetail?detailId=' + detailId ,
+        url: `../jobDetail/jobDetail?detailId=${detailId}&detailType=${detailType}`,
       })
     },
     workPage() {
@@ -42,7 +44,7 @@ getStoreToPage({
           mobile: mobile,
           status: status,
         },
-        size: 2,
+        size: 10,
       }
       if (pageNum <= pages) {
         api.page(data).then(res => {

@@ -10,10 +10,65 @@
   border-top: 1rpx solid #D7D6DC;
   border-bottom: 1rpx solid #D7D6DC;
 }
+.picker{
+width: 80vw;
+  height:8vh;
+ 
+  align-items: center;
+  display: flex;
+  border-bottom: 1px solid gainsboro;
+}
+.pickerChild{
+  flex:1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+.header_search{
+  border: 2vw solid #2770e1;
+  width: 96vw;
+  height: 9vh;
+  display: flex;
+  align-items: center;
+}
+.imageSearch{
+ margin-left: 5rpx;
+  width:50rpx;
+  
+  height:50rpx;
+}
+.noSearch{
+  width: 256rpx;
+  height:256rpx;
+  margin-top: 30rpx;
+
+}
+.searchText{
+  margin-left: 40rpx;
+  color: gray;
+  width: 100rpx;
+
+}
+.serachIcon{
+  width: 80rpx;
+  height: 80rpx;
+
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.search_input{
+  height: 100rpx;
+  margin-left: 40rpx;
+  width: 80vw;
+}
 .noList{
   width: 100vw;
   height: 80vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   font-weight: bold;

@@ -4,11 +4,12 @@
   <form bindsubmit="formSubmit" bindreset="formReset" focus="true" class='form_' >  
   <view class="section">  
     <view class="no">账号：</view>  
-    <input name="mobile" placeholder="请输入你的账号" />  
+    <input name="mobile" placeholder="请输入你的账号" maxlength="11"  />  
   </view>  
   <view class="section">  
     <view class="pwd">密码：</view>  
-    <input name="password"  placeholder="请输入你的密码"/>  
+    <input name="password" class="inputPassWord" placeholder="请输入你的密码" maxlength="10"   />  
+    <button clas>发送验证</button>
   </view>  
   <view class="btn-area">  
     <button formType="submit" class='submit' disabled='{{stopClicked}}' >登录</button>  

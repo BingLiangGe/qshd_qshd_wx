@@ -50,6 +50,19 @@ flex-direction: column;
   height: 130rpx;
   border: 3px solid rgb(242,242,242);
 }
+.red_count{
+  position: absolute;
+  right: 100rpx;
+  width: 80rpx;
+  height: 50rpx;
+  background-color: red;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  
+  border-radius:15px;
+}
 .icon-arrow{
  
  position: absolute;

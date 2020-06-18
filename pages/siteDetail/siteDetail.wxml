@@ -2,6 +2,8 @@
   <view class="cabinetInfo flex  ">
     <image src="{{imgs.via}}" class="avatar margin_left_25 margin_right_12 " />
     <view class="flex flex_direction Info_gzi ">
+    <image src="{{imgs.refresh}}" class="cabinetInfo_refresh"  bindtap="refreshDoor" />
+  
       <view class="flex margin_top_17 font_12">
         <view class="isonline align_items justify_content  margin_right_12 font_12 flex color_white  " style="{{isonline?'background-color:red':'background-color:blue'}}">{{isonline?'在线':'离线'}}</view>
         <view class="font_weight font_14">{{doorList[0].deviceLaunchArea.name}}</view>
@@ -16,21 +18,21 @@
   </view>
 
   <view class="weui-grids">
-<block wx:for="{{doorList}}" wx:key="name">
-    <view class="weui-grid"  data-doorEnable="{{item.doorEnable}}" data-barCode="{{item.barCode}}"data-serial="{{item.serial}}" bindtap="{{!buttonClicked?'openDoor':''}}" >
-    <!-- item.doorEnable==0?'openDoor':'disableDoor'-->
-      <image src="{{imgs.takeOut}}" class="prohibit" hidden="{{item.doorEnable==0?true:false}}"></image>
-      <navigator url="{{item.url+'?name='+item.name+'&code='+item.code}}">
-        <view class='weui-grid__bg'>
-          <text class="weui-grid__label">舱门号:{{item.serial}}</text>
-          <text class="weui-grid__label">{{item.barCode?item.barCode:'---'}}</text>
-          <text class="weui-grid__label">soc:{{item.power}}</text>
+    <block wx:for="{{doorList}}" wx:key="name">
+      <view class="weui-grid" data-doorEnable="{{item.doorEnable}}" data-barCode="{{item.barCode}}" data-serial="{{item.serial}}" bindtap="{{!buttonClicked?'openDoor':''}}">
+        <!-- item.doorEnable==0?'openDoor':'disableDoor'-->
+        <image src="{{imgs.takeOut}}" class="prohibit" hidden="{{item.doorEnable==0?true:false}}"></image>
+        <navigator url="{{item.url+'?name='+item.name+'&code='+item.code}}">
+          <view class='weui-grid__bg'>
+            <text class="weui-grid__label">舱门号:{{item.serial}}</text>
+            <text class="weui-grid__label">{{item.barCode?item.barCode:'---'}}</text>
+            <text class="weui-grid__label">soc:{{item.power}}</text>
 
-          <view class="weui-grid__label color_red" hidden="{{item.doorEnable==0?true:false}}">禁用:{{item.reason}}</view>
+            <view class="weui-grid__label color_red" hidden="{{item.doorEnable==0?true:false}}">禁用:{{item.reason}}</view>
 
-        </view>
-      </navigator>
-    </view>
+          </view>
+        </navigator>
+      </view>
     </block>
   </view>
 

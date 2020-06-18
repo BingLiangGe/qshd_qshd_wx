@@ -13,24 +13,47 @@
     </view>
   </view> -->
 
-
-
-  <scroll-view  wx:if="{{siteList.length}}">
-  <block wx:for="{{siteList}}" wx:key="ss" >
-    <view class="site_info flex flex_direction " >
-      <view class="flex  margin_top_12 margin_bottom_12 margin_left_12 ">
-        <view class="isonline align_items justify_content  margin_right_12 font_12 flex color_white  " style="{{isonline?'background-color:red':'background-color:blue'}}">在线</view>{{item.name}}</view>
-      <view class="flex">
-        <view class="margin_left_12 font_12 flex_grade_1">电池数:{{item.batterys?item.batterys:'0'}}</view>
-        <view class="margin_left_12 font_12 flex_grade_1">空仓数:{{item.repayAvail?item.repayAvail:'0'}}</view>
-        <view class="margin_left_12 font_12 flex_grade_1">禁用数：{{item.doorEnable?item.doorEnable:'0'}}</view>
-      </view>
-
+  <!-- <view class="section__title">省市区选择器</view> -->
+  <view class="header_search" wx:if="{{ss}}">
+  <view style="width:85vw">
+  <picker mode="region" bindchange="bindRegionChange" value="{{region}}" custom-item="{{customItem}}">
+    <view class="picker">
+      <view class="pickerChild">{{region[0]}}</view>
+      <view class="pickerChild"> {{region[1]}}</view>
+      <view class="pickerChild">{{region[2]}}</view>
     </view>
-  </block>
+  </picker>
+  </view>
+  <view class="serachIcon">
+   <image src="{{imgs.search}}" class="imageSearch" bindtap="enterSite"></image>
+  </view>
+   
+</view>
+<view  class="header_search"   wx:if="{{!ss}}">
+<view class="searchText" bindtap="selectCity">返回</view>
+<input placeholder="请输入需要查询的站点" class="search_input" bindconfirm="getInputVaule"></input>
+
+ </view>
+  <scroll-view wx:if="{{siteList.length}}">
+    <block wx:for="{{siteList}}" wx:key="ss">
+      <view class="site_info flex flex_direction ">
+        <view class="flex  margin_top_12 margin_bottom_12 margin_left_12 ">
+          <view class="isonline align_items justify_content  margin_right_12 font_12 flex color_white  " style="{{isonline?'background-color:red':'background-color:blue'}}">在线</view>{{item.name}}</view>
+        <view class="flex">
+          <view class="margin_left_12 font_12 flex_grade_1">电池数:{{item.batterys?item.batterys:'0'}}</view>
+          <view class="margin_left_12 font_12 flex_grade_1">空仓数:{{item.repayAvail?item.repayAvail:'0'}}</view>
+          <view class="margin_left_12 font_12 flex_grade_1">禁用数：{{item.doorEnable?item.doorEnable:'0'}}</view>
+        </view>
+
+      </view>
+    </block>
 
   </scroll-view>
 
 
-</view>  
-<view wx:if="{{!siteList.length}}"  class="noList">暂时没有站点数据</view>
+</view>
+<view wx:if="{{!siteList.length}}" class="noList">
+   <image src="{{imgs.noSearch}}" class="noSearch" bindtap="enterSite"></image>
+
+{{showText}}
+</view>

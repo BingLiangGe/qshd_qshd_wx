@@ -30,8 +30,10 @@ const api = {
   getWarningInfoDetail:'/dms/batteryWarning/getWarningInfoDetail',//获取单个预警详细
   updateNullBarCode: '/dms/app/dmsBattery/updateNullBarCode',
   getCabinetLoginPassword: '/dms/device/cabinet/getCabinetLoginPassword',//申请密码
-    getCabinetLoginPasswordFinish:'/dms/device/cabinet/getCabinetLoginPasswordFinish',//巡检完成
-   myallbattery:'/dms/app/dmsBattery/myallbattery' ,
+  getCabinetLoginPasswordFinish:'/dms/device/cabinet/getCabinetLoginPasswordFinish',//巡检完成
+  myallbattery:'/dms/app/dmsBattery/myallbattery' ,
+  sendMsgCode:'dms/app/user/sendMsgCode',
+  loginByMobileAndValidateCode:'dms/app/user/loginByMobileAndValidateCode',
 };
 const apiWork={
 

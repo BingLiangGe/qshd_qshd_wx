@@ -23,6 +23,7 @@
       <view class='li' bindtap="navigate" data-url="../getWarningInfoList/getWarningInfoList">
       <view class='liTitle'>工单预警</view>
       <view class='num' wx:if="{{total}}">{{total}}</view>
+      <view class="red_count">{{notLookTotalCount?notLookTotalCount:'0'}}</view>
       <image src="{{imgs.iconArrowRight}}" class="icon-arrow" />
     </view>
     <!-- <view class='li' bindtap="navigate" data-url="../warnNotic/warnNotic">

@@ -22,6 +22,7 @@ getStoreToPage({
   data: {
     isChekinLog:true,
     isLogin:false,//确认退出
+    notLookTotalCount:'',
     buttonClicked: false, //禁止重复点击
     list: '',
     batteryCount:"",//拥有电池数
@@ -92,6 +93,22 @@ this.setData({
     this.setData({
       isLogin: false
     })
+  },
+
+  notlook() {
+
+    const mobile = wx.getStorageSync('mobile');
+    api.notlook(mobile).then(res => {
+      console.log(res)
+      this.setData({
+        notLookTotalCount: res.notLookTotalCount
+       
+      })
+
+
+    }).catch(err => {
+
+    });
   },
   clearStorage() {
     wx.clearStorage();
@@ -538,6 +555,7 @@ this.setData({
       const mobile = wx.getStorageSync('mobile');
       const batteryCount= wx.getStorageSync('batteryCount');
       const cabinetCount= wx.getStorageSync('cabinetCount');
+      this.notlook();
       this.setData({
         cabinetName,
         username,

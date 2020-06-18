@@ -36,19 +36,28 @@ getStoreToPage({
     },
     //整柜查询遍历
     cabinetDoors() {
+      wx.showLoading({
+        title: '加载中',
+      })
       var that=this;const sno =this.data.sno;
      let data= {
         asc: false,  orderByField: 'ctime',  current: 1,     size: 20,
        query: {  sno   }}
       api.doors(data).then((res) => {
+        wx.hideLoading();
         
         let {records}=res;
         let list =that.data.doorList;
         let arr = []
         for (var i in records) {   let o = {}; o = records[i];
           arr.push(o)  }
-        console.log(arr)
-        that.setData({  doorList: that.data.doorList.concat(arr), isonline:true}); }).catch(err => { });},
+        // console.log(that.data.doorList.concat(arr))
+        that.setData({ doorList: arr, isonline:true}); }).catch(err => { });},
+//refresh
+  refreshDoor(){
+    this.cabinetDoors()
+  },
+
         //开仓
   openDoor(e){
     buttonClicked(this);
@@ -69,7 +78,6 @@ getStoreToPage({
         success(res) {
           if (res.cancel) {
            
-          console.log(1);
           return;
           } else if (res.confirm) {
           

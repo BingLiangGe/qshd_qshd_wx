@@ -24,10 +24,10 @@
 </wxs>
 
 <view>
-  <!--<view>
-    <view class="weui-search-bar">
+  <view>
+    <!-- <view class="weui-search-bar">
       <view class="weui-search-bar__form">
-     
+
         <view class="weui-search-bar__box">
           <icon class="weui-icon-search_in-box" type="search" size="14"></icon>
           <input type="text" class="weui-search-bar__input" placeholder="请输入搜索内容" />
@@ -35,8 +35,8 @@
       </view>
 
       <view class="weui-search-bar__cancel-btn" bindtap='方法名a'>搜索</view>
-    </view>
-  </view> -->
+    </view> -->
+  </view>
   <view class='topTabSwiper'>
     <view class='tab  {{batteryStatus == 0 ? "tabBorer" : ""}}' data-current="0" bindtap='checkCurrent'>解决中
       <div class='circle' wx:if="{{notLookUnsolvedDocCount>0}}"></div>
@@ -51,7 +51,7 @@
     <block wx:for="{{list}}">
 
 
-      <view class='list' data-id="{{item.id}}" bindtap="navgateDetail">
+      <view class='list' data-id="{{item.id}}"  data-type="{{item.displayType}}"  bindtap="navgateDetail">
 
         <view class="list_title">
           <image src="{{imgs.low_risk}}" class="list_image" wx:if="{{item.priority==0}}"></image>
@@ -65,13 +65,17 @@
         </view>
         <view class="list_detail">
           <view class="circle" wx:if="{{item.look==0}}"></view>
-          <view class="list_detail_title">{{item.title}}</view>
+          <view class="priority">【{{item.priority}}】</view>
+
           <!-- <view class="list_detail_name">{{item.createPeopleName}}</view> -->
           <view class="list_detail_date">{{item.ctime}}</view>
 
         </view>
         <view class="list_detail">
-           <view class="list_detail_name">创建人：{{item.createPeopleName}}</view> 
+          <view class="list_detail_title">工单标题:{{item.title}}</view>
+        </view>
+        <view class="list_detail">
+          <view class="list_detail_name">创建人：{{item.createPeopleName}}</view>
           <view class="list_detail_jobtype">{{item.docType}}</view>
           <view>工单ID:{{item.id}}</view>
         </view>

@@ -9,6 +9,13 @@
   text-align: center;
   line-height: 100rpx;
 }
+.cabinetInfo_refresh{
+  position: absolute;
+  top: 30rpx;
+  right: 100rpx;
+  height: 70rpx;
+  width: 70rpx;
+}
  .weui-grids:before {
     content: " ";
     position: absolute;

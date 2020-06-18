@@ -12,6 +12,17 @@ page{
   justify-content: center;
   align-items: center;
 }
+.inputPassWord{
+  width: 200rpx;
+
+}
+.section_btn{
+  width: 200rpx;
+  height: 50rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
 
 .logo{
@@ -19,7 +30,8 @@ page{
   height: 400rpx;
 }
 .section{
-  width: 80vw;
+  margin-bottom: 10rpx;
+  width: 90vw;
   height: 100rpx;
   display: flex;
   align-items: center;
